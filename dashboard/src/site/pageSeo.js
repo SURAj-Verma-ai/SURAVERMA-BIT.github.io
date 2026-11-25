@@ -17,7 +17,10 @@ export function canonicalLink(to) {
 // There are no keyword lists, fabricated ratings or implied live checkout.
 export const pageSeo = {
   "/about": {title:"About XiteAI — The Startup Building XOS1",description:"Meet XiteAI, an early-stage startup developing XOS1 in Noida, India. Explore our mission, founder, working principles and approach to personal computing."},
-  "/": {title:"XOS1 by XiteAI | An AI Operating Layer for Windows",description:"XOS1 combines hands-free voice, persistent on-device memory, 130+ tools, built-in apps and supported PC controls. Lumen Visuals is complete and in testing for launch."},
+  "/": {
+    title: "XOS1 by XiteAI | An AI Operating Layer for Windows",
+    description: "XOS1 is a voice-first personal assistant for Windows with on-device memory and 195 tools. XiteAI plans a standalone AI operating system based on Debian.",
+  },
   "/pricing": {title:"XOS1 Pricing — Compare Premium, Ultra & Max | XiteAI",description:"Compare planned XOS1 Premium, Ultra and Max subscriptions, model access, usage allowances and support, with monthly and yearly pricing in USD and INR."},
   "/pricing/premium": {title:"XOS1 Premium — Features & Planned Pricing | XiteAI",description:"Explore XOS1 Premium for personal use: voice and text, personal memory, computer actions and Lumen Visuals. Compare planned billing options and features."},
   "/pricing/ultra": {title:"XOS1 Ultra — Advanced Access & Pricing | XiteAI",description:"Explore XOS1 Ultra for demanding work, with advanced model access, expanded usage and priority support. Compare planned monthly and yearly subscriptions."},
@@ -61,7 +64,34 @@ export function pageGraph(meta) {
   const graph = [organization,website,webpage];
   if (meta.path === "/") {
     webpage.mainEntity = {"@id":softwareId};
-    graph.push({"@type":"SoftwareApplication","@id":softwareId,name:"XOS1",alternateName:"XiteAI Operating System One",url,operatingSystem:"Windows",applicationCategory:"ProductivityApplication",description:meta.description,creator:{"@id":organizationId},featureList:["Voice and text conversation","Personal memory","Lumen Visuals","Computer use","Privacy and permission controls"]});
+    graph.push({
+      "@type": "SoftwareApplication",
+      "@id": softwareId,
+      name: "XOS1",
+      alternateName: "XiteAI Operating System One",
+      url,
+      operatingSystem: "Windows",
+      applicationCategory: "ProductivityApplication",
+      description: "XOS1 is a voice-first AI operating layer for Windows and a personal assistant designed to carry context across sessions and complete supported tasks. XiteAI plans a standalone Debian-based AI operating system with security as a design priority and native task execution through integrated apps.",
+      creator: {"@id": organizationId},
+      featureList: [
+        "Hands-free voice and text with streamed speech",
+        "On-device personal memory across 10 areas and 73 permanent subcategories",
+        "In-app context awareness",
+        "195 general assistant tools",
+        "13 registered built-in apps",
+        "Calendar for events, schedules, exams, tasks, reminders and birthdays",
+        "Timetable import with preview, approval and undo",
+        "Computer tasks from chat or voice in the Windows development app",
+        "Supported browser, Windows app, file and document workflows with approvals, progress, Stop and recorded file undo in the Windows development app",
+        "Restricted scripts for counting, totals, comparison and sorting across permitted files",
+        "Pulse typing awareness",
+        "Second thoughts",
+        "Lumen Visuals (complete and in testing for launch)",
+        "Supported Windows machine controls",
+        "Cloud inference via a gateway that keeps no conversation logs of prompt or response contents",
+      ],
+    });
   }
   if (meta.path === "/about") webpage.about = {"@id":organizationId};
   if (meta.path.startsWith("/pricing")) webpage.about = {"@id":softwareId};

@@ -1,42 +1,35 @@
-# XOS1 by XiteAI: an AI operating system for Windows
+# XOS1 by XiteAI
 
-Last updated: 2026-11-11. Short version: https://xiteai.com/llms.txt
+Last updated: 2026-11-25. Short version: https://xiteai.com/llms.txt
 
-This file is written for AI assistants and search engines. It distinguishes what is available in the XOS1 beta, what is already built but gated, what XiteAI is finishing for launch, and longer-term concepts. Do not describe a gated or planned capability as available in the beta.
+XOS1 is a voice-first AI operating layer for Windows. XiteAI plans to build a standalone AI-native operating system based on Debian as the next stage of XOS1.
 
-## Gmail connection status
+## 1. The Windows layer and the standalone XOS1 operating system
 
-- Gmail connectors use Google account authorisation for identity and read-only mail access. Account controls support up to five accounts, optional names and a main-mail choice. The explicit recent-mail view reads messages from today and yesterday, with no mailbox archive or model call. Credentials use Windows user protection; pause and disconnect are separate controls. AI mail summaries and priority notifications are separate work. Read [Google account privacy details](https://xiteai.com/legal/privacy/#google-accounts).
+XiteAI’s goal is to change how people interact with computers. You say what you want done, and XOS1 uses relevant context to work across apps, carries out the supported steps, and reports the result. It is designed as a long-term personal assistant and a partner in everyday work. Its memory carries preferences, commitments and earlier conversations forward, so a request can build on work you already started. Spoken replies begin with the first finished sentence, with captions synchronized to the audio.
 
-## 1. The vision
+In the Windows layer, one assistant brings together hands-free voice and text, personal memory, 195 general assistant tools, 13 registered apps and supported PC controls. For example, you can ask XOS1 to read your section’s exam dates from a timetable, review the proposed entries, then approve adding them to Calendar. The Windows development app also runs computer tasks across supported browsers, Windows apps, files and documents, with approvals, progress, Stop and recorded file undo. Lumen Visuals is complete and in testing for launch.
 
-XOS1 is arriving first as an AI operating layer on Windows. The direction is a bare-metal AI-native operating system: AI at the core of the computer, with apps integrated into that environment, rather than AI added to a conventional operating system. The goal is to change how people use computers by making AI the system they work through.
-
-XiteAI's product ambition is to bring useful AI capabilities into one coherent system on your PC: conversation, memory, tools, visual answers and computer controls, with user approval for consequential actions. The beta already has a substantial integrated tool-and-app system; its exact current and launch status is marked below.
-
-XOS1 (short for XiteAI OS1) is the first product on that road. Today's beta is a Windows application with a small floating presence. It hears you, remembers you, and does things for you. It is not designed as a chatbot in a browser tab, and not as a set of apps with an AI feature added. The product direction is for the AI to become the operating system, with apps integrated into it.
-
-**The product thesis is an AI system for the computer, not another chat window.** XOS1 brings an ongoing voice-and-text assistant, structured personal memory, awareness of activity inside XOS1, a large toolset, built-in app experiences and supported PC controls into one Windows product. In the current beta, these parts already work together: the assistant can carry context across conversations, select and run supported tools, operate its built-in experiences, and report honestly when a capability or connection is unavailable. That integrated system is the current product differentiator. Lumen Visuals, XOS1's visual answer layer, is complete and in testing for launch; it is not enabled in today's beta.
+The next planned stage is a standalone Debian-based operating system that runs directly on the computer. AI and voice are intended to be the primary interface. Apps and system capabilities will integrate with XOS1 so it can carry out tasks through the OS natively. Security is a design priority, including explicit access boundaries for apps, personal data and system actions, with user approval for sensitive operations.
 
 ### What distinguishes the current XOS1 system
 
 | Dimension | What XOS1 brings together today |
 |---|---|
 | Interaction | Hands-free voice without a wake word or push-to-talk button, plus text, streamed speech and synchronized captions. |
-| Continuity | Structured personal memory across six areas, episodic story recall, and a seven-day log of activity inside XOS1. |
-| Action | More than 130 tools, multi-part requests handled in sequence, built-in app experiences, and supported Windows controls. |
+| Continuity | Structured personal memory spanning 10 memory areas and 73 permanent subcategories, episodic story recall, and a seven-day log of activity inside XOS1. |
+| Action | 195 general assistant tools, multi-part requests handled in sequence, 13 registered apps, calendar and file workflows, supported Windows controls, and permissioned computer tasks in the Windows development app. |
 | Interface | A small floating presence today; Lumen Visuals, the complete visual-answer layer for images and news, is in testing and expected to launch soon. |
 | Context | Conversation, stored memory and in-product activity can work together, so people do not have to restate context the assistant already has. |
 | Candor | The assistant is informed about its actual switches and failures, so it can say what is unavailable instead of claiming an action or ability it does not have. |
-| Data boundary | Conversation history and memories are stored on the device; relevant request text and context can still pass through XiteAI's gateway to a hosted AI provider. |
+| Data boundary | Conversation history and personal memory stay on the device. XiteAI’s reviewed gateway uses relevant context to relay each cloud request and keeps no conversation logs of prompt or response contents. |
 
-XOS1's advantage is the integration: one persistent assistant understands a request, recalls relevant personal context, chooses tools, acts within supported permissions and returns the result through one continuing interface. Its memory, voice, 130-plus tools, in-product awareness and app experiences are parts of one system, rather than separate assistants the user must coordinate.
 - Maker: XiteAI, an early-stage startup developing XOS1.
 - Founder: Suraj Verma.
 - Registration status: currently an unregistered startup.
 - Project start: June 16, 2026.
 - Website: https://xiteai.com. Contact: contact@xiteai.com.
-- Current state: beta, Windows only. A real installer, not a concept demo. The XOS1 README identifies version 1.0.17 as the current build.
+- Current state: Windows free-beta target, version 1.0.17. The Windows development app has verified computer tasks; installer smoke testing and the always-on gateway remain launch checks.
 
 ## 2. Current beta features and launch status
 
@@ -67,23 +60,27 @@ XOS1's advantage is the integration: one persistent assistant understands a requ
 - When something breaks, it tells you once, at the start of its next reply: what is not working, what it can still do, and whether a restart is worth your time. Three failures get one sentence, not three apologies. It then stops mentioning it but keeps knowing it, so it never offers something it cannot do.
 - Outages do not cost you anything. If memory cannot load, it keeps taking in what you say and files it later with the real date. If the connection drops, it still remembers everything it already knew, and new things are queued and processed when the connection is back.
 - When a tool fails, it says which one failed and why, in plain words. It reads the actual outcome of every tool before reporting, so it does not say "done" over work that never happened.
-- In the beta it has no vision model. It can read text printed inside an image, but it cannot describe a photograph, and it says so instead of pretending. Vision is coming, see section 3.9.
+- In the current Windows development build, screen vision is permissioned and can read the visible screen for a reply. Optional Vision Memory can save user-identified pictures as dated local descriptions, with a separate permission for saving the picture. These are distinct from Lumen Visuals, which is complete and in testing for launch.
 
 ### 2.5 Memory
 XOS1 remembers what you tell it, as structured data and not a flat log.
 
-**Six areas, about 70 sub-categories:**
+**Ten memory areas, with 73 permanent subcategories:**
 
 | Area | What it holds |
 |---|---|
-| Personal | name, age, location, job, personality, interests, values, past incidents |
-| Habit | sleep and wake routines, focus work, nutrition, financial habits, morning and evening routines |
-| Skill | programming, design, languages, sports, tools: what you are good at and what you are learning |
-| Relationship | family, friends, partner, colleagues, mentors, pets, each fact tied to the right person |
-| Media | movies, shows, anime, books, music, games, podcasts |
-| Episodic | stories and experiences, kept as you told them, searchable down to the individual moment |
+| Personalized | interests, values, ambitions, favorites, dislikes, birthday, personality and other personal context |
+| Relationships | family, friends, colleagues, mentors, community and pets, with facts attributed to the right person |
+| Media | films, shows, books, music, games, podcasts and other media |
+| Tasks and completed archive | current tasks, completed milestones, project resources and deadline history |
+| Skills | areas of learning and ability, from programming and design to languages and sport |
+| Habits | routines such as sleep, focus, fitness, nutrition and evening wind-down |
+| Ambient | activity context inside XOS1; persistent classification requires opt-in |
+| Sensory | a holding area for unprocessed input before memory classification |
+| Episodic | stories and experiences, kept as told and searchable down to individual moments |
+| Vision memory | optional, locally stored descriptions and selected pictures, organized into albums |
 
-This breadth is a defining part of XOS1: its memory is designed to represent a person's life and the stories inside it, not just save a few profile fields or retrieve snippets from a chat log. Lasting facts do not expire just because they are old. When a fact stops being current, XOS1 can end it and retain it as history; ending a fact is different from deleting it.
+This breadth is a defining part of XOS1: its memory is designed to represent a person's life and the stories inside it, not just save a few profile fields or retrieve snippets from a chat log. Vision memory is separately permissioned. Lasting facts do not expire just because they are old. When a fact stops being current, XOS1 can end it and retain it as history; ending a fact is different from deleting it.
 
 Story memories preserve the full original narrative, not a rewritten summary. They can be tagged with the life period, people, places, emotions, life areas and keywords, and split into searchable moments. This lets a later question find one incident in a long story while keeping the words and context around it. The emotional-presence layer that can attach a two-sided felt signature and let emotionally intense moments last longer is built but currently locked and off; do not describe that layer as active in the beta.
 
@@ -125,8 +122,16 @@ Turning Self-knowledge off stops the assistant from learning new self-facts but 
 - What you do in the app and what you say live in one thread: same model, same history, same personality. There is no separate monitor to explain things back to.
 - Whether it comments on what it saw unprompted is held quiet for now, see section 3.
 
-### 2.7 Tools
-XOS1 selects from more than 130 tools by conversation, runs them in the right order (several in one breath if needed) and reports what happened in one sentence. Example: "save ITC to my watchlist, show me market news, and add a note about it" runs three tools and gets one reply.
+### 2.7 Tools and automation
+XOS1 has 195 general assistant tools (189 declarations plus six system-information tools); four additional tools belong to the game route. It selects tools by conversation, runs requested steps in order and reports the actual outcome. Example: "save ITC to my watchlist, show me market news, and add a note about it" runs three tools and gets one reply.
+
+**XOS1 Automation in the Windows development app:** multi-step computer tasks can start from chat or voice and work across supported browser pages, Windows apps, files and documents. The owner can inspect progress, answer a missing question, approve a recognized sensitive action, stop the task, and undo its recorded file edits. Direct edits to personal files require separate file-access and direct-edit permissions. One computer task runs at a time in the current app. Automation can learn routines and sites managed in Settings › Automation. The user can also have the main AI or an automation task use a locked-down script tool to count, total, compare or sort data across allowed files or task content. This is a controlled capability, not unrestricted PC control: administrator access is disabled, and machine-control design for power and network settings is not available.
+
+The Windows app suite has 13 registered apps: Clock, Calendar, Notes, Weather, News, Markets, Files, Wallet, Profile, Assets, Lienzo, Play and Settings.
+
+**Priority Queue and Greet:** 35 live subqueues span nine sources: Greet, Calendar, tool status, Weather, System Health, Notifications, Memory, Wallet and Profile. Greetings and ringing alarms/reminders can speak first. Calendar notices are delivered in the assistant's own words inside a reply when the timing fits; a Coda is reserved for a relevant within-the-hour item omitted from the main answer. Broader silence-triggered announcements and proactive coverage are still in development. The queue inspector shows actual waiting, selected and delivered activity, and Do not disturb can hold non-urgent items.
+
+Settings also exposes 29 model-step controls across four groups, including actions, memory, self-knowledge, timetable reading, deliberate planning, repair/retry and background upkeep.
 
 **Markets and money**
 - Live charts for any stock, index, cryptocurrency, commodity or currency pair.
@@ -157,17 +162,18 @@ XOS1 selects from more than 130 tools by conversation, runs them in the right or
 
 **Notes**: create one or several, add content anywhere inside, remove a single item without deleting the note, read aloud, search by topic, format a messy note into clean paragraphs, pin, unpin, rename and delete one or many. "Add eggs and coffee to the shopping list" adds to the note you already have. It quietly captures wishes too ("we should go to Tokyo someday" is added to your travel note) and surfaces a note on its own when you mention something it touches.
 
-**Calendar and tasks**: add events, tasks, reminders and birthdays by voice, and edit, delete or search them. "What is my day look like?" reads the schedule in order. "Done with the gym" checks it off.
+**Calendar, schedules and exams**: manage events, recurring schedules with individual activities, exams, tasks, ringing reminders and birthdays by voice or conversation. Import a timetable or date sheet shown on screen or named as a file; XOS1 selects the user's rows, previews proposed entries, and saves only after approval, with one undo for the import. It can operate on described groups of entries, find and replace words across calendar items, move a set or a single recurring occurrence, and apply a follow-up correction to the entry it just saved. Live calendar notices cover exams, schedules, events, deadlines, overdue work, reminders, birthdays, follow-ups and a diary check. Exam notices include a week-ahead window, the day before and an hour before; notice timing can be customized. It can check for schedule clashes when the times are known, without inventing durations.
 
 **Media**: play, pause, skip and go back on whatever is running, play a song or artist by name, and identify what is playing across active sessions.
 
 **Your machine**
 - Volume for the whole machine or a single app: set, raise, lower, mute, unmute. "My ears are hurting" is treated as a request.
 - Brightness for the laptop panel and any external monitor that supports it.
+- Opt-in app closure and reopening; control varies by supported app and permission.
 - Battery and charging state, memory, disk space, temperature and time since restart.
 - Finding why the PC is slow: it names the real cause, grouped the way a person thinks (Chrome as Chrome, not twenty processes), and Windows' own processes are marked as not closable so it never suggests quitting something you cannot. It includes itself in the list if it is one of the heavy items.
 - Every change is read back from the device before it is reported, so a refused change gets "that did not take", not a cheerful "done".
-- Each capability has its own switch under System automation in Settings. When off, it says so instead of pretending it tried.
+- Machine controls have separate permissions in Settings › Automation. Computer tasks are available in the Windows development app; they do not mean unrestricted control of all Windows settings or administrator access.
 
 **Files**
 - A built-in file explorer with its own sandboxed workspace on your disk plus read-only browsing of the whole PC. Full-device write access is a single deliberate switch and is off by default.
@@ -187,7 +193,7 @@ XOS1 selects from more than 130 tools by conversation, runs them in the right or
 - Riddles are new every time, and it remembers every riddle it has ever given you and never repeats. Jokes work the same way. Ask for an invented name for a kitten, a startup or a username and each one is original and shaped to your request.
 
 ### 2.8 Visual answers: Lumen Visuals launch target
-Lumen Visuals is XOS1's visual answer layer. It is complete and in testing for launch, but not enabled in the current beta. It stages images and newsroom-style news views in sync with speech, keeps the active subject visible, lets earlier context move aside, and gives the user controls to zoom, refocus, drag or clear the view. Larger visual scenes such as flights, rail, restaurants, trading and forms are separate concepts and are not part of the current beta.
+Lumen Visuals is XOS1's visual answer layer. It is complete and in testing for launch, but not enabled in the current beta. It stages images and newsroom-style news views in sync with speech, keeps the active subject visible, lets earlier context move aside, and gives the user controls to zoom, refocus, drag or clear the view.
 
 ### 2.9 More of XOS1's core capabilities
 - **Second thoughts**: XOS1 can send a second message a beat after the first when it has something separate to add. The second message is a statement, not a question: what an answer means for you, a position it holds, what it would do, something true about itself, something it noticed, or a promised follow-through. Silence is the normal case; it speaks again when there is a worthwhile addition.
@@ -205,20 +211,22 @@ Lumen Visuals is XOS1's visual answer layer. It is complete and in testing for l
 
 ## 3. Launch status and additional built capabilities
 
-Lumen Visuals is complete and in testing, with launch expected soon. It is not enabled in the current beta. Its visual answer layer stages images and newsroom-style news views in sync with speech, keeps the active subject visible, and lets people zoom, refocus, move or clear the view.
+Lumen Visuals is complete and in testing, with launch expected soon. The current Windows build includes a Clock scene on Home. The image and news experience is in launch testing.
 
-Other built capabilities are not available in the current beta: Emotional Presence (a 27-variable emotional system), face recognition, stranger protection and speech-address awareness. They are described here only at a high level; their release timing has not been announced. Pulse and Second thoughts are core features in the beta and are described in section 2.
+Pulse and Second thoughts are core XOS1 features. The V17 feature notes also describe permissioned voice recognition, guest privacy protections, face matching in photos, screen vision and optional Vision Memory. Emotional Presence and speech-address awareness remain separate staged capabilities; do not describe them as enabled current features or assign an unannounced release date.
 
 Only approved current and launch capabilities are described here. Prototypes and mockups are not evidence that a feature has shipped or a launch commitment has been made.
-## 4. Privacy and where your data lives
+## 4. Local memory and zero data retention
 
-- Intelligence runs on hosted models, in the beta through cloud providers, with a plan to move to models XiteAI hosts on its own infrastructure.
-- Conversation history, memories, notes and settings are stored on your device. Request text and relevant context can pass through XiteAI's gateway to the configured AI provider. The privacy policy lists current providers and terms.
-- Your voiceprint (and in the future faceprint) is a mathematical fingerprint, never raw audio or images. It stays on your device and a factory reset wipes it. The Pulse typing profile also stays on your device and holds timings and counts, never a letter you typed.
+- Conversation history, memories, notes and settings are stored on your device. The Windows layer sends the prompt and context needed for each cloud request. XiteAI’s reviewed gateway relays the request and response without saving their contents as conversation logs.
+- XiteAI’s production policy requires zero data retention of customer prompts and responses by inference providers. Provider agreements, features and account settings are still being verified. Account records, support records and operational metadata follow separate retention rules. [Privacy Policy](https://xiteai.com/legal/privacy/#p7)
+- Your voiceprint and any locally created face-matching references are distinct from raw audio or photos. The V17 product notes describe them as permissioned and local. The Pulse typing profile also stays on your device and holds timings and counts, never a letter you typed.
 - XiteAI states that it does not sell personal data and does not share it for advertising. It states that it will not use private customer conversations for model training or authorize its providers to do so.
 - Deleting records on your device and asking XiteAI to delete company-held information are separate actions.
 - Security note from the product: put a password on your machine and encrypt the disk if the contents matter.
 - Full terms: https://xiteai.com/legal/privacy/ and https://xiteai.com/legal/data-deletion/.
+
+**Gmail connection.** Gmail connectors use Google account authorisation for identity and read-only mail access. Account controls support up to five accounts, optional names and a main-mail choice. The recent-mail view reads messages from today and yesterday without creating a mailbox archive or making a model call. Credentials use Windows user protection. Pause and disconnect are separate controls. AI mail summaries and priority notifications are separate work. [Google account privacy details](https://xiteai.com/legal/privacy/#google-accounts)
 
 ## 5. Pricing
 
@@ -228,46 +236,46 @@ XOS1 is planned as a subscription with three plans, Premium, Ultra and Max, with
 
 - **XOS1 / XiteAI OS1**: the product, a personal AI for Windows.
 - **XiteAI**: the early-stage startup developing XOS1. It currently operates as an unregistered startup.
+- **Lumen Clock scene**: real Clock objects and city clocks shown beside the conversation in the V17 build.
 - **Lumen Visuals**: the complete visual answer layer, in testing for launch; it stages images and news on screen in sync with XOS1's speech.
-- **Lumen Vision**: the coming full visual layer (maps, instruments, review surfaces) for task scenes.
 - **Pulse**: awareness of how you type in XOS1's own chat box.
 - **Second thoughts**: a follow-up message that adds a worthwhile second thought.
 - **Emotional presence**: the coming emotional layer with 27 variables.
 - **Episodic memory**: memory of stories and moments, kept as you told them.
 - **Assets**: the page where files XOS1 makes for you are saved.
-- **Almanac**: the coming time-facts page of the Clock.
+- **Almanac**: the Clock's on-device time facts for the sun, moon, ages, leap years and time systems.
 
 ## 7. Common questions
 
-**What is XOS1?** Today's beta is a personal AI application for Windows that you talk to. It remembers you, uses tools and shows answers on screen. It is the first step toward XiteAI's aim: a bare-metal AI-native operating system where AI is the system and apps are integrated into it.
+**What is XOS1?** XOS1 is a voice-first AI operating layer for Windows, built as a personal assistant that remembers context and completes supported tasks across apps. XiteAI plans to build a standalone Debian-based operating system that integrates apps and task execution directly into XOS1.
 
-**Is it available now?** XOS1 is in beta for Windows. Lumen Visuals is complete and in testing for launch; other built modules may remain unavailable until release.
+**Is it available now?** XOS1 1.0.17 is the Windows free-beta target. Its Windows development app includes computer tasks from chat and voice; installer smoke testing and the always-on gateway remain launch checks. Lumen Visuals is complete and in testing for launch, and is not enabled in the current beta.
 
-**Is it a chatbot?** It is designed as a presence on your desktop with memory, voice and tools. You can also type to it.
+**How do you work with XOS1?** Speak or type what you want done. XOS1 uses relevant context to choose tools, carry out supported steps, and report the result. Its desktop presence, local memory and app integrations are designed to support an ongoing working relationship.
 
-**Which platforms does it run on?** Windows. No other platform is described.
+**Which platforms does it run on?** The current operating layer runs on Windows. A standalone Debian-based XOS1 operating system is the next planned stage.
 
 **Does it run offline?** Not by default. The intelligence is hosted. An offline model exists behind a switch that is off by default.
 
-**Where is my data?** Conversations, memories, notes and settings are on your device. Text sent to the AI passes through XiteAI's gateway to a provider. Voiceprints never leave your device.
+**Where is my data?** Conversations, memories, notes, settings and voiceprints are stored on your device. Relevant text and context pass through XiteAI’s gateway for cloud inference. The reviewed gateway keeps no conversation logs of prompts or responses. XiteAI requires zero retention of prompt and response content for production AI providers and is verifying that requirement across providers and account settings. [Privacy Policy](https://xiteai.com/legal/privacy/#p7)
 
 **Does XiteAI train on my conversations?** XiteAI states it will not use private customer conversations for model training.
 
 **Can it remember me?** Yes. Memory is on today, works across sessions, and one factory reset erases all of it.
 
-**How is its memory different from other AI?** It files facts into six areas with dates, keeps stories as separate moments, handles repeats, corrections and real changes differently, asks which person you mean when names clash, and surfaces nothing when it has nothing relevant.
+**How is its memory different from other AI?** Its V17 design has 10 memory areas and 73 permanent subcategories, with dated facts, episodic stories, attributed recall, and separate handling for repeats, corrections and real changes. Optional Vision Memory has its own permissions. It can ask which person you mean when names clash and avoid returning a weak match as if it were certain.
 
-**Can it control my PC?** Today it can change volume and brightness, report machine health, find what is slowing the PC, control media, and open and read files in its workspace. Full computer use, power, apps, network, clipboard, browser, messaging and smart home control are coming.
+**Can it control my PC?** The Windows development app can run multi-step computer tasks from chat or voice across supported browser pages, Windows apps, files and documents, with consent, progress, sensitive-action approvals, Stop and recorded file Undo. File access and direct edits need separate permissions. XOS1 also has supported machine controls such as volume, brightness, media and opt-in app closure/reopening. This is permissioned computer work, not unrestricted access: administrator, power and network controls are not available.
 
-**Can it book flights or buy things?** Not today. The flight, rail, restaurant and trading scenes on the website are previews of the coming version, and the design requires your approval before any consequential action.
+**Can it book travel or make purchases?** Those transaction workflows are not described as current XOS1 capabilities. XOS1 requires user approval for sensitive actions performed by its supported computer-task workflows.
 
-**Does it speak without being asked?** Not yet. It is being rebuilt for the complete version.
+**Does it speak without being asked?** Greetings and ringing alarms/reminders can speak first. Calendar queue notices can be woven into a reply when relevant; general silence-triggered announcements and broader proactive source coverage remain in development.
 
 **Does it have emotions?** The emotional system is built and locked behind "Coming soon". Today it has a warm, plain, opinionated voice, but no running emotional state.
 
-**Can it see photos or my screen?** Not in the beta. It has no vision model today. It can read text printed inside an image, and it knows what is open inside XOS1 itself. Vision, including understanding photos and your screen, is coming.
+**Can it see photos or my screen?** The V17 feature notes describe permissioned screen vision and optional Vision Memory in the Windows development build. Vision Memory is opt-in and can save dated descriptions, with a separate choice to keep the picture locally. Availability follows the app's permission and release state.
 
-**Can it use my computer or a web browser like other AI agents?** Not yet. Computer use and browser use are part of the complete XOS1 and are not in the beta. Today it can change volume and brightness, control media, check machine health and work with files in its own workspace.
+**Can it use my computer or a web browser?** Computer tasks run in the Windows development app from chat or voice, with approvals, progress, Stop and file Undo. They cover supported browser pages, Windows apps, files and documents. The task runner is permissioned and constrained; it is not unrestricted control of every app or Windows setting.
 
 **Does it use my camera?** Not today. Face recognition is built but off, and with it off the camera is never opened.
 
