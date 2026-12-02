@@ -2,9 +2,9 @@ import { faqTopics } from "./faqContent.js";
 import { canonicalUrl, pageSeo } from "../../site/pageSeo.js";
 
 export const faqMeta = {
-  title:"XOS1 FAQ: Memory, Privacy, Computer Use & Pricing | XiteAI",
-  description:"Answers about XOS1’s infinite memory, computer access, privacy, data collection, planned pricing, age safeguards and Windows compatibility.",
-  path:"/faq",
+  title: pageSeo["/faq"].title,
+  description: pageSeo["/faq"].description,
+  path: "/faq",
 };
 export const faqCanonical = canonicalUrl("/faq");
 export const faqStructuredData = {

@@ -16,20 +16,20 @@ export function canonicalLink(to) {
 // Authored descriptions describe the actual page, including release limits.
 // There are no keyword lists, fabricated ratings or implied live checkout.
 export const pageSeo = {
-  "/about": {title:"About XiteAI — The Startup Building XOS1",description:"Meet XiteAI, an early-stage startup developing XOS1 in Noida, India. Explore our mission, founder, working principles and approach to personal computing."},
+  "/about": {title:"About XiteAI — Founded by Suraj Verma | Building XOS1",description:"Meet XiteAI, founded in July 2024 by CEO Suraj Verma in Noida, India. Learn how we are building XOS1 and planning the AI-native SUPERXOS1 operating system."},
   "/": {
     title: "XOS1 by XiteAI | An AI Operating Layer for Windows",
-    description: "XOS1 is a voice-first personal assistant for Windows with on-device memory and 195 tools. XiteAI plans a standalone AI operating system based on Debian.",
+    description: "Say it. It's done. XOS1 is a voice-first AI operating layer for Windows with NeuroTrace on-device memory, 205 tools and automation, paving the way for Debian-based SUPERXOS1.",
   },
   "/pricing": {title:"XOS1 Pricing — Compare Premium, Ultra & Max | XiteAI",description:"Compare planned XOS1 Premium, Ultra and Max subscriptions, model access, usage allowances and support, with monthly and yearly pricing in USD and INR."},
   "/pricing/premium": {title:"XOS1 Premium — Features & Planned Pricing | XiteAI",description:"Explore XOS1 Premium for personal use: voice and text, personal memory, computer actions and Lumen Visuals. Compare planned billing options and features."},
   "/pricing/ultra": {title:"XOS1 Ultra — Advanced Access & Pricing | XiteAI",description:"Explore XOS1 Ultra for demanding work, with advanced model access, expanded usage and priority support. Compare planned monthly and yearly subscriptions."},
   "/pricing/max": {title:"XOS1 Max — Model Access, Usage & Pricing | XiteAI",description:"Explore XOS1 Max for extensive daily use, with full model selection, the highest usage allowance and priority processing. Compare planned subscriptions."},
-  "/faq": {title:"XOS1 FAQ — Memory, Privacy, Windows & Pricing | XiteAI",description:"Find answers about XOS1 for Windows: voice and text, personal memory, computer access, privacy, planned pricing, age safeguards and support."},
+  "/faq": {title:"XOS1 FAQ — NeuroTrace, Automation, Privacy & Pricing | XiteAI",description:"Find answers on XOS1 for Windows: FlowSpeak & Barge voice, NeuroTrace memory, TimeLoop & KeySafe automation, privacy, pricing and age controls."},
   "/news": {title:"XiteAI News — XOS1 & Company Announcements",description:"Explore XiteAI’s News page for company and XOS1 product announcements. Current editorial previews are clearly marked as sample content and dates."},
   "/blog": {title:"XiteAI Blog — AI, Memory & Interface Design",description:"Explore engineering, design and ideas behind XOS1 on the XiteAI Blog. Current essays are editorial previews with sample content and dates."},
   "/careers": {title:"Careers at XiteAI — Help Build XOS1",description:"Learn about working at XiteAI, our principles and interview process. Explore open roles on the Terminal or find information for invited candidates."},
-  "/press": {title:"XiteAI Press Kit — Startup Facts, Logos & Media",description:"Find facts about XiteAI, the early-stage startup behind XOS1, plus official logos and brand assets. Contact the media desk."},
+  "/press": {title:"XiteAI Press Kit — Startup Facts, Logos & Media",description:"Official facts on XiteAI (founded July 2024 by CEO Suraj Verma), XOS1 and the SUPERXOS1 roadmap, plus logos, brand assets and press desk contact."},
   "/legal": {title:"XiteAI Legal — XOS1 Terms, Privacy & Policies",description:"Read XiteAI’s published company, service, privacy, security and support policies for XOS1 and the Terminal. See which policies are still unpublished."},
   "/sitemap": {title:"XiteAI Sitemap — XOS1, Company & Legal Pages",description:"Browse the XiteAI website by page: XOS1, subscriptions, FAQ, company, careers, press, editorial previews and every published legal policy."},
   "/legal/company-policy": {title:"XiteAI Company Policy — Principles & Working Practices",description:"Read the XiteAI Code, company principles, published policies and proposed working practices. Find the right contact for questions and concerns."},
@@ -52,16 +52,33 @@ export function resolvePageSeo(path, fallback = {}) {
 }
 
 const organizationId = `${SEO_ORIGIN}/#organization`;
+const founderId = `${SEO_ORIGIN}/#founder`;
 const websiteId = `${SEO_ORIGIN}/#website`;
 const softwareId = `${SEO_ORIGIN}/#xos1`;
 export function pageGraph(meta) {
   if (pagePath(meta.path) === "/404") return null;
   const url = canonicalUrl(meta.path);
   const type = meta.path === "/about" ? "AboutPage" : ["/news","/blog","/pricing","/legal","/sitemap"].includes(meta.path) ? "CollectionPage" : "WebPage";
-  const organization = {"@type":"Organization","@id":organizationId,name:"XiteAI",description:"XiteAI is an early-stage startup developing XOS1 in Noida, India. It currently operates as an unregistered startup.",url:`${SEO_ORIGIN}/`,logo:{"@type":"ImageObject",url:`${SEO_ORIGIN}/brand/xiteai.png`},email:"contact@xiteai.com",sameAs:["https://www.linkedin.com/company/xiteai-technologies","https://x.com/XiteAI","https://www.instagram.com/xiteai/","https://www.threads.com/@xiteai","https://www.facebook.com/people/Xiteai/61579296371742/","https://www.producthunt.com/@xiteai"]};
+  const founder = {
+    "@type": "Person",
+    "@id": founderId,
+    name: "Suraj Verma",
+    jobTitle: "Founder & CEO",
+    description: "Founder and CEO of XiteAI since July 2024, and architect of XOS1.",
+    url: `${SEO_ORIGIN}/about/#founder`,
+    worksFor: {"@id": organizationId},
+    knowsAbout: [
+      "Personal AI Architecture",
+      "Structured AI Memory Systems",
+      "Voice-First Operating Systems",
+      "Computer Use Automation",
+      "Debian-Based AI Operating Systems",
+    ],
+  };
+  const organization = {"@type":"Organization","@id":organizationId,name:"XiteAI",alternateName:"XiteAI Technologies",foundingDate:"2024-07",founder:{"@id":founderId},description:"XiteAI is an early-stage startup founded in July 2024 by CEO Suraj Verma in Noida, India, developing XOS1 and planning the Debian-based SUPERXOS1 operating system. It currently operates as an unregistered startup.",url:`${SEO_ORIGIN}/`,logo:{"@type":"ImageObject",url:`${SEO_ORIGIN}/brand/xiteai.png`},email:"contact@xiteai.com",sameAs:["https://www.linkedin.com/company/xiteai-technologies","https://x.com/XiteAI","https://www.instagram.com/xiteai/","https://www.threads.com/@xiteai","https://www.facebook.com/people/Xiteai/61579296371742/","https://www.producthunt.com/@xiteai"]};
   const website = {"@type":"WebSite","@id":websiteId,url:`${SEO_ORIGIN}/`,name:"XiteAI",alternateName:"XiteAI Technologies",publisher:{"@id":organizationId},inLanguage:"en"};
   const webpage = {"@type":type,"@id":`${url}#webpage`,url,name:meta.title,description:meta.description,isPartOf:{"@id":websiteId},publisher:{"@id":organizationId},inLanguage:"en",primaryImageOfPage:{"@type":"ImageObject",url:meta.image.startsWith("/") ? SEO_ORIGIN+meta.image : meta.image}};
-  const graph = [organization,website,webpage];
+  const graph = [organization,founder,website,webpage];
   if (meta.path === "/") {
     webpage.mainEntity = {"@id":softwareId};
     graph.push({
@@ -69,31 +86,41 @@ export function pageGraph(meta) {
       "@id": softwareId,
       name: "XOS1",
       alternateName: "XiteAI Operating System One",
+      slogan: "Say it. It's done.",
       url,
       operatingSystem: "Windows",
       applicationCategory: "ProductivityApplication",
-      description: "XOS1 is a voice-first AI operating layer for Windows and a personal assistant designed to carry context across sessions and complete supported tasks. XiteAI plans a standalone Debian-based AI operating system with security as a design priority and native task execution through integrated apps.",
+      description: "Say it. It's done. XOS1 is a voice-first AI operating layer for Windows featuring NeuroTrace three-tier personal memory (Active Cortex, WonderCore Memory, NeuroWeave), 205 tools, and XOS1 Automation with TimeLoop and KeySafe. Once proven on Windows, XiteAI Technologies plans to build independent SUPERXOS1, an AI-native Debian-based operating system.",
+      author: {"@id": founderId},
       creator: {"@id": organizationId},
       featureList: [
-        "Hands-free voice and text with streamed speech",
-        "On-device personal memory across 10 areas and 73 permanent subcategories",
-        "In-app context awareness",
-        "195 general assistant tools",
-        "13 registered built-in apps",
-        "Calendar for events, schedules, exams, tasks, reminders and birthdays",
-        "Timetable import with preview, approval and undo",
-        "Computer tasks from chat or voice in the Windows development app",
-        "Supported browser, Windows app, file and document workflows with approvals, progress, Stop and recorded file undo in the Windows development app",
-        "Restricted scripts for counting, totals, comparison and sorting across permitted files",
-        "Pulse typing awareness",
-        "Second thoughts",
-        "Lumen Visuals (complete and in testing for launch)",
-        "Supported Windows machine controls",
+        "FlowSpeak hands-free voice with Barge echo-gated interruption handling and sample-locked Klines captions",
+        "NeuroTrace three-tier memory: Active Cortex (1M-token workspace files), WonderCore Memory (10 Wonders across 73 permanent subcategories), and NeuroWeave self-healing curation",
+        "Ambient Awareness across a rolling 7-day in-app activity log",
+        "205 general assistant tools across 12 public XOS1 Apps (Clock, Calendar, Notes, Weather, News, Markets, Files, Wallet, Profile, Assets, Play and Settings)",
+        "Calendar timetable import with preview, approval, clash alerts and Shared Undo",
+        "XOS1 Automation uniting WebSense browser tasks, DeskFlow Windows control, GoalFlow, CodeCheck, TaskControl and PathMemory",
+        "TimeLoop schedules and Keep Eye On watches with deterministic zero-model UI route-replay",
+        "KeySafe Windows DPAPI-encrypted credential vault with zero-model-visibility sign-in",
+        "RunCode 3-lock sandboxed Python and constrained read-only PowerShell analysis across permitted files",
+        "Priority Queue (40 live subqueues across 11 active sources and 17 sectors), Greet and Coda",
+        "Truth Check outcome verification, VoicePrint local voice ID, Voice Identification and code-enforced guest isolation",
+        "Deep document inspection across Word, PDF with OCR, Excel, PowerPoint and typo-tolerant PC search",
+        "ScreenView live screen vision blocking 17 default private apps, WonderCore Vision Memory albums and Advanced FaceMatch",
+        "Six isolated worker processes across microphone, speech, browser, memory writer, Halo overlay and chess",
+        "Lumen Visuals speech-synced visual answer layer (complete and in testing for launch)",
         "Cloud inference via a gateway that keeps no conversation logs of prompt or response contents",
       ],
     });
   }
-  if (meta.path === "/about") webpage.about = {"@id":organizationId};
+  if (meta.path === "/about") {
+    webpage.about = {"@id":organizationId};
+    webpage.mentions = {"@id":founderId};
+  }
+  if (meta.path === "/press") {
+    webpage.about = {"@id":organizationId};
+    webpage.mentions = {"@id":founderId};
+  }
   if (meta.path.startsWith("/pricing")) webpage.about = {"@id":softwareId};
   if (meta.path !== "/") {
     const segments = meta.path.split("/").filter(Boolean);

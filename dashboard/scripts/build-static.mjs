@@ -78,8 +78,8 @@ try {
   const urls = routes.filter(page => !page.noindex).map(page => `<url><loc>${escape(canonicalUrl(page.path))}</loc></url>`).join("\n");
   await writeFile(join(dist,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   // Search and AI crawlers are named so the permission is explicit, not only implied by "*".
-  const aiCrawlers = ["GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-SearchBot","Claude-User","PerplexityBot","Perplexity-User","Google-Extended","Applebot-Extended","CCBot"];
-  await writeFile(join(dist,"robots.txt"),`User-agent: *\nAllow: /\n\n${aiCrawlers.map(name => `User-agent: ${name}\nAllow: /\n`).join("\n")}\nSitemap: ${origin}/sitemap.xml\n`);
+  const aiCrawlers = ["Googlebot","Bingbot","Applebot","GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-SearchBot","Claude-User","PerplexityBot","Perplexity-User","Google-Extended","Applebot-Extended","DuckAssistBot","Meta-ExternalAgent","Amazonbot","MistralAI-User","CCBot"];
+  await writeFile(join(dist,"robots.txt"),`User-agent: *\nAllow: /\n\n${aiCrawlers.map(name => `User-agent: ${name}\nAllow: /\n`).join("\n")}\n# AI summaries: ${origin}/llms.txt | ${origin}/llms-full.txt\nSitemap: ${origin}/sitemap.xml\n`);
   await writeFile(join(dist,"CNAME"),"xiteai.com\n");
   await writeFile(join(dist,".nojekyll"),"");
   // Compatibility for the previous product route, including its anchors.

@@ -12,9 +12,9 @@ export const CHAPTERS = [
       ["Gapless voice", "Streams smoothly. No stutter, no clipped words."],
       ["Synced captions", "Every line lands on the word it's spoken."],
       ["The floating orb", "Over every app, quiet until it has something to say."],
-      ["Ambient awareness", "Sees what you do in XOS1, and remembers the week."],
+      ["Ambient Awareness", "Sees what you do in XOS1, and remembers the week."],
       ["Tools come to you", "Timers and stopwatches teleport into your view."],
-      ["Second thoughts", "Says the other thing on its mind, a beat later."],
+      ["Coda", "Follows up with a timely Priority Queue or calendar detail."],
       ["Crash-proof mic", "If the microphone fails, it recovers on its own."],
       ["Paced for any PC", "On older machines, pauses fall between sentences."],
     ],
@@ -33,7 +33,7 @@ export const CHAPTERS = [
   {
     id: "memory", title: "Memory", line: "Your life, remembered the way you'd want it to be.",
     items: [
-      ["Six areas of you", "People, habits, skills, relationships, media and your stories."],
+      ["WonderCore Memory", "Ten structured life areas with 73 permanent subcategories."],
       ["Quietly kept", "It remembers what matters without announcing it."],
       ["The exact moment", "Finds the moment you meant, not just the topic."],
       ["Every memory dated", "It knows when you told it, and can say so."],
@@ -61,14 +61,14 @@ export const CHAPTERS = [
   {
     id: "mind", title: "Mind", line: "Many things, from one sentence, done honestly.",
     items: [
-      ["134 tools", "Picked for you as you speak."],
+      ["205 tools", "Picked for you as you speak."],
       ["Several at once", "One sentence, many actions, in the right order."],
-      ["Undo", "Takes back its own last change."],
-      ["Honest results", "When something fails, it tells you which and why."],
+      ["Shared Undo", "Takes back its own last change."],
+      ["Truth Check", "Reads back real outcomes and tells you if anything fails."],
       ["Knows its switches", "Never claims a feature that's turned off."],
       ["Says what's broken", "Once, plainly, and loses nothing meanwhile."],
       ["Talks like a person", "Plain and warm, with the AI speech habits cut out."],
-      ["Web research", "Many searches, pages read in full, sources cited."],
+      ["WebResearch", "Many searches, pages read in full, sources cited."],
     ],
   },
   {
@@ -130,11 +130,11 @@ export const CHAPTERS = [
   {
     id: "next", title: "Arriving next", line: "Built, and switching on soon.",
     items: [
-      ["Emotional presence", "Twenty-seven real feelings, computed before it speaks."],
+      ["TimeLoop", "Recurring routines and Keep Eye On watches running reliably."],
       ["2,304 personas", "A starting personality made from your choices."],
       ["Face ID", "Confirms it's really you. No photos, ever."],
-      ["Stranger lockdown", "Locks itself when someone unfamiliar persists."],
-      ["Knows when it's addressed", "Talks when you mean it, quiet when you don't."],
+      ["Stranger Lockdown", "Locks itself when someone unfamiliar persists."],
+      ["VoiceIntent", "Talks when you mean it, quiet when you don't."],
       ["Speaks first", "Your day, the news that matters, the reminder that's due."],
     ],
   },
