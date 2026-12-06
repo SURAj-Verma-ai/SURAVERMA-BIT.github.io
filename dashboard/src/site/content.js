@@ -93,6 +93,7 @@ export const press = {
   facts: [
     ["Startup", company.name],
     ["Founder", "Suraj Verma"],
+    ["Employees", "1 (Founder & CEO Suraj Verma)"],
     ["Based in", "Noida, India"],
     ["Stage", company.status],
     ["Product", "XOS1, the XiteAI Operating System One"],
@@ -119,6 +120,7 @@ export const staysLocal = [
   { what: "Memory and conversation history", where: "stored locally; relevant text can enter AI requests" },
   { what: "Notes, calendar and wallet records", where: "stored locally; relevant context can enter AI requests" },
   { what: "Your documents", where: "read locally; selected text can enter AI requests" },
+  { what: "The list of your file names", where: "kept on-device when File access is on; names you ask about can enter AI requests" },
 ];
 
 /** Leaves the machine. Every hostname here is real. */
@@ -164,7 +166,7 @@ export const legalDocs = [
     group: "Terms & Usage",
     summary: "The agreement between you and us. Eligibility, licence, subscriptions, and where you stand.",
     status: "drafted",
-    updated: "13 October 2026",
+    updated: "4 December 2026",
     version: "0.1 draft",
   },
   {
@@ -203,9 +205,9 @@ export const legalDocs = [
     slug: "privacy", path: "privacy-policy",
     title: "Privacy Policy",
     group: "Privacy & Data",
-    summary: "What stays on your computer, what leaves it, and who receives it, including optional Google account connections.",
+    summary: "What stays on your computer, what leaves it, and who receives it, including optional Google account connections and file access.",
     status: "drafted",
-    updated: "11 November 2026",
+    updated: "4 December 2026",
     version: "0.1 draft",
   },
   {

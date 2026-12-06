@@ -19,6 +19,13 @@ Reviewed 6 October 2026. These are implementation notes, not a claim of counsel 
 | Factory reset clears many local app records, memories and templates; not secure disk erasure | XOS1 `run_lite.py`, `clear_all_memory_and_data` |
 | Voice onboarding silently creates templates; no separate biometric opt-in was found | XOS1 `introduction/identity_enroll.py`, `intro_ai.py` |
 | Voice-state interpretation is active; separate Emotional Presence/Pulse defaults differ | XOS1 `XOS1readme.md`, voice/Pulse sections; further settings validation needed |
+| File access is off until allowed, read-only; hidden folders and app data are skipped (4 Dec 2026) | XOS1 `core/permissions/pages/files.json`, `core/explorer/tools/files_tools/tree_cache.py` (`_walk_roots_parallel`, noise folders) |
+| The list of file names stays in memory on the device; it updates on name changes only (create/delete/rename/move), never on content writes | XOS1 `core/explorer/pc_watch.py` (`FILE_NOTIFY_CHANGE_FILE_NAME`/`DIR_NAME`), `files_tools/live_list.py` |
+| Hidden places (names starting with ".", app data) are never listed, read or browsed, even by full path; passwords, private keys, tokens, URL passwords and password columns become [hidden] before file text or script output reaches the model | XOS1 `core/explorer/private.py`, `files_tools/resolution.py` (`_resolve`), `reading.py`, `core/codebox/__init__.py` (`_outcome`), `tests/test_private_files.py` |
+| Names a search matches, and text read from a file, go to the AI provider with the message | XOS1 `files_tools/finding.py` tool results |
+| Instant search = Everything (voidtools), one UAC prompt, Program Files + per-user service; web/file servers and update checks off; index in LOCALAPPDATA; deleted on off/withdraw | XOS1 `core/explorer/instant/engine.py` (settings, `forget`), `instant/scripts/install.ps1` |
+| Everything indexes the whole drive, so other Windows accounts' file names are findable from this account; XOS1 searches only its own roots | XOS1 `instant/engine.py` (`plan`, `_split`), `files.json` shared-PC paragraph |
+| Admin system-information helper: fixed reading list, results readable only by this Windows account, removed after a second prompt | XOS1 `core/system_automation/info/admin/` (`paths.data_dir`, `scripts/install.ps1`), `permissions/pages/system_info.json` |
 | Cookies, browser preferences, application drafts, update recovery state | `auth/routes.py`, `join/routes.py`, `lib/product.jsx`, `useDraft.js`, `Shell.jsx`, `Code.jsx`, `UpdateNotice.jsx` |
 
 ## Founder-confirmed decisions

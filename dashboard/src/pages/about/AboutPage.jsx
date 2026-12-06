@@ -65,7 +65,7 @@ export default function AboutPage() {
         <Reveal className="ab-founder-heading"><p className="ab-label ab-section-label">Founder</p></Reveal>
         <div className="ab-founder-layout">
           <Reveal className="ab-founder-portrait"><img src="/brand/press/previews/founder.jpg" width="900" height="824" alt="Suraj Verma" loading="lazy" decoding="async" /><div className="ab-founder-name"><h2 id="ab-founder-title">Suraj Verma</h2><p>Founder</p></div></Reveal>
-          <Reveal className="ab-founder-copy"><blockquote>“Honestly? I just wanted to build something. XiteAI is what came out of it.”</blockquote><p className="ab-founder-bio">Suraj started working on XiteAI in 2024 with the Student Chat App. He now leads the development of XOS1.</p><Link className="ab-text-link" to="/press">Press resources <span aria-hidden="true">↗</span></Link></Reveal>
+          <Reveal className="ab-founder-copy"><blockquote>“Honestly? I just wanted to build something. XiteAI is what came out of it.”</blockquote><p className="ab-founder-bio">Suraj founded XiteAI in 2024 with the Student Chat App and serves as its sole engineer and Founder & CEO (employee count: 1), architecting the full XOS1 operating layer and NeuroTrace stack.</p><Link className="ab-text-link" to="/press">Press resources <span aria-hidden="true">↗</span></Link></Reveal>
         </div>
       </section>
 

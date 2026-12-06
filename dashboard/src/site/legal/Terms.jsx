@@ -70,7 +70,7 @@ export default function Terms() {
       </Clause>
 
       <Clause n="6" id="t6" title="Your files and XOS1’s access">
-        <p>XOS1 has its own workspace folder on your disk that it can read and write. It can also <strong>browse and read</strong> the rest of your computer, and by default it cannot write to or delete anything outside its workspace. If you switch on full-device access, you take responsibility for what follows.</p>
+        <p>XOS1 has its own workspace folder on your disk that it can read and write. If you allow File access, it can also <strong>find and read</strong> files in your folders and drives when you ask; that access is off until you allow it, and it is read-only. By default it cannot write to or delete anything outside its workspace. If you switch on full-device access, you take responsibility for what follows.</p>
         <p>XOS1 asks before anything destructive. It can still make mistakes. <strong>Keep backups of anything you cannot afford to lose.</strong> You are responsible for having the right to let XOS1 read the files you point it at.</p>
       </Clause>
 

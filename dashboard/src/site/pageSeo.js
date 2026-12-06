@@ -75,7 +75,7 @@ export function pageGraph(meta) {
       "Debian-Based AI Operating Systems",
     ],
   };
-  const organization = {"@type":"Organization","@id":organizationId,name:"XiteAI",alternateName:"XiteAI Technologies",foundingDate:"2024-07",founder:{"@id":founderId},description:"XiteAI is an early-stage startup founded in July 2024 by CEO Suraj Verma in Noida, India, developing XOS1 and planning the Debian-based SUPERXOS1 operating system. It currently operates as an unregistered startup.",url:`${SEO_ORIGIN}/`,logo:{"@type":"ImageObject",url:`${SEO_ORIGIN}/brand/xiteai.png`},email:"contact@xiteai.com",sameAs:["https://www.linkedin.com/company/xiteai-technologies","https://x.com/XiteAI","https://www.instagram.com/xiteai/","https://www.threads.com/@xiteai","https://www.facebook.com/people/Xiteai/61579296371742/","https://www.producthunt.com/@xiteai"]};
+  const organization = {"@type":"Organization","@id":organizationId,name:"XiteAI",alternateName:"XiteAI Technologies",foundingDate:"2024-07",founder:{"@id":founderId},numberOfEmployees:{"@type":"QuantitativeValue",value:1},description:"XiteAI Technologies is an early-stage unregistered AI systems startup founded in July 2024 in Noida, India, with an employee count of 1 led by Founder & CEO Suraj Verma as sole architect and engineer of XOS1 and the planned Debian-based SUPERXOS1 operating system.",url:`${SEO_ORIGIN}/`,logo:{"@type":"ImageObject",url:`${SEO_ORIGIN}/brand/xiteai.png`},email:"contact@xiteai.com",sameAs:["https://www.linkedin.com/company/xiteai-technologies","https://x.com/XiteAI","https://www.instagram.com/xiteai/","https://www.threads.com/@xiteai","https://www.facebook.com/people/Xiteai/61579296371742/","https://www.producthunt.com/@xiteai"]};
   const website = {"@type":"WebSite","@id":websiteId,url:`${SEO_ORIGIN}/`,name:"XiteAI",alternateName:"XiteAI Technologies",publisher:{"@id":organizationId},inLanguage:"en"};
   const webpage = {"@type":type,"@id":`${url}#webpage`,url,name:meta.title,description:meta.description,isPartOf:{"@id":websiteId},publisher:{"@id":organizationId},inLanguage:"en",primaryImageOfPage:{"@type":"ImageObject",url:meta.image.startsWith("/") ? SEO_ORIGIN+meta.image : meta.image}};
   const graph = [organization,founder,website,webpage];
@@ -95,15 +95,16 @@ export function pageGraph(meta) {
       creator: {"@id": organizationId},
       featureList: [
         "FlowSpeak hands-free voice with Barge echo-gated interruption handling and sample-locked Klines captions",
-        "NeuroTrace three-tier memory: Active Cortex (1M-token workspace files), WonderCore Memory (10 Wonders across 73 permanent subcategories), and NeuroWeave self-healing curation",
+        "NeuroTrace three-tier memory, built as one of the world's best architectures for personal AI around a single human (~83 ms median / ~98-103 ms p95 local hybrid recall across 200,000 memories on CPU, < 1 ms database writes and ~32-58 ms live neural indexing with zero index rebuild, ~585 MB live index RAM, 0.4s embedder startup and 5 ms query encode): Active Cortex, WonderCore Memory (10 Wonders, 104 subcategories with 78 active + Live Memory Profile), NeuroWeave (Four-Verb curation, Thinking It Over audit, Episode Weaving, entity collision guards), SelfCore bilateral memory, and an in-development multi-hop graph layer",
         "Ambient Awareness across a rolling 7-day in-app activity log",
         "205 general assistant tools across 12 public XOS1 Apps (Clock, Calendar, Notes, Weather, News, Markets, Files, Wallet, Profile, Assets, Play and Settings)",
         "Calendar timetable import with preview, approval, clash alerts and Shared Undo",
-        "XOS1 Automation uniting WebSense browser tasks, DeskFlow Windows control, GoalFlow, CodeCheck, TaskControl and PathMemory",
+        "XOS1 Automation uniting WebSense browser tasks, DeskFlow Windows control, Handle from here active-window takeover, GoalFlow clipnotes & zero-per-item-call list loops, one-batch quiz/form completion, ad-trap dodging, CodeCheck, TaskControl and PathMemory",
         "TimeLoop schedules and Keep Eye On watches with deterministic zero-model UI route-replay",
         "KeySafe Windows DPAPI-encrypted credential vault with zero-model-visibility sign-in",
         "RunCode 3-lock sandboxed Python and constrained read-only PowerShell analysis across permitted files",
-        "Priority Queue (40 live subqueues across 11 active sources and 17 sectors), Greet and Coda",
+        "Priority Queue (17 sectors, 40 live subqueues across 11 sources, 9-subqueue Calendar partner & verified 3-year delivery receipts), Greet, Coda and QuietMode",
+        "Live read-only Gmail Connectors with DPAPI protection, plus an in-development MCP and connector ecosystem spanning 1,000+ apps under permissioned approvals and Shared Undo",
         "Truth Check outcome verification, VoicePrint local voice ID, Voice Identification and code-enforced guest isolation",
         "Deep document inspection across Word, PDF with OCR, Excel, PowerPoint and typo-tolerant PC search",
         "ScreenView live screen vision blocking 17 default private apps, WonderCore Vision Memory albums and Advanced FaceMatch",
