@@ -66,6 +66,7 @@ export function pageGraph(meta) {
     jobTitle: "Founder & CEO",
     description: "Founder and CEO of XiteAI since July 2024, and architect of XOS1.",
     url: `${SEO_ORIGIN}/about/#founder`,
+    image: `${SEO_ORIGIN}/brand/press/previews/founder.jpg`,
     worksFor: {"@id": organizationId},
     knowsAbout: [
       "Personal AI Architecture",

@@ -60,6 +60,7 @@ export default function PressPage() {
         <section className="pr-kitsec" aria-labelledby="pr-kit">
           <motion.h2 id="pr-kit" {...whenSeen}>Press kit</motion.h2>
           <Logos />
+          <FounderPortrait />
           <motion.p className="pr-use" {...whenSeen}>
             Use the marks as supplied, on a clear background. Do not alter their proportions, colours or orientation, or set them
             beside other marks. For anything else, write to <a href={`mailto:${site.contact.press}`}>{site.contact.press}</a>.
@@ -117,6 +118,31 @@ function Logos() {
             <p className="pr-label"><b>{l.name}</b><span>{l.edition}</span></p>
           </motion.li>
         ))}
+      </motion.ul>
+    </div>
+  );
+}
+
+/* Official monochrome founder portrait. */
+function FounderPortrait() {
+  const f = press.founder;
+  return (
+    <div className="pr-part" id="founder-image">
+      <motion.div className="pr-head" {...whenSeen}>
+        <div>
+          <h3>Founder image</h3>
+          <p>Monochrome portrait of Founder and CEO Suraj Verma.</p>
+        </div>
+        <a className="pr-all" href={f.src} download={f.downloadName}>Download image <span aria-hidden="true">↓</span></a>
+      </motion.div>
+      <motion.ul className="pr-swatches" role="list" {...seen}>
+        <motion.li variants={rise}>
+          <a className="pr-swatch pr-photo" href={f.src} download={f.downloadName}>
+            <img src={f.src} width="1086" height="1448" alt={`${f.name}, ${f.role}`} loading="lazy" decoding="async" />
+            <span className="pr-swatch-go">JPEG <span aria-hidden="true">↓</span></span>
+          </a>
+          <p className="pr-label"><b>{f.name}</b><span>{f.format}</span></p>
+        </motion.li>
       </motion.ul>
     </div>
   );

@@ -93,12 +93,18 @@ export const press = {
   facts: [
     ["Startup", company.name],
     ["Founder", "Suraj Verma"],
-    ["Employees", "1 (Founder & CEO Suraj Verma)"],
     ["Based in", "Noida, India"],
     ["Stage", company.status],
     ["Product", "XOS1, the XiteAI Operating System One"],
     ["Press contact", "press@xiteai.com"],
   ],
+  founder: {
+    name: "Suraj Verma",
+    role: "Founder & CEO",
+    src: "/brand/press/previews/founder.jpg",
+    format: "JPEG · 1086 × 1448",
+    downloadName: "suraj-verma-founder.jpg",
+  },
   logos: {
     zip: "/brand/press/xiteai-press-logos.zip",
     items: [

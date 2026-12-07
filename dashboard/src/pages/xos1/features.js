@@ -47,7 +47,6 @@ export const CHAPTERS = [
       ["Two-sided memory", "SelfCore tracks the AI's own tastes, verified by verbatim quotes."],
       ["A nightly check-up", "3 to 6 AM tidy pass reviews conflicts and asks when unsure."],
       ["Edit behind your PIN", "Inspect, fix or delete entries anytime behind your Memory PIN."],
-      ["200k-memory speed", "~83 ms median search (~98-103 ms p95) and < 1 ms DB writes (~32-58 ms live indexed) across 200k memories in ~585 MB RAM."],
       ["Multi-hop graph (next)", "In development: local multi-hop entity traversal across people and events."],
     ],
   },
