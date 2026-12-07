@@ -197,6 +197,7 @@ Intelligence is hosted by default (an offline local-model switch is off by defau
 - Blog: https://xiteai.com/blog/
 - NeuroTrace LoCoMo Benchmark (89.4%): https://xiteai.com/blog/neurotrace-locomo-benchmark/
 - NeuroTrace LoCoMo-Refined (82.71%, level with the top of the leaderboard): https://xiteai.com/blog/neurotrace-locomo-refined/
+- XGalaxy Living Nervous System (Open Source): https://xiteai.com/blog/xgalaxy-living-nervous-system/
 - XGalaxy GitHub (Apache-2.0): https://github.com/xiteai/XGalaxy
 - Sitemap: https://xiteai.com/sitemap.xml
 - Download: https://xtec.xiteai.com/download

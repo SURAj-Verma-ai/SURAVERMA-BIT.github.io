@@ -1,0 +1,14 @@
+{
+  "id": "xgalaxy-living-nervous-system",
+  "category": "Open Source",
+  "title": "XGalaxy: The living nervous system of XOS1.",
+  "summary": "XiteAI open-sources XGalaxy (Apache-2.0): a local WebGL2 visualizer streaming live 10 ms Python call telemetry and resting stack activity in one draw call.",
+  "image": "/media/editorial/xgalaxy-hero-1200.webp",
+  "imageSmall": "/media/editorial/xgalaxy-hero-480.webp",
+  "alt": "XGalaxy real-time visualization of XOS1 functions firing across colored subsystem clusters",
+  "publishedAt": "2026-12-07T12:00:00Z",
+  "status": "published",
+  "paragraphs": [
+    "XGalaxy is XiteAI's Apache-2.0 open-source tool. Built on graphify AST extraction, it attaches a zero-edit Python tracer to render real caller-to-callee execution and resting thread activity in WebGL2 every 10 ms."
+  ]
+}
