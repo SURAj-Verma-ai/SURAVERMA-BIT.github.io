@@ -60,7 +60,7 @@ export default function NeuroTraceLoCoMoRefined() {
         <div>
           <p className="ab-label">LoCoMo-Refined</p>
           <p className="nt-pull-statement" id="nt-r-thesis">
-            On its first run on the stricter, corrected edition of LoCoMo, NeuroTrace posts the highest score on the leaderboard: 82.71%.
+            On its first run on the stricter, corrected edition of LoCoMo, NeuroTrace scores 82.71%, level with the top of the leaderboard.
           </p>
         </div>
 
@@ -74,8 +74,8 @@ export default function NeuroTraceLoCoMoRefined() {
           <p>
             Its public leaderboard ranks some of the most widely used memory architectures in the world on this harder
             test. MemOS scores 63.60%, MemPalace 58.68%, EverMemOS 58.25% and Mem0 48.91%; the listed leader, MemoraX AI,
-            scores 82.65%. Across all 1,382 questions, XOS1 NeuroTrace scored 82.71%, the highest on the board and 33.8
-            points above Mem0. It is the same memory and the same answers that scored 89.4%
+            scores 82.65%. Across all 1,382 questions, XOS1 NeuroTrace scored 82.71%, level with MemoraX at the top of the board and
+            33.8 points above Mem0. It is the same memory and the same answers that scored 89.4%
             on the original LoCoMo, with nothing changed for this test.
           </p>
           <p>
