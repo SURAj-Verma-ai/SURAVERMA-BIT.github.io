@@ -7,6 +7,7 @@ import PostCover from "./PostCover.jsx";
 
 export default function EditorialCarousel({kind,title,description}) {
   const posts = getLatestPosts(kind,4);
+  if (!posts.length) return null;
   const track = useRef(null);
   const still = useReducedMotion();
   const [edges,setEdges] = useState({first:true,last:true});

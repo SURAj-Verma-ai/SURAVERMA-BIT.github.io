@@ -1,0 +1,341 @@
+import "./neurotrace-locomo.css";
+
+const LEADERBOARD = [
+  { name: "XOS1 NeuroTrace", note: "Self-run with the official judge and code · submitted for maintainer verification", score: 82.71, tone: "win" },
+  { name: "MemoraX AI", note: "Listed leader · answer model not stated", score: 82.65, tone: "peer" },
+  { name: "MemOS", note: "GPT-4o mini answers", score: 63.6, tone: "peer" },
+  { name: "MemPalace", note: "GPT-4o mini answers", score: 58.68, tone: "peer" },
+  { name: "EverMemOS", note: "GPT-4o mini answers", score: 58.25, tone: "peer" },
+  { name: "Mem0", note: "GPT-4o mini answers", score: 48.91, tone: "peer" },
+];
+
+const DROPS = [
+  { name: "XOS1 NeuroTrace", original: "89.58%", refined: "82.71%", drop: "6.87", win: true },
+  { name: "MemOS", original: "80.90%", refined: "63.60%", drop: "17.30" },
+  { name: "MemPalace", original: "74.46%", refined: "58.68%", drop: "15.78" },
+  { name: "Mem0", original: "64.47%", refined: "48.91%", drop: "15.56" },
+  { name: "EverMemOS", original: "80.32%", refined: "58.25%", drop: "22.07" },
+];
+
+const CATEGORIES = [
+  { name: "Category 1 (multi-hop)", n: 213, score: "76.53%" },
+  { name: "Category 2 (temporal)", n: 299, score: "84.95%" },
+  { name: "Category 3 (open-domain)", n: 68, score: "69.12%" },
+  { name: "Category 4 (single-hop)", n: 802, score: "84.66%" },
+  { name: "Text-only questions", n: 861, score: "83.16%" },
+  { name: "Questions with an image in the evidence", n: 521, score: "81.96%" },
+  { name: "All questions", n: 1382, score: "82.71%", summary: true },
+];
+
+const CONVERSATIONS = [
+  { conv: 0, speakers: "Caroline and Melanie", n: 138, score: "81.9%" },
+  { conv: 1, speakers: "Jon and Gina", n: 72, score: "80.6%" },
+  { conv: 2, speakers: "John and Maria", n: 136, score: "90.4%" },
+  { conv: 3, speakers: "Joanna and Nate", n: 179, score: "81.0%" },
+  { conv: 4, speakers: "Tim and John", n: 162, score: "80.9%" },
+  { conv: 5, speakers: "Audrey and Andrew", n: 114, score: "81.6%" },
+  { conv: 6, speakers: "James and John", n: 137, score: "86.1%" },
+  { conv: 7, speakers: "Deborah and Jolene", n: 165, score: "81.2%" },
+  { conv: 8, speakers: "Evan and Sam", n: 135, score: "77.0%" },
+  { conv: 9, speakers: "Calvin and Dave", n: 144, score: "86.1%" },
+];
+
+const PROTOCOL = [
+  ["Benchmark", "LoCoMo-Refined, all 10 conversations, all 1,382 questions, repository commit 8870911"],
+  ["Judge", "The official judge: Qwen3-14B with the refined prompt, temperature 0, thinking off"],
+  ["Code", "The repository's own evaluator and summary scripts, unmodified"],
+  ["Answers", "1,359 questions are word for word the original LoCoMo questions; their answers are the ones NeuroTrace gave in its LoCoMo run, unchanged. The 23 questions the maintainers reworded were answered once, from the same memories, with the same prompt and model"],
+  ["Answer model", "DeepSeek-V4.1-Flash. The systems listed by the maintainers used GPT-4o mini"],
+  ["No tuning", "Nothing in XOS1 was changed for this benchmark; the memories are the ones built for the LoCoMo run"],
+  ["Stability", "Graded twice in full: 82.71% both times, 2 of 1,382 verdicts flipped and cancelled out, 0 judge errors"],
+  ["Judge host", "Served through DeepInfra rather than the maintainers' provider, with the same model, prompt and settings"],
+  ["Uncertainty", "About ±2.0 points (95% interval)"],
+  ["Status", "Self-run. Predictions submitted to the LoCoMo-Refined maintainers for verification"],
+];
+
+export default function NeuroTraceLoCoMoRefined() {
+  return (
+    <div className="ab-frame nt-report">
+      <section className="nt-intro-split" aria-labelledby="nt-r-thesis">
+        <div>
+          <p className="ab-label">LoCoMo-Refined</p>
+          <p className="nt-pull-statement" id="nt-r-thesis">
+            On its first run on the stricter, corrected edition of LoCoMo, NeuroTrace posts the highest score on the leaderboard: 82.71%.
+          </p>
+        </div>
+
+        <div className="nt-prose">
+          <p>
+            LoCoMo-Refined is the cleaned-up edition of LoCoMo, the long-term conversational memory benchmark. Its
+            maintainers corrected 337 questions and replaced the original grader with a stricter judge that agrees with
+            human annotators 86.33% of the time, against 43.67% for the original setup. Scores that look strong on the
+            original benchmark fall sharply here.
+          </p>
+          <p>
+            Its public leaderboard ranks some of the most widely used memory architectures in the world on this harder
+            test. MemOS scores 63.60%, MemPalace 58.68%, EverMemOS 58.25% and Mem0 48.91%; the listed leader, MemoraX AI,
+            scores 82.65%. Across all 1,382 questions, XOS1 NeuroTrace scored 82.71%, the highest on the board and 33.8
+            points above Mem0. It is the same memory and the same answers that scored 89.4%
+            on the original LoCoMo, with nothing changed for this test.
+          </p>
+          <p>
+            The result is self-run with the official judge and the repository's own code, graded twice with identical
+            results, and submitted to the maintainers for verification. Every answer and every verdict is published below.
+          </p>
+        </div>
+      </section>
+
+      <section className="nt-metrics-band" aria-label="Headline results">
+        <div className="nt-metric is-accent">
+          <p className="nt-metric-num">82.71%</p>
+          <p className="nt-metric-title">LoCoMo-Refined Overall</p>
+          <p className="nt-metric-note">All 1,382 questions; 83.16% on text-only questions.</p>
+        </div>
+        <div className="nt-metric">
+          <p className="nt-metric-num">+33.8</p>
+          <p className="nt-metric-title">Points Above Mem0</p>
+          <p className="nt-metric-note">Mem0 scores 48.91% on the same benchmark.</p>
+        </div>
+        <div className="nt-metric">
+          <p className="nt-metric-num">6.87</p>
+          <p className="nt-metric-title">Points Lost to the Strict Judge</p>
+          <p className="nt-metric-note">Every other measured system lost between 15.56 and 22.07.</p>
+        </div>
+        <div className="nt-metric">
+          <p className="nt-metric-num">2×</p>
+          <p className="nt-metric-title">Graded Twice</p>
+          <p className="nt-metric-note">82.71% both times; 2 of 1,382 verdicts flipped.</p>
+        </div>
+      </section>
+
+      <section className="nt-section is-first" aria-labelledby="nt-r-board">
+        <div className="nt-section-head">
+          <div>
+            <p className="ab-label">Leaderboard</p>
+            <h2 id="nt-r-board">Level With the Top, 34 Points Above Mem0</h2>
+          </div>
+          <p className="nt-section-note">
+            Scores of other systems are the ones listed in the{" "}
+            <a href="https://github.com/mem-eval-suite/LoCoMo_refined" target="_blank" rel="noopener noreferrer">
+              LoCoMo-Refined repository
+            </a>
+            . NeuroTrace leads MemoraX by 0.06 points, well inside the margin, so the two share the top.
+          </p>
+        </div>
+
+        <div className="nt-leaderboard" role="img" aria-label="LoCoMo-Refined leaderboard: NeuroTrace 82.71%, MemoraX 82.65%, MemOS 63.6%, MemPalace 58.68%, EverMemOS 58.25%, Mem0 48.91%">
+          {LEADERBOARD.map((row) => (
+            <div className={`nt-bar-row is-${row.tone}`} key={row.name}>
+              <div className="nt-bar-name">
+                {row.name}
+                <span>{row.note}</span>
+              </div>
+              <div className="nt-bar-track">
+                <div className="nt-bar-fill" style={{ width: `${row.score}%` }} />
+              </div>
+              <div className="nt-bar-score">{row.score.toFixed(2)}%</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="nt-section" aria-labelledby="nt-r-hard">
+        <div className="nt-section-head">
+          <div>
+            <p className="ab-label">Why this is hard</p>
+            <h2 id="nt-r-hard">A Judge That Does Not Give Credit for Being Close</h2>
+          </div>
+          <p className="nt-section-note">
+            The original LoCoMo judge accepts an answer that touches the right topic. The refined judge accepts it only if
+            it is right in the way a person would check it.
+          </p>
+        </div>
+
+        <div className="nt-table-wrap">
+          <table className="nt-table">
+            <tbody>
+              <tr><td>Dates</td><td>The answer must match the exact unit asked for. A day is wrong where the answer is a month, and a computed date is wrong where the answer is "the week before 9 June".</td></tr>
+              <tr><td>Lists</td><td>Every item must be there, and extra items generally count as wrong.</td></tr>
+              <tr><td>Questions</td><td>337 questions were corrected for ambiguous wording, reversed subjects and dates that did not match the conversations.</td></tr>
+              <tr><td>Agreement with people</td><td>86.33% agreement with five human annotators on 300 samples, against 43.67% for the original judge.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div className="nt-table-wrap">
+          <table className="nt-table">
+            <thead>
+              <tr>
+                <th>System</th>
+                <th>Original LoCoMo Judge</th>
+                <th>Refined Judge</th>
+                <th>Points Lost</th>
+              </tr>
+            </thead>
+            <tbody>
+              {DROPS.map((r) => (
+                <tr className={r.win ? "is-summary" : ""} key={r.name}>
+                  <td>{r.name}</td>
+                  <td>{r.original}</td>
+                  <td><strong>{r.refined}</strong></td>
+                  <td>{r.drop}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="nt-section-note">
+          Other systems' original-judge scores are their refined score plus the drop listed by the maintainers.
+          NeuroTrace's were measured by grading the same answers with the repository's original-judge prompt, on the same
+          Qwen3-14B judge model.
+        </p>
+      </section>
+
+      <section className="nt-section" aria-labelledby="nt-r-twice">
+        <div className="nt-section-head">
+          <div>
+            <p className="ab-label">Two benchmarks, one memory</p>
+            <h2 id="nt-r-twice">89.4% on LoCoMo, 82.71% on LoCoMo-Refined</h2>
+          </div>
+          <p className="nt-section-note">
+            The same NeuroTrace memories answered both. On the original LoCoMo, graded with Mem0's published judge,
+            they scored{" "}
+            <a href="/blog/neurotrace-locomo-benchmark/">89.4% across 1,540 questions</a>. On the refined edition, graded
+            with the strict judge, 82.71%. Every conversation scores 77% or higher.
+          </p>
+        </div>
+
+        <div className="nt-table-wrap">
+          <table className="nt-table">
+            <thead>
+              <tr>
+                <th>Question Type</th>
+                <th>Questions</th>
+                <th>Refined Judge</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CATEGORIES.map((r) => (
+                <tr className={r.summary ? "is-summary" : ""} key={r.name}>
+                  <td>{r.name}</td>
+                  <td>{r.n.toLocaleString()}</td>
+                  <td><strong>{r.score}</strong></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="nt-table-wrap">
+          <table className="nt-table">
+            <thead>
+              <tr>
+                <th>Conversation</th>
+                <th>Speakers</th>
+                <th>Questions</th>
+                <th>Refined Judge</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CONVERSATIONS.map((r) => (
+                <tr key={r.conv}>
+                  <td>{r.conv}</td>
+                  <td>{r.speakers}</td>
+                  <td>{r.n}</td>
+                  <td><strong>{r.score}</strong></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="nt-section" aria-labelledby="nt-r-method">
+        <div className="nt-section-head">
+          <div>
+            <p className="ab-label">Protocol</p>
+            <h2 id="nt-r-method">How We Tested</h2>
+          </div>
+          <p className="nt-section-note">
+            Every question graded, nothing excluded or re-run. Open to independent verification: on request we will
+            re-run the full evaluation under third-party supervision.
+          </p>
+        </div>
+
+        <div className="nt-table-wrap">
+          <table className="nt-table">
+            <tbody>
+              {PROTOCOL.map(([k, v]) => (
+                <tr key={k}><td>{k}</td><td>{v}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="nt-section" aria-labelledby="nt-r-proof">
+        <div className="nt-section-head">
+          <div>
+            <p className="ab-label">Proof</p>
+            <h2 id="nt-r-proof">Every Answer and Every Verdict</h2>
+          </div>
+          <p className="nt-section-note">
+            The predictions file is in the repository's submission format and can be scored by anyone with the official
+            evaluator. The verdicts file lists, for every question, the answer NeuroTrace gave and how each grading pass
+            judged it.
+          </p>
+        </div>
+        <ul className="nt-downloads">
+          <li><a href="/research/locomo-refined/neurotrace-predictions.jsonl" download>neurotrace-predictions.jsonl</a> · 1,382 answers, submission format</li>
+          <li><a href="/research/locomo-refined/neurotrace-verdicts.jsonl" download>neurotrace-verdicts.jsonl</a> · question, reference answer, NeuroTrace's answer and all three verdicts</li>
+        </ul>
+      </section>
+
+      <div className="nt-principles">
+        <section>
+          <span>01</span>
+          <h3>What the margin means.</h3>
+          <p>
+            NeuroTrace and MemoraX are 0.06 points apart, inside a ±2-point margin. The fair reading is that both sit at
+            the top, and that every other measured system is at least 19 points behind.
+          </p>
+        </section>
+        <section>
+          <span>02</span>
+          <h3>Scope and caveats.</h3>
+          <p>
+            The score is self-run and awaits maintainer verification. NeuroTrace answered with DeepSeek-V4.1-Flash; the
+            other listed systems answered with GPT-4o mini. Both are small, low-cost models, but they are not the same model.
+          </p>
+        </section>
+        <section>
+          <span>03</span>
+          <h3>Why it matters.</h3>
+          <p>
+            A strict judge rewards a memory that keeps what actually happened, when it happened and everything that was
+            said, and gives no credit for answers that are only nearby. That is the memory NeuroTrace was built to be,
+            running privately on the user's own PC.
+          </p>
+        </section>
+      </div>
+
+      <section className="nt-refs" aria-label="References">
+        <h3>References</h3>
+        <ol>
+          <li>
+            LoCoMo-Refined:{" "}
+            <a href="https://github.com/mem-eval-suite/LoCoMo_refined" target="_blank" rel="noopener noreferrer">mem-eval-suite/LoCoMo_refined</a>
+          </li>
+          <li>
+            Maharana et al., <em>Evaluating Very Long-Term Conversational Memory of LLM Agents</em> (LoCoMo), 2024:{" "}
+            <a href="https://arxiv.org/abs/2402.17753" target="_blank" rel="noopener noreferrer">arXiv:2402.17753</a>
+          </li>
+          <li>
+            XOS1 NeuroTrace on LoCoMo (89.4%):{" "}
+            <a href="/blog/neurotrace-locomo-benchmark/">full report</a>
+          </li>
+        </ol>
+      </section>
+    </div>
+  );
+}

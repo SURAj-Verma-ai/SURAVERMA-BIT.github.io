@@ -1,0 +1,14 @@
+{
+  "id": "neurotrace-locomo-benchmark",
+  "category": "Research",
+  "title": "XOS1 NeuroTrace scores 89.4% on LoCoMo.",
+  "summary": "Built so your PC remembers a lifetime locally, XOS1 NeuroTrace scored 89.4% on LoCoMo on its first full run with DeepSeek-V4.1-Flash and 82 ms local recall.",
+  "image": "/media/editorial/neurotrace-locomo-1200.webp",
+  "imageSmall": "/media/editorial/neurotrace-locomo-480.webp",
+  "alt": "Minimalist architectural still life of ivory and slate plates aligned with brushed bronze on sunlit sandstone, representing XOS1 NeuroTrace structured continuity",
+  "publishedAt": "2026-12-07T18:00:00Z",
+  "status": "published",
+  "paragraphs": [
+    "XOS1 NeuroTrace is designed as one of the world's best memory architectures for personal AI, built specifically for multi-year personal continuity centered around a single user on their own hardware, and scored 89.4% on LoCoMo (holding 89.0% on held-out conversations 1 to 9, 94.0% multi-hop, 91.6% temporal) using DeepSeek-V4.1-Flash with 3,169 mean tokens and 82 ms CPU recall."
+  ]
+}

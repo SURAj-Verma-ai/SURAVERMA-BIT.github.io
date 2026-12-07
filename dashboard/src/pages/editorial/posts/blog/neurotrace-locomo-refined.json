@@ -1,0 +1,14 @@
+{
+  "id": "neurotrace-locomo-refined",
+  "category": "Research",
+  "title": "XOS1 NeuroTrace tops LoCoMo-Refined at 82.71% on its first run.",
+  "summary": "LoCoMo-Refined is the stricter edition of the LoCoMo memory benchmark, where leading memory systems score 48.91% (Mem0) to 82.65% (MemoraX). XOS1 NeuroTrace scored 82.71% on its first run, the highest on the leaderboard.",
+  "image": "/media/editorial/neurotrace-locomo-1200.webp",
+  "imageSmall": "/media/editorial/neurotrace-locomo-480.webp",
+  "alt": "Minimalist architectural still life of ivory and slate plates aligned with brushed bronze on sunlit sandstone, representing XOS1 NeuroTrace structured continuity",
+  "publishedAt": "2026-12-08T18:00:00Z",
+  "status": "published",
+  "paragraphs": [
+    "On LoCoMo-Refined, the corrected edition of the LoCoMo long-term memory benchmark with a stricter judge, XOS1 NeuroTrace scored 82.71% across all 1,382 questions (83.16% text-only), level with MemoraX AI (82.65%) at the top of the leaderboard and 33.8 points above Mem0 (48.91%). Self-run with the official judge and code, graded twice with identical results, and submitted for maintainer verification."
+  ]
+}

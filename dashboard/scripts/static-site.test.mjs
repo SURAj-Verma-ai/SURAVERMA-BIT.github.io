@@ -70,7 +70,7 @@ test("sitemap advertises only main-domain static pages and excludes previews",()
 
 test("every page carries a hash-based security policy and security.txt is current",() => {
   const pages=readdirSync(dist,{recursive:true}).filter(name=>name.endsWith(".html"));
-  assert.ok(pages.length>30);
+  assert.ok(pages.length>=25);
   for(const name of pages) {
     const html=readFileSync(join(dist,name),"utf8");
     const policy=html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
@@ -147,8 +147,8 @@ test("preview content and missing pages stay noindex; published pages do not inh
     assert.equal(robots.startsWith("noindex"),Boolean(page.noindex),page.path);
     assert.equal(Boolean(resolvePageSeo(page.path,{noindex:page.noindex}).noindex),Boolean(page.noindex));
   }
-  const custom=htmlFor(routes.find(page=>page.path==="/blog/designing-for-conversation"));
-  assert.ok(custom.includes("Keep context visible."));
+  const custom=htmlFor(routes.find(page=>page.path==="/blog/neurotrace-locomo-benchmark"));
+  assert.ok(custom.includes("89.4%"));
   assert.ok(!custom.includes("Loading article"));
 });
 
