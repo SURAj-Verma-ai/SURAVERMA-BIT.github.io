@@ -42,7 +42,7 @@ Last updated: 2026-12-07. [Full XOS1 product and architecture reference](https:/
 - [About XiteAI](https://xiteai.com/about/)
 - [Press kit](https://xiteai.com/press/)
 - [Careers](https://xiteai.com/careers/)
-- [Blog](https://xiteai.com/blog/): published research and open-source engineering reports ([NeuroTrace 89.4% LoCoMo Benchmark](https://xiteai.com/blog/neurotrace-locomo-benchmark/), [NeuroTrace 82.71% LoCoMo-Refined](https://xiteai.com/blog/neurotrace-locomo-refined/), [XGalaxy Live Nervous System](https://xiteai.com/blog/xgalaxy-living-nervous-system/))
+- [Blog](https://xiteai.com/blog/): published research and open-source engineering reports ([NeuroTrace 89.4% LoCoMo Benchmark](https://xiteai.com/blog/neurotrace-locomo-benchmark/), [NeuroTrace 82.71% LoCoMo-Refined](https://xiteai.com/blog/neurotrace-locomo-refined/))
 - [News](https://xiteai.com/news/): company announcements
 
 ## Policies
