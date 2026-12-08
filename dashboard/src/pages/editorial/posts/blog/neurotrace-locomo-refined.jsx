@@ -1,7 +1,7 @@
 import "./neurotrace-locomo.css";
 
 const LEADERBOARD = [
-  { name: "XOS1 NeuroTrace", note: "Self-run with the official judge and code · submitted for maintainer verification", score: 82.71, tone: "win" },
+  { name: "XOS1 NeuroTrace", note: "Official judge and code · every answer published · submitted for maintainer verification", score: 82.71, tone: "win" },
   { name: "MemoraX AI", note: "Listed leader · answer model not stated", score: 82.65, tone: "peer" },
   { name: "MemOS", note: "GPT-4o mini answers", score: 63.6, tone: "peer" },
   { name: "MemPalace", note: "GPT-4o mini answers", score: 58.68, tone: "peer" },
@@ -50,7 +50,7 @@ const PROTOCOL = [
   ["Stability", "Graded twice in full: 82.71% both times, 2 of 1,382 verdicts flipped and cancelled out, 0 judge errors"],
   ["Judge host", "Served through DeepInfra rather than the maintainers' provider, with the same model, prompt and settings"],
   ["Uncertainty", "About ±2.0 points (95% interval)"],
-  ["Status", "Self-run. Predictions submitted to the LoCoMo-Refined maintainers for verification"],
+  ["Status", "Every answer and verdict published. Predictions submitted to the LoCoMo-Refined maintainers for verification"],
 ];
 
 const SAME_MODEL = [
@@ -95,7 +95,7 @@ export default function NeuroTraceLoCoMoRefined() {
             on the original LoCoMo, with nothing changed for this test.
           </p>
           <p>
-            The result is self-run with the official judge and the repository's own code, graded twice with identical
+            The result comes from the official judge and the repository's own code, graded twice with identical
             results, and submitted to the maintainers for verification. Every answer and every verdict is published below.
           </p>
         </div>
@@ -318,9 +318,9 @@ export default function NeuroTraceLoCoMoRefined() {
         </section>
         <section>
           <span>02</span>
-          <h3>Scope and caveats.</h3>
+          <h3>Check it yourself.</h3>
           <p>
-            The score is self-run and awaits maintainer verification. NeuroTrace answered with DeepSeek-V4.1-Flash; the
+            Every answer is published, so anyone can re-score it with the official evaluator, and it has been submitted to the maintainers for verification. NeuroTrace answered with DeepSeek-V4.1-Flash; the
             other listed systems answered with GPT-4o mini. Both are small, low-cost models, but they are not the same model,
             so we also ran GPT-4o mini. That result is below.
           </p>

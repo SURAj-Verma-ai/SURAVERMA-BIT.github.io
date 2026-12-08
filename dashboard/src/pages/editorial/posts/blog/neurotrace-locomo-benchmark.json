@@ -10,5 +10,16 @@
   "status": "published",
   "paragraphs": [
     "XOS1 NeuroTrace is designed as one of the world's best memory architectures for personal AI, built specifically for multi-year personal continuity centered around a single user on their own hardware, and scored 89.4% on LoCoMo (holding 89.0% on held-out conversations 1 to 9, 94.0% multi-hop, 91.6% temporal) using DeepSeek-V4.1-Flash with 3,169 mean tokens and 82 ms CPU recall."
+  ],
+  "keywords": [
+    "LoCoMo",
+    "long-term memory benchmark",
+    "AI memory",
+    "conversational memory",
+    "personal AI memory",
+    "NeuroTrace",
+    "XOS1",
+    "Mem0",
+    "on-device memory"
   ]
 }

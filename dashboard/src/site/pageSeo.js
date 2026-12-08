@@ -27,7 +27,7 @@ export const pageSeo = {
   "/pricing/max": {title:"XOS1 Max — Model Access, Usage & Pricing | XiteAI",description:"Explore XOS1 Max for extensive daily use, with full model selection, the highest usage allowance and priority processing. Compare planned subscriptions."},
   "/faq": {title:"XOS1 FAQ — NeuroTrace, Automation, Privacy & Pricing | XiteAI",description:"Find answers on XOS1 for Windows: FlowSpeak & Barge voice, NeuroTrace memory, TimeLoop & KeySafe automation, privacy, pricing and age controls."},
   "/news": {title:"XiteAI News — XOS1 & Company Announcements",description:"Explore XiteAI’s News page for company and XOS1 product announcements. Current editorial previews are clearly marked as sample content and dates."},
-  "/blog": {title:"XiteAI Blog — AI, Memory & Interface Design",description:"Explore engineering, design and ideas behind XOS1 on the XiteAI Blog. Current essays are editorial previews with sample content and dates."},
+  "/blog": {title:"XiteAI Blog — AI Memory Research & Engineering",description:"Research and engineering reports from XiteAI, including XOS1 NeuroTrace results on the LoCoMo and LoCoMo-Refined long-term memory benchmarks, with every answer published."},
   "/careers": {title:"Careers at XiteAI — Help Build XOS1",description:"Learn about working at XiteAI, our principles and interview process. Explore open roles on the Terminal or find information for invited candidates."},
   "/press": {title:"XiteAI Press Kit — Startup Facts, Logos & Media",description:"Official facts on XiteAI (founded July 2024 by CEO Suraj Verma), XOS1 and the SUPERXOS1 roadmap, plus logos, brand assets and press desk contact."},
   "/legal": {title:"XiteAI Legal — XOS1 Terms, Privacy & Policies",description:"Read XiteAI’s published company, service, privacy, security and support policies for XOS1 and the Terminal. See which policies are still unpublished."},
@@ -55,6 +55,7 @@ const organizationId = `${SEO_ORIGIN}/#organization`;
 const founderId = `${SEO_ORIGIN}/#founder`;
 const websiteId = `${SEO_ORIGIN}/#website`;
 const softwareId = `${SEO_ORIGIN}/#xos1`;
+const neurotraceId = `${SEO_ORIGIN}/#neurotrace`;
 export function pageGraph(meta) {
   if (pagePath(meta.path) === "/404") return null;
   const url = canonicalUrl(meta.path);
@@ -137,7 +138,11 @@ export function pageGraph(meta) {
   }
   if (meta.article?.status === "published") {
     const post = meta.article;
-    graph.push({"@type":meta.path.startsWith("/news/") ? "NewsArticle" : "BlogPosting","@id":`${url}#article`,headline:post.title,description:post.summary,image:[webpage.primaryImageOfPage.url],datePublished:post.publishedAt,...(post.updatedAt ? {dateModified:post.updatedAt} : {}),author:{"@id":organizationId},publisher:{"@id":organizationId},mainEntityOfPage:{"@id":webpage["@id"]}});
+    const datasets = (post.datasets || []).map((set,i) => ({"@type":"Dataset","@id":`${url}#dataset-${i+1}`,name:set.name,description:set.description,url,creator:{"@id":organizationId},isAccessibleForFree:true,distribution:set.files.map(file => ({"@type":"DataDownload",encodingFormat:"application/jsonl",contentUrl:SEO_ORIGIN+file}))}));
+    const research = post.category === "Research" && post.keywords?.includes("NeuroTrace");
+    graph.push({"@type":meta.path.startsWith("/news/") ? "NewsArticle" : "BlogPosting","@id":`${url}#article`,headline:post.title,description:post.summary,image:[webpage.primaryImageOfPage.url],datePublished:post.publishedAt,...(post.updatedAt ? {dateModified:post.updatedAt} : {}),...(post.keywords ? {keywords:post.keywords.join(", ")} : {}),...(research ? {about:{"@id":neurotraceId}} : {}),...(datasets.length ? {hasPart:datasets.map(set => ({"@id":set["@id"]}))} : {}),author:{"@id":founderId},publisher:{"@id":organizationId},mainEntityOfPage:{"@id":webpage["@id"]}});
+    if (research) graph.push({"@type":"SoftwareApplication","@id":neurotraceId,name:"XOS1 NeuroTrace",applicationCategory:"AI memory architecture",operatingSystem:"Windows",description:"The on-device personal memory architecture of XOS1, built for multi-year continuity around a single user.",isPartOf:{"@id":softwareId},creator:{"@id":organizationId},url:`${SEO_ORIGIN}/`});
+    graph.push(...datasets);
   }
   return {"@context":"https://schema.org","@graph":graph};
 }

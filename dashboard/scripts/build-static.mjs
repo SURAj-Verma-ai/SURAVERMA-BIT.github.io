@@ -75,7 +75,7 @@ try {
     await writeFile(file,html);
     if(page.kind === "not-found") await writeFile(join(dist,"404.html"),html);
   }
-  const urls = routes.filter(page => !page.noindex).map(page => `<url><loc>${escape(canonicalUrl(page.path))}</loc></url>`).join("\n");
+  const urls = routes.filter(page => !page.noindex).map(page => `<url><loc>${escape(canonicalUrl(page.path))}</loc>${page.article?.publishedAt ? `<lastmod>${(page.article.updatedAt || page.article.publishedAt).slice(0,10)}</lastmod>` : ""}</url>`).join("\n");
   await writeFile(join(dist,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   // Search and AI crawlers are named so the permission is explicit, not only implied by "*".
   const aiCrawlers = ["Googlebot","Bingbot","Applebot","GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-SearchBot","Claude-User","PerplexityBot","Perplexity-User","Google-Extended","Applebot-Extended","DuckAssistBot","Meta-ExternalAgent","Amazonbot","MistralAI-User","CCBot"];
