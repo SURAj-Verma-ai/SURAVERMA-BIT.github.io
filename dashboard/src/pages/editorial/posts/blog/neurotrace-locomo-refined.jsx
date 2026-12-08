@@ -53,6 +53,22 @@ const PROTOCOL = [
   ["Status", "Self-run. Predictions submitted to the LoCoMo-Refined maintainers for verification"],
 ];
 
+const SAME_MODEL = [
+  { name: "XOS1 NeuroTrace", note: "GPT-4o mini answers · same memories, prompt and judge as the 82.71% run", score: 70.91, tone: "win" },
+  { name: "MemOS", note: "GPT-4o mini answers", score: 63.6, tone: "peer" },
+  { name: "MemPalace", note: "GPT-4o mini answers", score: 58.68, tone: "peer" },
+  { name: "EverMemOS", note: "GPT-4o mini answers", score: 58.25, tone: "peer" },
+  { name: "Mem0", note: "GPT-4o mini answers", score: 48.91, tone: "peer" },
+];
+
+const MODEL_SPLIT = [
+  { name: "Category 1 (multi-hop)", n: 213, flash: "76.53%", mini: "55.87%" },
+  { name: "Category 2 (temporal)", n: 299, flash: "84.95%", mini: "67.56%" },
+  { name: "Category 3 (open-domain)", n: 68, flash: "69.12%", mini: "58.82%" },
+  { name: "Category 4 (single-hop)", n: 802, flash: "84.66%", mini: "77.18%" },
+  { name: "All questions", n: 1382, flash: "82.71%", mini: "70.91%", summary: true },
+];
+
 export default function NeuroTraceLoCoMoRefined() {
   return (
     <div className="ab-frame nt-report">
@@ -305,7 +321,8 @@ export default function NeuroTraceLoCoMoRefined() {
           <h3>Scope and caveats.</h3>
           <p>
             The score is self-run and awaits maintainer verification. NeuroTrace answered with DeepSeek-V4.1-Flash; the
-            other listed systems answered with GPT-4o mini. Both are small, low-cost models, but they are not the same model.
+            other listed systems answered with GPT-4o mini. Both are small, low-cost models, but they are not the same model,
+            so we also ran GPT-4o mini. That result is below.
           </p>
         </section>
         <section>
@@ -318,6 +335,77 @@ export default function NeuroTraceLoCoMoRefined() {
           </p>
         </section>
       </div>
+
+      <section className="nt-section" aria-labelledby="nt-r-same">
+        <div className="nt-section-head">
+          <div>
+            <p className="ab-label">Same model as the others</p>
+            <h2 id="nt-r-same">70.91% With GPT-4o Mini, Ahead of Every System That Used It</h2>
+          </div>
+          <p className="nt-section-note">
+            The systems on the board answered with GPT-4o mini, so we ran it too. Same NeuroTrace memories, same answer
+            prompt, same official judge. The only change was the model that reads the memories and writes the answer.
+            MemoraX is left out here because its answer model is not stated.
+          </p>
+        </div>
+
+        <div className="nt-leaderboard" role="img" aria-label="LoCoMo-Refined with GPT-4o mini answers: NeuroTrace 70.91%, MemOS 63.6%, MemPalace 58.68%, EverMemOS 58.25%, Mem0 48.91%">
+          {SAME_MODEL.map((row) => (
+            <div className={`nt-bar-row is-${row.tone}`} key={row.name}>
+              <div className="nt-bar-name">
+                {row.name}
+                <span>{row.note}</span>
+              </div>
+              <div className="nt-bar-track">
+                <div className="nt-bar-fill" style={{ width: `${row.score}%` }} />
+              </div>
+              <div className="nt-bar-score">{row.score.toFixed(2)}%</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="nt-table-wrap">
+          <table className="nt-table">
+            <thead>
+              <tr>
+                <th>Question Type</th>
+                <th>Questions</th>
+                <th>DeepSeek-V4.1-Flash</th>
+                <th>GPT-4o Mini</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MODEL_SPLIT.map((r) => (
+                <tr className={r.summary ? "is-summary" : ""} key={r.name}>
+                  <td>{r.name}</td>
+                  <td>{r.n.toLocaleString()}</td>
+                  <td><strong>{r.flash}</strong></td>
+                  <td><strong>{r.mini}</strong></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="nt-prose">
+          <p>
+            On the same model, NeuroTrace leads MemOS by 7.3 points and Mem0 by 22. The 11.8 points between the two runs
+            come from the answer model, not the memory: both read the same memories for every question. Single-hop
+            lookups drop least, by 7.5 points. The drop is largest where the model has to combine several memories or work out a date from
+            them, and where GPT-4o mini often hedged or declined to answer when the memory held what it needed.
+          </p>
+          <p>
+            XOS1 answers with DeepSeek-V4.1-Flash, so 82.71% is the score of the system people actually use. The GPT-4o
+            mini run is here so the comparison with the rest of the board is like for like. It was graded once with the
+            official judge, with 0 judge errors.
+          </p>
+        </div>
+
+        <ul className="nt-downloads">
+          <li><a href="/research/locomo-refined/neurotrace-gpt4o-mini-predictions.jsonl" download>neurotrace-gpt4o-mini-predictions.jsonl</a> · 1,382 GPT-4o mini answers, submission format</li>
+          <li><a href="/research/locomo-refined/neurotrace-gpt4o-mini-verdicts.jsonl" download>neurotrace-gpt4o-mini-verdicts.jsonl</a> · question, reference answer, GPT-4o mini's answer and the refined verdict</li>
+        </ul>
+      </section>
 
       <section className="nt-refs" aria-label="References">
         <h3>References</h3>

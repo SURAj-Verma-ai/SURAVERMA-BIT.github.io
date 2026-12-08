@@ -9,6 +9,6 @@
   "publishedAt": "2026-12-08T18:00:00Z",
   "status": "published",
   "paragraphs": [
-    "On LoCoMo-Refined, the corrected edition of the LoCoMo long-term memory benchmark with a stricter judge, XOS1 NeuroTrace scored 82.71% across all 1,382 questions (83.16% text-only), level with MemoraX AI (82.65%) at the top of the leaderboard and 33.8 points above Mem0 (48.91%). Self-run with the official judge and code, graded twice with identical results, and submitted for maintainer verification."
+    "On LoCoMo-Refined, the corrected edition of the LoCoMo long-term memory benchmark with a stricter judge, XOS1 NeuroTrace scored 82.71% across all 1,382 questions (83.16% text-only), level with MemoraX AI (82.65%) at the top of the leaderboard and 33.8 points above Mem0 (48.91%). Self-run with the official judge and code, graded twice with identical results, and submitted for maintainer verification. With GPT-4o mini answers, the model the other listed systems used, NeuroTrace scored 70.91% from the same memories, prompt and judge, ahead of MemOS (63.60%) and every other system that used it."
   ]
 }
