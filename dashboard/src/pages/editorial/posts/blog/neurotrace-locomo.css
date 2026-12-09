@@ -1,3 +1,5 @@
+@import "@fontsource/inter/latin-700.css";
+
 /* Clean editorial styling for XOS1 Research & Engineering reports.
    Inherits warm paper tokens (--paper, --ink, --text, --muted, --rule, --ember)
    from site.css and editorial typography patterns from AboutPage.css / Lora + Inter.
@@ -314,16 +316,35 @@
   white-space: nowrap;
 }
 
+.nt-table td:not(:first-child) {
+  color: #544b41;
+  font-weight: 400;
+}
+
 .nt-table td strong {
   color: var(--ember);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .nt-table tr.is-summary td {
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
   color: var(--ink);
-  font-weight: 500;
+}
+
+.nt-table tr.is-summary td:first-child {
+  font-weight: 600;
+}
+
+.nt-table tr.is-summary td:not(:first-child) {
+  color: #4a4138;
+  font-weight: 400;
+}
+
+.nt-table td.is-best,
+.nt-table tr.is-summary td.is-best {
+  color: #0b0907;
+  font-weight: 700;
 }
 
 /* Open architectural spotlight (no boxed copy card) */

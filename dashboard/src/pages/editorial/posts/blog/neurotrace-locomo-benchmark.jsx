@@ -11,25 +11,25 @@ const LEADERBOARD = [
 ];
 
 const QUESTION_TYPES = [
-  { name: "Multi-hop", n: 282, judge: "94.0%", strict: "79.8%", f1: "14.6", ceiling: "96.8%", gap: "-2.8" },
+  { name: "Multi-hop", n: 282, judge: "94.0%", strict: "79.8%", f1: "14.6", ceiling: "96.8%", gap: "-2.8", judgeBest: true, gapBest: true },
   { name: "Temporal", n: 321, judge: "91.6%", strict: "81.3%", f1: "18.8", ceiling: "96.9%", gap: "-5.3" },
-  { name: "Single-hop", n: 841, judge: "88.7%", strict: "87.0%", f1: "23.0", ceiling: "97.5%", gap: "-8.8" },
+  { name: "Single-hop", n: 841, judge: "88.7%", strict: "87.0%", f1: "23.0", ceiling: "97.5%", gap: "-8.8", strictBest: true, f1Best: true, ceilingBest: true },
   { name: "Open-domain", n: 96, judge: "74.0%", strict: "68.8%", f1: "10.3", ceiling: "83.3%", gap: "-9.3" },
   { name: "All 1,540 questions", n: 1540, judge: "89.4%", strict: "83.4%", f1: "19.8", ceiling: "96.4%", gap: "-7.0", summary: true },
 ];
 
 const HELDOUT_COMPARE = [
-  { name: "Multi-hop", conv0: "96.9%", conv0N: 32, heldout: "93.6%", heldoutN: 250, ceiling: "96.8%" },
-  { name: "Temporal", conv0: "97.3%", conv0N: 37, heldout: "90.8%", heldoutN: 284, ceiling: "96.5%" },
-  { name: "Single-hop", conv0: "88.6%", conv0N: 70, heldout: "88.7%", heldoutN: 771, ceiling: "97.4%" },
-  { name: "Open-domain", conv0: "92.3%", conv0N: 13, heldout: "71.1%", heldoutN: 83, ceiling: "80.7%" },
-  { name: "Overall", conv0: "92.8%", conv0N: 152, heldout: "89.0%", heldoutN: 1388, ceiling: "96.1%", summary: true },
+  { name: "Multi-hop", conv0: "96.9%", conv0N: 32, heldout: "93.6%", heldoutN: 250, ceiling: "96.8%", heldBest: true, rowBest: "conv0" },
+  { name: "Temporal", conv0: "97.3%", conv0N: 37, heldout: "90.8%", heldoutN: 284, ceiling: "96.5%", c0Best: true, rowBest: "conv0" },
+  { name: "Single-hop", conv0: "88.6%", conv0N: 70, heldout: "88.7%", heldoutN: 771, ceiling: "97.4%", rowBest: "heldout" },
+  { name: "Open-domain", conv0: "92.3%", conv0N: 13, heldout: "71.1%", heldoutN: 83, ceiling: "80.7%", rowBest: "conv0" },
+  { name: "Overall", conv0: "92.8%", conv0N: 152, heldout: "89.0%", heldoutN: 1388, ceiling: "96.1%", summary: true, rowBest: "conv0" },
 ];
 
 const CONVERSATIONS = [
-  { conv: 0, speakers: "Caroline and Melanie (dev split)", n: 152, judge: "92.8%", strict: "88.8%", ceiling: "98.7%" },
+  { conv: 0, speakers: "Caroline and Melanie (dev split)", n: 152, judge: "92.8%", strict: "88.8%", ceiling: "98.7%", ceilBest: true },
   { conv: 1, speakers: "Jon and Gina", n: 81, judge: "88.9%", strict: "82.7%", ceiling: "97.5%" },
-  { conv: 2, speakers: "John and Maria", n: 152, judge: "97.4%", strict: "92.8%", ceiling: "98.0%", best: true },
+  { conv: 2, speakers: "John and Maria", n: 152, judge: "97.4%", strict: "92.8%", ceiling: "98.0%", best: true, judgeBest: true, strictBest: true },
   { conv: 3, speakers: "Joanna and Nate", n: 199, judge: "86.9%", strict: "79.9%", ceiling: "95.5%" },
   { conv: 4, speakers: "Tim and John", n: 178, judge: "88.2%", strict: "82.6%", ceiling: "94.4%" },
   { conv: 5, speakers: "Audrey and Andrew", n: 123, judge: "85.4%", strict: "79.7%", ceiling: "94.3%" },
@@ -199,13 +199,13 @@ export default function NeuroTraceLoCoMoBenchmark() {
             <tbody>
               {QUESTION_TYPES.map((r) => (
                 <tr className={r.summary ? "is-summary" : ""} key={r.name}>
-                  <td>{r.name}</td>
+                  <td>{r.summary ? <strong>{r.name}</strong> : r.name}</td>
                   <td>{r.n.toLocaleString()}</td>
-                  <td><strong>{r.judge}</strong></td>
-                  <td>{r.strict}</td>
-                  <td>{r.f1}</td>
-                  <td>{r.ceiling}</td>
-                  <td>{r.gap}</td>
+                  <td className={r.judgeBest ? "is-best" : ""}>{r.judge}</td>
+                  <td className={r.strictBest ? "is-best" : ""}>{r.strict}</td>
+                  <td className={r.f1Best ? "is-best" : ""}>{r.f1}</td>
+                  <td className={r.ceilingBest ? "is-best" : ""}>{r.ceiling}</td>
+                  <td className={r.gapBest ? "is-best" : ""}>{r.gap}</td>
                 </tr>
               ))}
             </tbody>
@@ -227,11 +227,11 @@ export default function NeuroTraceLoCoMoBenchmark() {
             <tbody>
               {HELDOUT_COMPARE.map((r) => (
                 <tr className={r.summary ? "is-summary" : ""} key={r.name}>
-                  <td>{r.name}</td>
+                  <td>{r.summary ? <strong>{r.name}</strong> : r.name}</td>
                   <td>{r.conv0N}</td>
-                  <td>{r.conv0}</td>
+                  <td className={r.c0Best ? "is-best" : ""}>{r.conv0}</td>
                   <td>{r.heldoutN}</td>
-                  <td><strong>{r.heldout}</strong></td>
+                  <td className={r.heldBest ? "is-best" : ""}>{r.heldout}</td>
                   <td>{r.ceiling}</td>
                 </tr>
               ))}
@@ -327,12 +327,12 @@ export default function NeuroTraceLoCoMoBenchmark() {
             <tbody>
               {CONVERSATIONS.map((c) => (
                 <tr className={c.best ? "is-summary" : ""} key={c.conv}>
-                  <td>{c.conv}</td>
+                  <td>{c.best ? <strong>{c.conv}</strong> : c.conv}</td>
                   <td>{c.speakers}</td>
                   <td>{c.n}</td>
-                  <td><strong>{c.judge}</strong></td>
-                  <td>{c.strict}</td>
-                  <td>{c.ceiling}</td>
+                  <td className={c.judgeBest ? "is-best" : ""}>{c.judge}</td>
+                  <td className={c.strictBest ? "is-best" : ""}>{c.strict}</td>
+                  <td className={c.ceilBest ? "is-best" : ""}>{c.ceiling}</td>
                 </tr>
               ))}
             </tbody>

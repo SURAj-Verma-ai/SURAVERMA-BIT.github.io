@@ -48,9 +48,9 @@ const TABLE3_COMPARE = [
     overall: "66.72%",
     f1: "0.3174",
     win: true,
-    mhWin: true,
-    csWin: true,
-    ovWin: true,
+    mhBest: true,
+    csBest: true,
+    ovBest: true,
   },
   {
     system: "GPT-4o (Full Context)",
@@ -59,6 +59,8 @@ const TABLE3_COMPARE = [
     commonsense: "62.1%",
     overall: "62.6%",
     f1: "0.335",
+    tpBest: true,
+    f1Best: true,
   },
   {
     system: "XOS1 NeuroTrace (GPT-4o mini)",
@@ -96,11 +98,11 @@ const TABLE3_COMPARE = [
 ];
 
 const CATEGORY_SPLIT = [
-  { name: "Multi-Hop", n: 301, flash: "61.35%", mini: "55.57%", flashF1: "0.3726", miniF1: "0.4006", dsJudge: "57.09%" },
-  { name: "Temporal", n: 319, flash: "68.71%", mini: "61.06%", flashF1: "0.3634", miniF1: "0.3117", dsJudge: "69.06%" },
-  { name: "Commonsense", n: 108, flash: "70.09%", mini: "62.94%", flashF1: "0.2163", miniF1: "0.2478", dsJudge: "66.23%" },
-  { name: "Overall (Macro Average)", n: 728, flash: "66.72%", mini: "59.86%", flashF1: "0.3174", miniF1: "0.3200", dsJudge: "64.13%", summary: true },
-  { name: "Overall (Micro Average)", n: 728, flash: "65.87%", mini: "59.07%", flashF1: "0.3454", miniF1: "0.3390", dsJudge: "63.69%" },
+  { name: "Multi-Hop", n: 301, flash: "61.35%", mini: "55.57%", flashF1: "0.3726", miniF1: "0.4006", dsJudge: "57.09%", rowWinner: "flash" },
+  { name: "Temporal", n: 319, flash: "68.71%", mini: "61.06%", flashF1: "0.3634", miniF1: "0.3117", dsJudge: "69.06%", rowWinner: "flash" },
+  { name: "Commonsense", n: 108, flash: "70.09%", mini: "62.94%", flashF1: "0.2163", miniF1: "0.2478", dsJudge: "66.23%", rowWinner: "flash", catBest: true },
+  { name: "Overall (Macro Average)", n: 728, flash: "66.72%", mini: "59.86%", flashF1: "0.3174", miniF1: "0.3200", dsJudge: "64.13%", summary: true, rowWinner: "flash" },
+  { name: "Overall (Micro Average)", n: 728, flash: "65.87%", mini: "59.07%", flashF1: "0.3454", miniF1: "0.3390", dsJudge: "63.69%", rowWinner: "flash" },
 ];
 
 const SAME_MODEL_BARS = [
@@ -112,15 +114,15 @@ const SAME_MODEL_BARS = [
 
 const CONVERSATIONS = [
   { conv: 0, speakers: "Emi and Elise", n: 70, flashMacro: "68.11%", flashMicro: "67.00%", miniMacro: "54.60%", miniMicro: "55.91%" },
-  { conv: 1, speakers: "Kevin and Elise", n: 73, flashMacro: "72.61%", flashMicro: "72.46%", miniMacro: "72.15%", miniMicro: "71.47%" },
+  { conv: 1, speakers: "Kevin and Elise", n: 73, flashMacro: "72.61%", flashMicro: "72.46%", miniMacro: "72.15%", miniMicro: "71.47%", miniMacBest: true, miniMicBest: true },
   { conv: 2, speakers: "Kevin and Paola", n: 71, flashMacro: "71.84%", flashMicro: "70.31%", miniMacro: "68.01%", miniMicro: "65.82%" },
-  { conv: 3, speakers: "Emi and Paola", n: 70, flashMacro: "76.39%", flashMicro: "72.01%", miniMacro: "68.75%", miniMicro: "61.25%" },
+  { conv: 3, speakers: "Emi and Paola", n: 70, flashMacro: "76.39%", flashMicro: "72.01%", miniMacro: "68.75%", miniMicro: "61.25%", flashMacBest: true },
   { conv: 4, speakers: "Nicolas and Nebraas", n: 76, flashMacro: "63.05%", flashMicro: "63.73%", miniMacro: "49.03%", miniMicro: "50.57%" },
   { conv: 5, speakers: "Vanessa and Nicolas", n: 70, flashMacro: "57.56%", flashMicro: "56.00%", miniMacro: "52.06%", miniMicro: "50.07%" },
   { conv: 6, speakers: "Nebraas and Vanessa", n: 72, flashMacro: "71.28%", flashMicro: "66.18%", miniMacro: "64.44%", miniMicro: "60.76%" },
   { conv: 7, speakers: "Akib and Muhhamed", n: 71, flashMacro: "69.24%", flashMicro: "67.72%", miniMacro: "63.05%", miniMicro: "59.79%" },
   { conv: 8, speakers: "Fahim and Akib", n: 70, flashMacro: "42.97%", flashMicro: "46.69%", miniMacro: "47.30%", miniMicro: "49.30%" },
-  { conv: 9, speakers: "Fahim and Muhhamed", n: 85, flashMacro: "69.67%", flashMicro: "74.59%", miniMacro: "55.89%", miniMicro: "64.59%" },
+  { conv: 9, speakers: "Fahim and Muhhamed", n: 85, flashMacro: "69.67%", flashMicro: "74.59%", miniMacro: "55.89%", miniMicro: "64.59%", flashMicBest: true },
 ];
 
 const PROTOCOL = [
@@ -246,12 +248,12 @@ export default function NeuroTraceRealtalkBenchmark() {
             <tbody>
               {TABLE3_COMPARE.map((row) => (
                 <tr className={row.win ? "is-summary" : ""} key={row.system}>
-                  <td>{row.system}</td>
-                  <td>{row.win ? <strong>{row.multiHop}</strong> : row.multiHop}</td>
-                  <td>{row.win ? <strong>{row.temporal}</strong> : row.temporal}</td>
-                  <td>{row.win ? <strong>{row.commonsense}</strong> : row.commonsense}</td>
-                  <td>{row.win ? <strong>{row.overall}</strong> : row.overall}</td>
-                  <td>{row.win ? <strong>{row.f1}</strong> : row.f1}</td>
+                  <td>{row.win ? <strong>{row.system}</strong> : row.system}</td>
+                  <td className={row.mhBest ? "is-best" : ""}>{row.multiHop}</td>
+                  <td className={row.tpBest ? "is-best" : ""}>{row.temporal}</td>
+                  <td className={row.csBest ? "is-best" : ""}>{row.commonsense}</td>
+                  <td className={row.ovBest ? "is-best" : ""}>{row.overall}</td>
+                  <td className={row.f1Best ? "is-best" : ""}>{row.f1}</td>
                 </tr>
               ))}
             </tbody>
@@ -305,11 +307,11 @@ export default function NeuroTraceRealtalkBenchmark() {
             <tbody>
               {CATEGORY_SPLIT.map((row) => (
                 <tr className={row.summary ? "is-summary" : ""} key={row.name}>
-                  <td>{row.name}</td>
+                  <td>{row.summary ? <strong>{row.name}</strong> : row.name}</td>
                   <td>{row.n}</td>
-                  <td><strong>{row.flash}</strong></td>
+                  <td className={row.rowWinner === "flash" ? "is-best" : ""}>{row.flash}</td>
                   <td>{row.dsJudge}</td>
-                  <td><strong>{row.mini}</strong></td>
+                  <td className={row.rowWinner === "mini" ? "is-best" : ""}>{row.mini}</td>
                   <td>{row.flashF1} / {row.miniF1}</td>
                 </tr>
               ))}
@@ -350,10 +352,10 @@ export default function NeuroTraceRealtalkBenchmark() {
                   <td>{c.conv}</td>
                   <td>{c.speakers}</td>
                   <td>{c.n}</td>
-                  <td><strong>{c.flashMacro}</strong></td>
-                  <td>{c.flashMicro}</td>
-                  <td><strong>{c.miniMacro}</strong></td>
-                  <td>{c.miniMicro}</td>
+                  <td className={c.flashMacBest ? "is-best" : ""}>{c.flashMacro}</td>
+                  <td className={c.flashMicBest ? "is-best" : ""}>{c.flashMicro}</td>
+                  <td className={c.miniMacBest ? "is-best" : ""}>{c.miniMacro}</td>
+                  <td className={c.miniMicBest ? "is-best" : ""}>{c.miniMicro}</td>
                 </tr>
               ))}
             </tbody>

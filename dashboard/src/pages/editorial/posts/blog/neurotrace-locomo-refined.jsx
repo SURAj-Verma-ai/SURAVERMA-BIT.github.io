@@ -19,7 +19,7 @@ const DROPS = [
 
 const CATEGORIES = [
   { name: "Category 1 (multi-hop)", n: 213, score: "76.53%" },
-  { name: "Category 2 (temporal)", n: 299, score: "84.95%" },
+  { name: "Category 2 (temporal)", n: 299, score: "84.95%", best: true },
   { name: "Category 3 (open-domain)", n: 68, score: "69.12%" },
   { name: "Category 4 (single-hop)", n: 802, score: "84.66%" },
   { name: "Text-only questions", n: 861, score: "83.16%" },
@@ -30,7 +30,7 @@ const CATEGORIES = [
 const CONVERSATIONS = [
   { conv: 0, speakers: "Caroline and Melanie", n: 138, score: "81.9%" },
   { conv: 1, speakers: "Jon and Gina", n: 72, score: "80.6%" },
-  { conv: 2, speakers: "John and Maria", n: 136, score: "90.4%" },
+  { conv: 2, speakers: "John and Maria", n: 136, score: "90.4%", best: true },
   { conv: 3, speakers: "Joanna and Nate", n: 179, score: "81.0%" },
   { conv: 4, speakers: "Tim and John", n: 162, score: "80.9%" },
   { conv: 5, speakers: "Audrey and Andrew", n: 114, score: "81.6%" },
@@ -62,11 +62,11 @@ const SAME_MODEL = [
 ];
 
 const MODEL_SPLIT = [
-  { name: "Category 1 (multi-hop)", n: 213, flash: "76.53%", mini: "55.87%" },
-  { name: "Category 2 (temporal)", n: 299, flash: "84.95%", mini: "67.56%" },
-  { name: "Category 3 (open-domain)", n: 68, flash: "69.12%", mini: "58.82%" },
-  { name: "Category 4 (single-hop)", n: 802, flash: "84.66%", mini: "77.18%" },
-  { name: "All questions", n: 1382, flash: "82.71%", mini: "70.91%", summary: true },
+  { name: "Category 1 (multi-hop)", n: 213, flash: "76.53%", mini: "55.87%", best: "flash" },
+  { name: "Category 2 (temporal)", n: 299, flash: "84.95%", mini: "67.56%", best: "flash" },
+  { name: "Category 3 (open-domain)", n: 68, flash: "69.12%", mini: "58.82%", best: "flash" },
+  { name: "Category 4 (single-hop)", n: 802, flash: "84.66%", mini: "77.18%", best: "flash" },
+  { name: "All questions", n: 1382, flash: "82.71%", mini: "70.91%", best: "flash", summary: true },
 ];
 
 export default function NeuroTraceLoCoMoRefined() {
@@ -191,10 +191,10 @@ export default function NeuroTraceLoCoMoRefined() {
             <tbody>
               {DROPS.map((r) => (
                 <tr className={r.win ? "is-summary" : ""} key={r.name}>
-                  <td>{r.name}</td>
-                  <td>{r.original}</td>
-                  <td><strong>{r.refined}</strong></td>
-                  <td>{r.drop}</td>
+                  <td>{r.win ? <strong>{r.name}</strong> : r.name}</td>
+                  <td className={r.win ? "is-best" : ""}>{r.original}</td>
+                  <td className={r.win ? "is-best" : ""}>{r.refined}</td>
+                  <td className={r.win ? "is-best" : ""}>{r.drop}</td>
                 </tr>
               ))}
             </tbody>
@@ -233,9 +233,9 @@ export default function NeuroTraceLoCoMoRefined() {
             <tbody>
               {CATEGORIES.map((r) => (
                 <tr className={r.summary ? "is-summary" : ""} key={r.name}>
-                  <td>{r.name}</td>
+                  <td>{r.summary ? <strong>{r.name}</strong> : r.name}</td>
                   <td>{r.n.toLocaleString()}</td>
-                  <td><strong>{r.score}</strong></td>
+                  <td className={r.best ? "is-best" : ""}>{r.score}</td>
                 </tr>
               ))}
             </tbody>
@@ -254,11 +254,11 @@ export default function NeuroTraceLoCoMoRefined() {
             </thead>
             <tbody>
               {CONVERSATIONS.map((r) => (
-                <tr key={r.conv}>
+                <tr className={r.best ? "is-summary" : ""} key={r.conv}>
                   <td>{r.conv}</td>
                   <td>{r.speakers}</td>
                   <td>{r.n}</td>
-                  <td><strong>{r.score}</strong></td>
+                  <td className={r.best ? "is-best" : ""}>{r.score}</td>
                 </tr>
               ))}
             </tbody>
@@ -402,10 +402,10 @@ export default function NeuroTraceLoCoMoRefined() {
             <tbody>
               {MODEL_SPLIT.map((r) => (
                 <tr className={r.summary ? "is-summary" : ""} key={r.name}>
-                  <td>{r.name}</td>
+                  <td>{r.summary ? <strong>{r.name}</strong> : r.name}</td>
                   <td>{r.n.toLocaleString()}</td>
-                  <td><strong>{r.flash}</strong></td>
-                  <td><strong>{r.mini}</strong></td>
+                  <td className={r.best === "flash" ? "is-best" : ""}>{r.flash}</td>
+                  <td className={r.best === "mini" ? "is-best" : ""}>{r.mini}</td>
                 </tr>
               ))}
             </tbody>
