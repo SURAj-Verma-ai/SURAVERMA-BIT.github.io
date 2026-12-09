@@ -289,6 +289,31 @@ export default function NeuroTraceLoCoMoRefined() {
         </div>
       </section>
 
+      <section className="nt-section" aria-labelledby="nt-r-cost">
+        <div className="nt-section-head">
+          <div>
+            <p className="ab-label">What an answer costs</p>
+            <h2 id="nt-r-cost">Under Half the Memory Tokens, Recalled in 82 Milliseconds</h2>
+          </div>
+          <p className="nt-section-note">
+            Measured on the LoCoMo run whose memories and answers this page reuses. The token count is what NeuroTrace
+            hands the answer model for each question, and the recall time is the whole search on an ordinary CPU with no
+            model call.
+          </p>
+        </div>
+
+        <div className="nt-table-wrap">
+          <table className="nt-table">
+            <tbody>
+              <tr><td>Memory tokens per question</td><td><strong>3,169</strong> on average · 2,874 median · 4,879 at the 90th percentile</td></tr>
+              <tr><td>The whole conversation instead</td><td>22,366 tokens on average</td></tr>
+              <tr><td>Recall time</td><td><strong>82 ms</strong> median, on a CPU, with no model call</td></tr>
+              <tr><td>Mem0, for reference</td><td>6,956 tokens per query on average, as published by Mem0 for the original LoCoMo</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section className="nt-section" aria-labelledby="nt-r-proof">
         <div className="nt-section-head">
           <div>
