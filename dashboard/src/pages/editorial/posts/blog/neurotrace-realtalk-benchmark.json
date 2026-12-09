@@ -1,0 +1,54 @@
+{
+  "id": "neurotrace-realtalk-benchmark",
+  "category": "Research",
+  "title": "XOS1 NeuroTrace tops REALTALK at 66.72%, beating GPT-4o Full Context.",
+  "summary": "Across all 728 questions on REALTALK's 21-day human chats, XOS1 NeuroTrace scores 66.72% overall ahead of GPT-4o Full Context (62.6%) and sweeps GPT-4o mini at 59.86% vs 55.9%.",
+  "image": "/media/editorial/neurotrace-realtalk-1200.webp",
+  "imageSmall": "/media/editorial/neurotrace-realtalk-480.webp",
+  "alt": "66.72%, XOS1 NeuroTrace's overall score on REALTALK, set in ivory serif on a warm dark background",
+  "publishedAt": "2026-12-09T19:00:00Z",
+  "status": "published",
+  "paragraphs": [
+    "On REALTALK, a 21-day corpus of real human messaging conversations rather than synthetic LLM dialogue, XOS1 NeuroTrace scored 66.72% overall across all 728 questions with DeepSeek-V4.1-Flash, outperforming GPT-4o Full Context (62.6%) by 4.12 points and GPT-4o Event Memory (37.2%) by 29.52 points from ~6,127 mean tokens and 94.6 ms local CPU recall. Tested on GPT-4o mini using the same memories, NeuroTrace scored 59.86% overall, sweeping GPT-4o mini Full Context (55.9%) across Multi-Hop, Temporal, Commonsense, Overall and Lexical F1, and all 728 predictions and judge verdicts are published."
+  ],
+  "keywords": [
+    "REALTALK",
+    "long-term memory benchmark",
+    "AI memory",
+    "conversational memory",
+    "personal AI memory",
+    "NeuroTrace",
+    "XOS1",
+    "GPT-4o",
+    "GPT-4o mini",
+    "on-device memory"
+  ],
+  "datasets": [
+    {
+      "name": "XOS1 NeuroTrace REALTALK predictions and verdicts (DeepSeek-V4.1-Flash)",
+      "description": "All 728 REALTALK predictions and official judge scores for XOS1 NeuroTrace with DeepSeek-V4.1-Flash (66.72% macro overall).",
+      "files": [
+        "/research/realtalk/neurotrace-realtalk-deepseek-predictions.jsonl",
+        "/research/realtalk/neurotrace-realtalk-deepseek-verdicts.jsonl"
+      ]
+    },
+    {
+      "name": "XOS1 NeuroTrace REALTALK predictions and verdicts (GPT-4o mini)",
+      "description": "All 728 REALTALK predictions and official judge scores for XOS1 NeuroTrace with GPT-4o mini (59.86% macro overall), matching the official Table 3 answer model.",
+      "files": [
+        "/research/realtalk/neurotrace-realtalk-gpt4o-mini-predictions.jsonl",
+        "/research/realtalk/neurotrace-realtalk-gpt4o-mini-verdicts.jsonl"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "name": "REALTALK: A 21-Day Real-World Dataset for Long-Term Conversation (arXiv:2502.13270)",
+      "url": "https://arxiv.org/abs/2502.13270"
+    },
+    {
+      "name": "danny911kr/REALTALK benchmark repository",
+      "url": "https://github.com/danny911kr/REALTALK"
+    }
+  ]
+}

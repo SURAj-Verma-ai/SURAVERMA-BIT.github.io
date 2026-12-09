@@ -150,6 +150,11 @@ test("preview content and missing pages stay noindex; published pages do not inh
   const custom=htmlFor(routes.find(page=>page.path==="/blog/neurotrace-locomo-benchmark"));
   assert.ok(custom.includes("89.4%"));
   assert.ok(!custom.includes("Loading article"));
+  const realtalk=htmlFor(routes.find(page=>page.path==="/blog/neurotrace-realtalk-benchmark"));
+  assert.ok(realtalk.includes("66.72%"));
+  assert.ok(realtalk.includes("59.86%"));
+  assert.ok(!realtalk.includes("—"), "REALTALK blog has an em dash");
+  assert.ok(!realtalk.includes("Loading article"));
 });
 
 test("legacy URLs redirect to canonical pages and query parameters do not fragment identity",() => {
