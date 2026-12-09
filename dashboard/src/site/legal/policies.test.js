@@ -89,8 +89,9 @@ test("planned consumer prices are shared and unfinished policies stay unpublishe
 
 test("privacy separates development providers and planned biometric controls from production", () => {
   const privacy = readFileSync(new URL("./Privacy.jsx", import.meta.url), "utf8");
-  assert.match(privacy, /DeepInfra is used for development testing/);
-  assert.match(privacy, /Cerebras and Groq are candidates, not confirmed production recipients/);
+  assert.match(privacy, /XOS1 only uses AI providers that commit to zero retention/);
+  assert.match(privacy, /A provider that will not commit is not used/);
+  assert.match(privacy, /We do not treat a published provider policy as a signed agreement/);
   assert.match(privacy, /without a separate opt-in/);
   assert.match(privacy, /name or label may be included/);
 });

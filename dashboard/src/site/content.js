@@ -131,7 +131,7 @@ export const staysLocal = [
 
 /** Leaves the machine. Every hostname here is real. */
 export const leavesDevice = [
-  { what: "AI request text and relevant context", where: "XiteAI gateway → the provider configured for your release" },
+  { what: "AI request text and relevant context", where: "XiteAI gateway → an AI provider that must commit to zero retention" },
   { what: "Install, version, update and crash information", where: "XiteAI Terminal" },
   { what: "Optional profile and tool usage reports", where: "XiteAI Terminal, only when sharing is enabled" },
   { what: "What you ask XOS1 to look up", where: "duckduckgo · brave · yahoo" },

@@ -21,5 +21,15 @@
     "XOS1",
     "Mem0",
     "on-device memory"
+  ],
+  "citations": [
+    {
+      "name": "mem0ai memory-benchmarks harness",
+      "url": "https://github.com/mem0ai/memory-benchmarks"
+    },
+    {
+      "name": "Evaluating Very Long-Term Conversational Memory of LLM Agents (LoCoMo)",
+      "url": "https://arxiv.org/abs/2402.17753"
+    }
   ]
 }

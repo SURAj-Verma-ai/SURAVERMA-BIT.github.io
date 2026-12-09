@@ -399,6 +399,19 @@ export default function NeuroTraceLoCoMoRefined() {
             mini run is here so the comparison with the rest of the board is like for like. It was graded once with the
             official judge, with 0 judge errors.
           </p>
+          <p>
+            Handing a model the answer does not guarantee that it uses it. On 1,103 questions the memory shown to the
+            model held most of the reference answer's words. DeepSeek-V4.1-Flash answered 89.8% of those correctly and
+            GPT-4o mini 78.5%. Those are shares of this smaller set, not new scores: the headline results stay 82.71%
+            and 70.91% across all 1,382 questions. On 153 of them GPT-4o mini missed what DeepSeek got right from the same memory text.
+            The strict judge counts a slightly different date as wrong, and the rest is an older model that hedges or
+            drops items from a list. A very large model can hide weak retrieval and an older small one can fail to use
+            good retrieval, so a fast mid-size model gives the fairest picture.{" "}
+            <a href="https://www.hpcwire.com/off-the-wire/exabase-achieves-highest-reported-score-on-leading-ai-memory-benchmark-using-a-smaller-cheaper-model/" target="_blank" rel="noopener noreferrer">
+              Exabase makes the first point
+            </a>{" "}
+            in its own releases.
+          </p>
         </div>
 
         <ul className="nt-downloads">

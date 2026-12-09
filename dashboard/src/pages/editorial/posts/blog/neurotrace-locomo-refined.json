@@ -42,5 +42,15 @@
         "/research/locomo-refined/neurotrace-gpt4o-mini-verdicts.jsonl"
       ]
     }
+  ],
+  "citations": [
+    {
+      "name": "LoCoMo-Refined, the corrected edition of LoCoMo",
+      "url": "https://github.com/mem-eval-suite/LoCoMo_refined"
+    },
+    {
+      "name": "Evaluating Very Long-Term Conversational Memory of LLM Agents (LoCoMo)",
+      "url": "https://arxiv.org/abs/2402.17753"
+    }
   ]
 }

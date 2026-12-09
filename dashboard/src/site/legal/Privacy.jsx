@@ -134,11 +134,11 @@ export default function Privacy() {
       </Clause>
 
       <Clause n="5" id="p5" title="Who else sees your data">
-        <p>The following services appear in the reviewed development build. This is not a confirmation of the final production provider list. DeepInfra is used for development testing; Cerebras and Groq are being evaluated for the beta launch.</p>
+        <p>The following services receive data when you use the matching features. DeepInfra is the inference provider for XOS1’s AI requests.</p>
         <DocTable
           head={["Provider", "What it receives", "Purpose"]}
           rows={[
-            [<b key="a">DeepInfra, development testing only</b>, "AI request text and relevant context through XiteAI’s gateway", "Development model calls, including replies, tool selection and memory extraction; not selected as the launch provider"],
+            [<b key="a">DeepInfra</b>, "AI request text and relevant context through XiteAI’s gateway", "Model calls, including replies, tool selection and memory extraction"],
             [<b key="c">DuckDuckGo · Brave · Yahoo</b>, "Your search phrase", "Answering questions about current events"],
             [<b key="d">Yahoo Finance · CoinGecko · NSE</b>, "The symbols you look up", "Prices and market data"],
             [<b key="e">Open-Meteo</b>, "The city or coordinates you save", "Weather"],
@@ -147,9 +147,9 @@ export default function Privacy() {
           ]}
         />
         <p>We do not sell your personal data, and we do not share it for advertising.</p>
-        <p><strong>Our provider requirements.</strong> XiteAI’s planned production policy requires zero retention of customer prompts and responses. We will not use customer content for model training or authorise our providers to do so. We are still confirming the applicable agreements, features and account controls, so zero retention is not yet a verified guarantee across every provider we use.</p>
-        <p><a href="https://docs.deepinfra.com/account/data-privacy" target="_blank" rel="noreferrer">DeepInfra’s published data policy</a> describes no training on ordinary inference content and temporary in-memory processing. It lists separate treatment for some model providers, image-generation outputs and bulk inference. The protections applicable to a request depend on the model and features used, not just the provider’s name.</p>
-        <p>Cerebras and Groq are candidates, not confirmed production recipients. We will identify the providers used by the customer release and update this notice before enabling those cloud features. Provider selection does not by itself confirm an agreement or an account’s retention settings.</p>
+        <p><strong>Our provider rule.</strong> XOS1 only uses AI providers that commit to zero retention of customer prompts and responses. A provider that will not commit is not used. We will not use customer content for model training or authorise a provider to do so. This is a condition we set for using a provider, not a feature a provider may choose to offer.</p>
+        <p><a href="https://docs.deepinfra.com/account/data-privacy" target="_blank" rel="noreferrer">DeepInfra’s published data policy</a> describes no training on ordinary inference content and no saving of it to disk. It lists separate treatment for some model providers, image-generation outputs and bulk inference. XOS1 uses short-lived prompt caching to make replies faster. DeepInfra lists cache retention apart from its zero-retention commitment, and we are confirming how the two apply. This section describes DeepInfra’s published terms. We will update it when our data processing agreement is in place.</p>
+        <p>If we change or add a provider, the same rule applies first, and we update this notice before the change reaches the app.</p>
       </Clause>
 
       <Clause n="6" id="p6" title="Why we are allowed to process it">
@@ -169,8 +169,8 @@ export default function Privacy() {
 
       <Clause n="7" id="p7" title="How long things are kept">
         <p><strong>On your device:</strong> records follow the app’s local storage and deletion behavior. Factory reset clears the app’s user state, including its conversation history, memory records and biometric templates. It does not securely wipe your disk or erase exported copies or external backups.</p>
-        <p><strong>With our AI providers:</strong> our planned production requirement is zero retention of customer prompts and responses. We are still verifying this for each provider and account. Zero retention of conversation content does not mean that account, billing or service-usage metadata is never retained.</p>
-        <p>DeepInfra’s published policy separates inference content from operational metadata and describes exceptions for particular models and features. We do not treat a published provider policy as proof of an unverified account setting or an enterprise agreement.</p>
+        <p><strong>With our AI providers:</strong> our rule is zero retention of customer prompts and responses, and a provider that will not commit to it is not used. Zero retention of conversation content does not mean that account, billing or service-usage metadata is never retained.</p>
+        <p>DeepInfra’s published policy separates inference content from operational metadata and describes exceptions for particular models and features, including prompt caching. We do not treat a published provider policy as a signed agreement, and we will update this notice when ours is in place.</p>
         <p><strong>With us:</strong> the reviewed gateway does not save request or response bodies as conversation logs. Install/check-in, support, application, account and security records are separate. A single retention schedule for those records and backups has not yet been confirmed; we do not promise automatic deletion after an invented period.</p>
         <p>Turning profile sharing off clears the optional profile fields at the next successful check-in. Turning usage sharing off stops future tool reports but does not automatically erase historical check-ins. For deletion requests, see <a href="/legal/data-deletion">Data Deletion</a>.</p>
         <p>Any child-data, guardian-verification or parental-activity records introduced by a release must have a stated purpose and a retention and deletion schedule before collection begins. They must not be kept indefinitely simply because an account remains available. That schedule and the corresponding controls have not yet been verified for the planned parental-control feature.</p>

@@ -6,7 +6,7 @@ const LEADERBOARD = [
   { name: "Hindsight (arXiv 2512.12818)", note: "Gemini-3 answer model", score: 89.61, tone: "peer" },
   { name: "XOS1 NeuroTrace (All 10 Conversations)", note: "DeepSeek-V4.1-Flash · 3,169 tokens per question · 82 ms local CPU recall", score: 89.4, tone: "win" },
   { name: "XOS1 NeuroTrace (Held-Out Conv 1 to 9)", note: "Never inspected during tuning · 1,388 questions", score: 89.0, tone: "win" },
-  { name: "Dakera (self-reported benchmark)", note: "Methodology and Recall@20 reference", score: 88.2, tone: "peer" },
+  { name: "Dakera (published benchmark)", note: "Methodology and Recall@20 reference", score: 88.2, tone: "peer" },
   { name: "Memori (GitHub README / arXiv paper)", note: "87.0% repository README · 81.95% paper (GPT-4.1-mini)", score: 87.0, tone: "peer" },
 ];
 
@@ -77,6 +77,15 @@ export default function NeuroTraceLoCoMoBenchmark() {
             published 92.5% on GPT-5, and held 89.0% on the 1,388 held-out questions.
           </p>
           <p>
+            We chose a fast mid-size model on purpose. A very large model can cover for weak retrieval by reading a pile
+            of noisy context and still finding the answer, which makes a memory look better than it is.{" "}
+            <a href="https://www.hpcwire.com/off-the-wire/exabase-achieves-highest-reported-score-on-leading-ai-memory-benchmark-using-a-smaller-cheaper-model/" target="_blank" rel="noopener noreferrer">
+              Exabase makes the same argument
+            </a>{" "}
+            in its own releases. A fast model like DeepSeek-V4.1-Flash gives a truer reading of what the memory itself
+            retrieves, and it is the model XOS1 uses.
+          </p>
+          <p>
             Reading the whole 22,366-token transcript at once scored 96.4% on the same Flash model. NeuroTrace delivered
             92.7% of that full-context accuracy from an average of just 3,169 tokens (less than half of Mem0's 6,956),
             running search locally on CPU in 82 ms with zero remote calls. A memory engineered for a real human life
@@ -120,7 +129,7 @@ export default function NeuroTraceLoCoMoBenchmark() {
               mem0ai/memory-benchmarks
             </a>{" "}
             harness, used verbatim, across all 1,540 questions. Other rows are a selection of published systems, each cited
-            from its own team on its own answering model; several other systems self-report higher LoCoMo scores.
+            from its own team on its own answering model. Some other systems publish higher LoCoMo scores, so this table shows where NeuroTrace sits and does not claim a rank.
           </p>
         </div>
 
