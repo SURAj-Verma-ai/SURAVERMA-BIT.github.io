@@ -134,7 +134,7 @@ export default function Privacy() {
       </Clause>
 
       <Clause n="5" id="p5" title="Who else sees your data">
-        <p>The following services receive data when you use the matching features. DeepInfra is the inference provider for XOS1’s AI requests.</p>
+        <p>The following services receive data when you use the matching features. DeepInfra is the current inference provider for XOS1’s AI requests and may change.</p>
         <DocTable
           head={["Provider", "What it receives", "Purpose"]}
           rows={[
@@ -148,7 +148,7 @@ export default function Privacy() {
         />
         <p>We do not sell your personal data, and we do not share it for advertising.</p>
         <p><strong>Our provider rule.</strong> XOS1 only uses AI providers that commit to zero retention of customer prompts and responses. A provider that will not commit is not used. We will not use customer content for model training or authorise a provider to do so. This is a condition we set for using a provider, not a feature a provider may choose to offer.</p>
-        <p><a href="https://docs.deepinfra.com/account/data-privacy" target="_blank" rel="noreferrer">DeepInfra’s published data policy</a> describes no training on ordinary inference content and no saving of it to disk. It lists separate treatment for some model providers, image-generation outputs and bulk inference. XOS1 uses short-lived prompt caching to make replies faster. DeepInfra lists cache retention apart from its zero-retention commitment, and we are confirming how the two apply. This section describes DeepInfra’s published terms. We will update it when our data processing agreement is in place.</p>
+        <p><a href="https://deepinfra.com/terms" target="_blank" rel="noreferrer">DeepInfra’s Terms of Service</a> commit that it will not retain, store or log customer content beyond what is needed to process and return a request, and will not use it to train, fine-tune or improve any model. Those terms take priority over DeepInfra’s other policies and documentation, and they apply to models DeepInfra hosts itself. They do not cover data kept for a feature a customer chooses to use, non-content metadata such as request counts and billing, or records kept by law or to detect fraud, security incidents or abuse. XOS1 uses short-lived prompt caching to make replies faster. DeepInfra states that cached state is held temporarily in memory only to serve requests.</p>
         <p>If we change or add a provider, the same rule applies first, and we update this notice before the change reaches the app.</p>
       </Clause>
 
@@ -170,7 +170,7 @@ export default function Privacy() {
       <Clause n="7" id="p7" title="How long things are kept">
         <p><strong>On your device:</strong> records follow the app’s local storage and deletion behavior. Factory reset clears the app’s user state, including its conversation history, memory records and biometric templates. It does not securely wipe your disk or erase exported copies or external backups.</p>
         <p><strong>With our AI providers:</strong> our rule is zero retention of customer prompts and responses, and a provider that will not commit to it is not used. Zero retention of conversation content does not mean that account, billing or service-usage metadata is never retained.</p>
-        <p>DeepInfra’s published policy separates inference content from operational metadata and describes exceptions for particular models and features, including prompt caching. We do not treat a published provider policy as a signed agreement, and we will update this notice when ours is in place.</p>
+        <p>DeepInfra’s Terms separate inference content from operational metadata and from legal, security and abuse records, and list exceptions for features a customer chooses to use. If we change provider, we update this notice before the change reaches the app.</p>
         <p><strong>With us:</strong> the reviewed gateway does not save request or response bodies as conversation logs. Install/check-in, support, application, account and security records are separate. A single retention schedule for those records and backups has not yet been confirmed; we do not promise automatic deletion after an invented period.</p>
         <p>Turning profile sharing off clears the optional profile fields at the next successful check-in. Turning usage sharing off stops future tool reports but does not automatically erase historical check-ins. For deletion requests, see <a href="/legal/data-deletion">Data Deletion</a>.</p>
         <p>Any child-data, guardian-verification or parental-activity records introduced by a release must have a stated purpose and a retention and deletion schedule before collection begins. They must not be kept indefinitely simply because an account remains available. That schedule and the corresponding controls have not yet been verified for the planned parental-control feature.</p>

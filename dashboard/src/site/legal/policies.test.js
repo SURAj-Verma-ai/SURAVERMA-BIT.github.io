@@ -91,7 +91,8 @@ test("privacy separates development providers and planned biometric controls fro
   const privacy = readFileSync(new URL("./Privacy.jsx", import.meta.url), "utf8");
   assert.match(privacy, /XOS1 only uses AI providers that commit to zero retention/);
   assert.match(privacy, /A provider that will not commit is not used/);
-  assert.match(privacy, /We do not treat a published provider policy as a signed agreement/);
+  assert.match(privacy, /Terms of Service<\/a> commit that it will not retain, store or log customer content/);
+  assert.match(privacy, /If we change provider, we update this notice before the change reaches the app/);
   assert.match(privacy, /without a separate opt-in/);
   assert.match(privacy, /name or label may be included/);
 });
