@@ -1,25 +1,32 @@
 {
   "id": "neurotrace-locomo-benchmark",
   "category": "Research",
-  "title": "XOS1 NeuroTrace scores 89.4% on LoCoMo.",
-  "summary": "Built so your PC remembers a lifetime locally, XOS1 NeuroTrace scored 89.4% on LoCoMo on its first full run with DeepSeek-V4.1-Flash and 82 ms local recall.",
+  "title": "XOS1 NeuroTrace scores 89.4% on LoCoMo with DeepSeek-V4.1-Flash.",
+  "summary": "XOS1 NeuroTrace scored 89.4% on LoCoMo with DeepSeek-V4.1-Flash, a small model, level with Hindsight on Gemini-3 and within 3 points of Mem0 on GPT-5, with 82 ms local recall.",
   "image": "/media/editorial/neurotrace-locomo-1200.webp",
   "imageSmall": "/media/editorial/neurotrace-locomo-480.webp",
   "alt": "Minimalist architectural still life of ivory and slate plates aligned with brushed bronze on sunlit sandstone, representing XOS1 NeuroTrace structured continuity",
   "publishedAt": "2026-12-07T18:00:00Z",
   "status": "published",
   "paragraphs": [
-    "XOS1 NeuroTrace is designed as one of the world's best memory architectures for personal AI, built specifically for multi-year personal continuity centered around a single user on their own hardware, and scored 89.4% on LoCoMo (holding 89.0% on held-out conversations 1 to 9, 94.0% multi-hop, 91.6% temporal) using DeepSeek-V4.1-Flash with 3,169 mean tokens and 82 ms CPU recall."
+    "XOS1 NeuroTrace, designed as one of the world's best memory architectures for personal AI, scored 89.4% on LoCoMo across all 1,540 questions (89.0% on held-out conversations 1 to 9, 94.0% multi-hop, 91.6% temporal) using DeepSeek-V4.1-Flash, a fast economical model, where the systems it sits beside were published on frontier models: Mem0's 92.5% used GPT-5 and Hindsight's 89.61% used Gemini-3. That puts NeuroTrace within 3 points of Mem0 and level with Hindsight while passing 3,169 mean tokens per question (under half of Mem0's 6,956) with 82 ms local recall on CPU. The whole run, covering memory builds, answers, grading and the full-context control, cost ₹260.64."
   ],
   "keywords": [
     "LoCoMo",
+    "LoCoMo score",
     "long-term memory benchmark",
     "AI memory",
     "conversational memory",
     "personal AI memory",
     "NeuroTrace",
     "XOS1",
+    "DeepSeek-V4.1-Flash",
+    "GPT-5",
+    "Gemini-3",
+    "frontier models",
+    "small model",
     "Mem0",
+    "Hindsight",
     "on-device memory"
   ],
   "citations": [
@@ -30,6 +37,19 @@
     {
       "name": "Evaluating Very Long-Term Conversational Memory of LLM Agents (LoCoMo)",
       "url": "https://arxiv.org/abs/2402.17753"
+    },
+    {
+      "name": "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory (arXiv:2504.19413)",
+      "url": "https://arxiv.org/abs/2504.19413"
+    },
+    {
+      "name": "Hindsight (arXiv:2512.12818)",
+      "url": "https://arxiv.org/abs/2512.12818"
+    },
+    {
+      "name": "Memori (arXiv:2603.19935)",
+      "url": "https://arxiv.org/abs/2603.19935"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-11T12:00:00Z"
 }

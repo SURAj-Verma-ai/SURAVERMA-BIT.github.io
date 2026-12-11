@@ -130,8 +130,8 @@ const PROTOCOL = [
   ["Evaluation Scope", "All 728 scorable questions across Multi-Hop (301), Temporal (319) and Commonsense (108); categories 4 and 5 omitted per the repository's evaluate_memory.py"],
   ["Scoring Metrics", "Official continuous [0, 1] GPT-4o mini judge (gpt_score) and Porter-stemmed Lexical F1 (compute_lexical_score), plus an independent DeepSeek-V4.1-Flash judge pass"],
   ["Aggregation", "Unweighted macro average across the 3 categories matching Table 3 of the REALTALK paper; micro averages across all 728 questions are reported alongside"],
-  ["Memory Engine", "Untouched production XOS1 NeuroTrace path writing 20 isolated speaker memories (1,931 active facts, 629 stories, 1,453 graph links, 0 failed writes)"],
-  ["Recall Profile", "Local ONNX CPU hybrid retrieval (94.6 ms median across all 20 memories, range 69.3 to 116.1 ms) with speaker-aware routing across retrieved memories"],
+  ["Memory Engine", "Untouched production XOS1 NeuroTrace path writing 20 isolated speaker memories (1,931 active facts, 629 stories, 0 failed writes)"],
+  ["Recall Profile", "Local CPU recall (94.6 ms median across all 20 memories, range 69.3 to 116.1 ms)"],
   ["Answer Runs", "Dual 728-question runs on the exact same 20 XOS1 memory stores: DeepSeek-V4.1-Flash (66.72%) and GPT-4o mini (59.86%), with only the final answer line passed to the judge"],
   ["Timestamps", "Conversations 1 to 9 align turn dates to session headers to match the official evaluator (which exposes session dates rather than raw UTC bubble offsets); conversation 0 used raw message timestamps"],
   ["Answer Key", "Used completely verbatim across all 728 questions without excluding speaker-swap questions, reference date typos or numeric dot-date formats"],
@@ -327,7 +327,7 @@ export default function NeuroTraceRealtalkBenchmark() {
             <h2 id="nt-rt-convs">Complete Breakdown Across Every REALTALK Chat</h2>
           </div>
           <p className="nt-section-note">
-            Building 20 isolated speaker stores produced 1,931 active facts, 629 woven stories and 1,453 graph links with
+            Building 20 isolated speaker stores produced 1,931 active facts and 629 woven stories with
             0 failed writes. Conversations 1 to 9 average 66.56% macro overall with DeepSeek-V4.1-Flash (69.41% Temporal)
             and 60.38% with GPT-4o mini (62.20% Temporal).
           </p>

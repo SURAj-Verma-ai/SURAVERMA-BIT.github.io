@@ -9,6 +9,13 @@ import { canonicalUrl, canonicalLink, resolvePageSeo, serializeSchema } from "..
 const root = resolve(import.meta.dirname,".."), dist = join(root,"dist");
 const htmlFor = page => readFileSync(page.path === "/" ? join(dist,"index.html") : join(dist,page.path.slice(1),"index.html"),"utf8");
 
+test("published pages, llms files and data do not reveal how NeuroTrace is built",() => {
+  // NeuroTrace is proprietary: the site states what it achieves (scale and scores), never the mechanism or its internal taxonomy.
+  const internals = /\bonnx\w*|MiniLM|four[- ]verb|bi-temporal|graph links|hybrid (?:search|retrieval|recall|similarity)|embedder|query encod|slot-level|adjudicat|collision guard|neural indexing|zero-model-call recall|Chronotype|Trauma Triggers|Dopamine Regulation|Nutritional Adherence|Physiological Maintenance|route[- ]replay|echo[- ]gat|execution ladder|clipnote|loopback OAuth|end-of-thought model|sample-locked|subqueue Calendar|step controls|model-step/i;
+  const files = readdirSync(dist,{recursive:true}).filter(name => /\.(html|js|txt|json|xml)$/.test(name));
+  for(const file of files) assert.doesNotMatch(readFileSync(join(dist,file),"utf8"),internals,`${file} reveals NeuroTrace internals`);
+});
+
 test("public identity is accurate and standard pages share the same footer",() => {
   const forbidden = /XiteAI Technologies (?:Pvt\.?\s*Ltd\.?|Private Limited)|U72900UP2026PTC000000|Amity|Sector 125|201313|Corporate Identity Number|registered office/i;
   const files = readdirSync(dist,{recursive:true}).filter(name => /\.(html|js|txt|json|xml|svg)$/.test(name));
@@ -149,12 +156,19 @@ test("preview content and missing pages stay noindex; published pages do not inh
   }
   const custom=htmlFor(routes.find(page=>page.path==="/blog/neurotrace-locomo-benchmark"));
   assert.ok(custom.includes("89.4%"));
+  const locomoDescription=custom.match(/<meta name="description" content="([^"]+)"/)[1];
+  for(const term of ["89.4%","DeepSeek-V4.1-Flash","Gemini-3","GPT-5"]) assert.ok(locomoDescription.includes(term),`LoCoMo description is missing ${term}`);
+  for(const term of ["frontier models","Hindsight","dateModified"]) assert.ok(custom.includes(term),`LoCoMo page SEO is missing ${term}`);
   assert.ok(!custom.includes("Loading article"));
   const realtalk=htmlFor(routes.find(page=>page.path==="/blog/neurotrace-realtalk-benchmark"));
   assert.ok(realtalk.includes("66.72%"));
   assert.ok(realtalk.includes("59.86%"));
   assert.ok(!realtalk.includes("—"), "REALTALK blog has an em dash");
   assert.ok(!realtalk.includes("Loading article"));
+  const blogIndex=htmlFor(routes.find(page=>page.path==="/blog"));
+  for(const score of ["89.4%","82.71%","66.72%"]) assert.ok(blogIndex.includes(score),`blog index SEO is missing ${score}`);
+  const faq=htmlFor(routes.find(page=>page.path==="/faq"));
+  for(const score of ["89.4%","82.71%","70.91%","66.72%"]) assert.ok(faq.includes(score),`FAQ schema is missing ${score}`);
 });
 
 test("legacy URLs redirect to canonical pages and query parameters do not fragment identity",() => {

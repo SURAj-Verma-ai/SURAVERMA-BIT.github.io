@@ -33,21 +33,21 @@ export const CHAPTERS = [
   {
     id: "memory", title: "Memory", line: "NeuroTrace: your life, remembered accurately.",
     items: [
-      ["WonderCore Memory", "Ten Wonders across 104 subcategories (78 active) and live profile cards."],
+      ["WonderCore Memory", "Ten Wonders across 106 subcategories (88 built) and live profile cards."],
       ["Quietly kept", "It remembers what matters without announcing it."],
       ["Thinking It Over", "Audits closed conversations against your exact spoken words."],
       ["The exact moment", "Episode Weaving keeps multi-turn stories in your own words."],
       ["Every memory dated", "It knows when you told it, and can say so."],
       ["The whole list", "Ask for your skills and you get every one in order."],
       ["What keeps coming back", "Notices who and what you return to, and counts it."],
-      ["One name, two people", "Strict name guards and focused disambiguation keep lives apart."],
+      ["One name, two people", "Two people with the same name never blur together."],
       ["Several of a kind", "Keeps multiple phones, emails and jobs, with one marked main."],
-      ["Changes, not mistakes", "Four-verb truth curation separates changes from impossible errors."],
+      ["Changes, not mistakes", "Tells a real change in your life apart from a mistake."],
       ["Facts that age", "Your age and college year move forward dynamically from birthdates."],
       ["Two-sided memory", "SelfCore tracks the AI's own tastes, verified by verbatim quotes."],
       ["A nightly check-up", "3 to 6 AM tidy pass reviews conflicts and asks when unsure."],
       ["Edit behind your PIN", "Inspect, fix or delete entries anytime behind your Memory PIN."],
-      ["Multi-hop graph (next)", "In development: local multi-hop entity traversal across people and events."],
+      ["Connections", "Answers questions that hop across people, like what your cousin's dad does."],
     ],
   },
   {
@@ -64,7 +64,7 @@ export const CHAPTERS = [
   {
     id: "mind", title: "Mind", line: "Many things, from one sentence, done honestly.",
     items: [
-      ["205 tools", "Picked for you as you speak."],
+      ["191 tools", "Picked for you as you speak."],
       ["Several at once", "One sentence, many actions, in the right order."],
       ["Shared Undo", "Takes back its own last change."],
       ["Truth Check", "Reads back real outcomes and tells you if anything fails."],
@@ -72,7 +72,7 @@ export const CHAPTERS = [
       ["Says what's broken", "Once, plainly, and loses nothing meanwhile."],
       ["Talks like a person", "Plain and warm, with the AI speech habits cut out."],
       ["WebResearch", "Many searches, pages read in full, sources cited."],
-      ["MCP & Connectors", "Gmail live today, with 1,000+ app integrations in development."],
+      ["MCP & Connectors", "39 services ready, any MCP server by link: 1,000+ apps."],
     ],
   },
   {
@@ -135,7 +135,7 @@ export const CHAPTERS = [
   {
     id: "next", title: "Arriving next", line: "Built, and switching on soon.",
     items: [
-      ["TimeLoop", "Recurring routines and Keep Eye On watches with zero-model replay."],
+      ["TimeLoop", "Recurring routines and Keep Eye On watches, repeat runs with no model call."],
       ["2,304 personas", "A starting personality made from your choices."],
       ["Face ID", "Confirms it's really you. No photos, ever."],
       ["Stranger Lockdown", "Locks itself when someone unfamiliar persists."],

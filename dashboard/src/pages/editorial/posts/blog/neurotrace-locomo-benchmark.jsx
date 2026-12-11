@@ -177,8 +177,7 @@ export default function NeuroTraceLoCoMoBenchmark() {
             <h2 id="nt-categories-title">94.0% Multi-Hop and 91.6% Temporal Accuracy</h2>
           </div>
           <p className="nt-section-note">
-            Running all 20 speaker memories produced 1,840 structured facts, 941 first-person stories, and 615 graph
-            links with zero failed writes across all 20 memory builds. Multi-hop synthesis trails the full-transcript ceiling
+            Running all 20 speaker memories produced 1,840 structured facts and 941 first-person stories with zero failed writes across all 20 memory builds. Multi-hop synthesis trails the full-transcript ceiling
             by only 2.8 points.
           </p>
         </div>
@@ -356,8 +355,8 @@ export default function NeuroTraceLoCoMoBenchmark() {
           <h3>Recall that never leaves the PC.</h3>
           <p>
             NeuroTrace separates working session context (Active Cortex), 104 structured life domains (WonderCore
-            Memory), and curated truth updates with entity collision checks (NeuroWeave). Retrieval executes
-            locally on the user's PC with zero cloud vector lookups: 82 ms per question in this run.
+            Memory), and curated truth updates (NeuroWeave). Retrieval executes
+            locally on the user's PC with no cloud lookups: 82 ms per question in this run.
           </p>
           <dl className="nt-arch-specs">
             <div>
@@ -399,7 +398,7 @@ export default function NeuroTraceLoCoMoBenchmark() {
               <tr><td>Control</td><td>The same model reading each full transcript: 96.4%</td></tr>
               <tr><td>Held-out split</td><td>Development on conversation 0 only; conversations 1 to 9 unseen until the scored run (89.0%)</td></tr>
               <tr><td>Memory build</td><td>XOS1's own write path with the original timestamps, one memory per speaker; 0 failed writes across all 20 memory builds</td></tr>
-              <tr><td>Recall settings</td><td>A wider recall budget than the desktop default (lower relevance floor, more stories per answer)</td></tr>
+              <tr><td>Recall settings</td><td>A wider recall budget than the desktop default</td></tr>
               <tr><td>Uncertainty</td><td>About ±1.5 points (95% interval); separate memory builds vary by 2 to 3 points per conversation</td></tr>
               <tr><td>Answer key</td><td>Used as published, including the ~6.4% of reference answers Penfield Labs found to be wrong</td></tr>
               <tr><td>Code</td><td>One pinned XOS1 snapshot, unchanged for the whole run</td></tr>
