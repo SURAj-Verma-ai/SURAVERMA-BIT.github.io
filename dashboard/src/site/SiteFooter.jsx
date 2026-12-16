@@ -21,7 +21,7 @@ const COLUMNS = [
     links: [
       { to: "/", label: "XOS1" },
       { to: "/pricing", label: "Pricing" },
-      { href: "https://xtec.xiteai.com/download", label: "Download" },
+      { soon: true, label: "Download: coming soon" },
       { href: "https://xtec.xiteai.com/#help", label: "Help desk" },
       { to: "/faq", label: "FAQ" },
       { to: "/legal/privacy", label: "Where data goes" },
@@ -36,6 +36,7 @@ const COLUMNS = [
       { to: "/blog", label: "Blog" },
       { to: "/careers", label: "Careers" },
       { to: "/press", label: "Press" },
+      { to: "/changelog", label: "Changelog" },
       { to: "https://xtec.xiteai.com/community", label: "Community" },
       { to: "https://xtec.xiteai.com/contact", label: "Contact" },
     ],
@@ -54,6 +55,7 @@ const COLUMNS = [
 const LEGAL = ["terms", "privacy", "cookie-policy", "refund-policy"];
 
 function Item({ l }) {
+  if (l.soon) return <span className="ft-link ft-soon">{l.label}</span>;
   return l.to
     ? <Link to={l.to} className="ft-link">{l.label}</Link>
     : <a href={l.href} className="ft-link">{l.label}</a>;
@@ -67,7 +69,7 @@ export default function SiteFooter() {
           <p className="ft-line">Building the intelligence every computer will run on.</p>
           <div className="ft-go">
             <Link to="https://xtec.xiteai.com/contact" className="ft-pill">Contact XiteAI <span aria-hidden="true">→</span></Link>
-            <a href="https://xtec.xiteai.com/download" className="ft-plain">Download XOS1</a>
+            <span className="ft-plain ft-soon">XOS1 for Windows: coming soon</span>
           </div>
         </div>
 

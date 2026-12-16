@@ -34,7 +34,7 @@ function SayIt({ on, foot = on }) {
         transition={{ duration: foot ? 1 : 0.3, ease: EASE }}>
         <p className="xp-hero-name">XOS1 <span>for Windows</span></p>
         <p className="xp-hero-sub">An AI that lives on your PC. You say what you need, and it happens.</p>
-        <a className="xp-btn" href="https://xtec.xiteai.com/download" tabIndex={foot ? 0 : -1}>Download for Windows</a>
+        <span className="xp-btn xp-soon" aria-disabled="true">Coming soon to Windows</span>
       </motion.div>
     </div>
   );

@@ -15,6 +15,7 @@ const NotFoundPage = lazy(() => import("./pages/not-found/NotFoundPage.jsx"));
 const EditorialPage = lazy(() => import("./pages/editorial/EditorialPage.jsx"));
 const CareersPage = lazy(() => import("./pages/careers/CareersPage.jsx"));
 const PressPage = lazy(() => import("./pages/press/PressPage.jsx"));
+const ChangelogPage = lazy(() => import("./pages/changelog/ChangelogPage.jsx"));
 const SitemapPage = lazy(() => import("./pages/sitemap/SitemapPage.jsx"));
 const ConnectorGuide = lazy(() => import("./pages/connectors/ConnectorGuide.jsx"));
 const LegalHub = lazy(() => import("./site/legal/LegalHub.jsx"));
@@ -37,6 +38,7 @@ export default function App({ initialPages = {} }) {
   const Editorial = initialPages.editorial || EditorialPage;
   const Careers = initialPages.careers || CareersPage;
   const Press = initialPages.press || PressPage;
+  const Changelog = initialPages.changelog || ChangelogPage;
   const Sitemap = initialPages.sitemap || SitemapPage;
   const Connectors = initialPages.connectors || ConnectorGuide;
   const Legal = initialPages.legal || LegalHub;
@@ -61,6 +63,7 @@ export default function App({ initialPages = {} }) {
         <Route path="/blog/:slug" element={<Editorial kind="blog" />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/press" element={<Press />} />
+        <Route path="/changelog" element={<Changelog />} />
         <Route path="/sitemap" element={<Sitemap />} />
         <Route path="/connectors" element={<Connectors />} />
         <Route path="/legal" element={<Legal />} />

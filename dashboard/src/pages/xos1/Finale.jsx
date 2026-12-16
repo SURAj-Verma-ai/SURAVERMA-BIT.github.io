@@ -11,7 +11,7 @@ export default function Finale() {
       </div>
       <div className="xf-sculpture"><IntentSculpture mode="voice" /></div>
       <div className="xf-bottom">
-        <div className="xf-download"><a href="https://xtec.xiteai.com/download">Download XOS1 <span aria-hidden="true">↓</span></a><span>For Windows</span></div>
+        <div className="xf-download"><span className="xf-soon">Coming soon</span><span>For Windows</span></div>
         <Link className="xf-build" to="/careers"><span>Help build what comes next.</span><span className="xf-build-circle" aria-hidden="true">↗</span></Link>
       </div>
     </div>

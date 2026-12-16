@@ -107,7 +107,7 @@ test("AI crawlers are explicitly allowed and the llms files are published and ho
     assert.ok(!text.includes("—"),`${file} has an em dash`);
     for(const [,url] of text.matchAll(/\]\((https:\/\/xiteai\.com[^)\s]*)\)/g)) {
       const path=new URL(url).pathname;
-      assert.ok(path==="/"||path==="/sitemap.xml"||path==="/llms-full.txt"||existsSync(join(dist,path.slice(1),"index.html")),`${file} links to missing ${path}`);
+      assert.ok(path==="/"||path==="/sitemap.xml"||path==="/llms-full.txt"||existsSync(join(dist,path.slice(1),"index.html"))||(/\.[a-z]+$/.test(path)&&existsSync(join(dist,path.slice(1)))),`${file} links to missing ${path}`);
     }
   }
 });
@@ -189,8 +189,9 @@ test("homepage preserves the footer and routes working service actions to Termin
   assert.match(home,/<link rel="stylesheet"[^>]+href="\/assets\/XosPage-[^"]+\.css"/);
   assert.match(home,/<link rel="modulepreload"[^>]+href="\/assets\/XosPage-[^"]+\.js"/);
   assert.match(home,/Say it\./);
-  for(const text of ["Building the intelligence every computer will run on.","Contact XiteAI","Download XOS1","Help desk","Company policy","Community","Privacy choices","All policies"]) assert.ok(home.includes(text),text);
-  for(const path of ["download","contact","community","#help"]) assert.ok(home.includes(`https://xtec.xiteai.com/${path}`),path);
+  for(const text of ["Building the intelligence every computer will run on.","Contact XiteAI","XOS1 for Windows: coming soon","Help desk","Company policy","Community","Privacy choices","All policies"]) assert.ok(home.includes(text),text);
+  assert.ok(!home.includes("xtec.xiteai.com/download"),"no download link while XOS1 cannot be installed");
+  for(const path of ["contact","community","#help"]) assert.ok(home.includes(`https://xtec.xiteai.com/${path}`),path);
   assert.ok(!home.includes('href="/login"'));
   assert.ok(!existsSync(join(dist,"community")));
   assert.ok(!existsSync(join(dist,"console")));
@@ -224,4 +225,20 @@ test("connector guide is a standalone document discoverable only through the sit
   for (const page of routes.filter(page => !["/sitemap", "/connectors"].includes(page.path))) {
     assert.doesNotMatch(htmlFor(page), /href="(?:https:\/\/xiteai.com)?\/connectors\/?(?:#.*?)?"/, page.path);
   }
+});
+
+test("changelog: whole record in the HTML from day one, a page at a time on screen, with a valid feed",async () => {
+  const { entries, STARTED } = await import("../src/pages/changelog/entries.js");
+  const html = htmlFor(routes.find(page => page.path === "/changelog"));
+  assert.equal(STARTED,"2026-06-16");
+  assert.equal(entries.at(-1).date,STARTED);
+  for (let i = 1; i < entries.length; i++) assert.ok(entries[i-1].date >= entries[i].date,`${entries[i].id} is out of order`);
+  assert.equal(new Set(entries.map(e => e.id)).size,entries.length,"entry ids are unique");
+  for (const e of entries) assert.ok(html.includes(`id="${e.id}"`),`${e.id} is in the HTML`);
+  assert.equal((html.match(/<li id="[^"]+" class="cl-entry[^"]*">/g) || []).length,8,"eight entries show before any are revealed");
+  assert.match(html,/rel="alternate" type="application\/rss\+xml"/);
+  const feed = readFileSync(join(dist,"changelog/feed.xml"),"utf8");
+  assert.match(feed,/^<\?xml version="1.0" encoding="UTF-8"\?>\n<rss version="2.0"/);
+  assert.equal((feed.match(/<item>/g) || []).length,entries.length);
+  assert.ok(readFileSync(join(dist,"sitemap.xml"),"utf8").includes("<loc>https://xiteai.com/changelog/</loc><lastmod>"));
 });

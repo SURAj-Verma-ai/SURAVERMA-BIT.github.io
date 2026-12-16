@@ -7,6 +7,7 @@ import { build } from "vite";
 import react from "@vitejs/plugin-react";
 import { routes, origin } from "./routes.mjs";
 import { canonicalUrl, canonicalLink, pageGraph, serializeSchema } from "../src/site/pageSeo.js";
+import { entries as changelog, TAGS } from "../src/pages/changelog/entries.js";
 
 const root = resolve(import.meta.dirname,"..");
 const dist = join(root,"dist"), server = join(root,".static-render");
@@ -44,7 +45,7 @@ try {
   const css = [...new Set(Object.values(manifest).flatMap(chunk => chunk.css || []))];
   // Preserve the original CSS order: shared styles, then the current page's.
   const entryFor = {
-    home:"src/pages/xos1/XosPage.jsx",about:"src/pages/about/AboutPage.jsx",pricing:"src/pages/pricing/PricingPage.jsx",plan:"src/pages/pricing/PlanPage.jsx",faq:"src/pages/faq/FaqPage.jsx",news:"src/pages/editorial/EditorialPage.jsx",blog:"src/pages/editorial/EditorialPage.jsx",careers:"src/pages/careers/CareersPage.jsx",press:"src/pages/press/PressPage.jsx",sitemap:"src/pages/sitemap/SitemapPage.jsx",connectors:"src/pages/connectors/ConnectorGuide.jsx",legal:"src/site/legal/LegalHub.jsx","not-found":"src/pages/not-found/NotFoundPage.jsx",
+    home:"src/pages/xos1/XosPage.jsx",about:"src/pages/about/AboutPage.jsx",pricing:"src/pages/pricing/PricingPage.jsx",plan:"src/pages/pricing/PlanPage.jsx",faq:"src/pages/faq/FaqPage.jsx",news:"src/pages/editorial/EditorialPage.jsx",blog:"src/pages/editorial/EditorialPage.jsx",careers:"src/pages/careers/CareersPage.jsx",press:"src/pages/press/PressPage.jsx",changelog:"src/pages/changelog/ChangelogPage.jsx",sitemap:"src/pages/sitemap/SitemapPage.jsx",connectors:"src/pages/connectors/ConnectorGuide.jsx",legal:"src/site/legal/LegalHub.jsx","not-found":"src/pages/not-found/NotFoundPage.jsx",
   };
   for (const page of routes) {
     const canonical = canonicalUrl(page.path);
@@ -59,6 +60,7 @@ try {
     html = html.replace(/<link rel="canonical"[^>]*>/,page.kind === "not-found" ? "" : `<link rel="canonical" href="${canonical}" />`);
     html = html.replace(/<meta name="robots"[^>]*>/,`<meta name="robots" content="${page.noindex ? "noindex" : "index"}, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />`);
     const graph = pageGraph(page);
+    if (page.kind === "changelog") html = html.replace("</head>",`<link rel="alternate" type="application/rss+xml" title="XOS1 Changelog" href="${origin}/changelog/feed.xml" />\n</head>`);
     if (graph) html = html.replace("</head>",`<script id="site-schema" type="application/ld+json">${serializeSchema(graph)}</script>\n</head>`);
     const seen = new Set(),styles = new Set(),modules = new Set();
     const entryKey = sourcePath => manifest[sourcePath] ? sourcePath : Object.keys(manifest).find(key => manifest[key].name === sourcePath?.split("/").pop().replace(/\.[^.]+$/,""));
@@ -85,9 +87,14 @@ try {
   };
   // Each policy is dated by the file that holds its text; most share policies.js.
   const policyFile = {terms:"src/site/legal/Terms.jsx",privacy:"src/site/legal/Privacy.jsx","company-policy":"src/site/legal/companyPolicy.js"};
-  const lastmodOf = page => page.article?.publishedAt ? (page.article.updatedAt || page.article.publishedAt).slice(0,10) : page.kind === "policy" ? lastChanged(policyFile[page.slug] || "src/site/legal/policies.js") : lastChanged(entryFor[page.kind] && dirname(entryFor[page.kind]));
+  const lastmodOf = page => page.kind === "changelog" ? changelog.find(e => e.date.length > 7).date : page.article?.publishedAt ? (page.article.updatedAt || page.article.publishedAt).slice(0,10) : page.kind === "policy" ? lastChanged(policyFile[page.slug] || "src/site/legal/policies.js") : lastChanged(entryFor[page.kind] && dirname(entryFor[page.kind]));
   const urls = routes.filter(page => !page.noindex).map(page => { const d = lastmodOf(page); return `<url><loc>${escape(canonicalUrl(page.path))}</loc>${d ? `<lastmod>${d}</lastmod>` : ""}</url>`; }).join("\n");
   await writeFile(join(dist,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+  // The changelog as RSS: every entry, newest first, each linking to its place on the page.
+  const rfc822 = date => new Date(`${date.length > 7 ? date : date+"-01"}T12:00:00Z`).toUTCString();
+  const items = changelog.map(e => `<item><title>${escape(`${TAGS[e.tag]}: ${e.title}`)}</title><link>${origin}/changelog/#${e.id}</link><guid isPermaLink="true">${origin}/changelog/#${e.id}</guid><pubDate>${rfc822(e.date)}</pubDate><category>${escape(e.area)}</category><description>${escape([...e.body,...(e.note ? [`Known limit: ${e.note}`] : [])].join(" "))}</description></item>`).join("\n");
+  await mkdir(join(dist,"changelog"),{recursive:true});
+  await writeFile(join(dist,"changelog/feed.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>XOS1 Changelog</title><link>${origin}/changelog/</link><atom:link href="${origin}/changelog/feed.xml" rel="self" type="application/rss+xml" /><description>Every XOS1 update since development began on 16 June 2026.</description><language>en</language><lastBuildDate>${rfc822(changelog.find(e => e.date.length > 7).date)}</lastBuildDate>\n${items}\n</channel></rss>\n`);
   // Search and AI crawlers are named so the permission is explicit, not only implied by "*".
   const aiCrawlers = ["Googlebot","Bingbot","Applebot","GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-SearchBot","Claude-User","PerplexityBot","Perplexity-User","Google-Extended","Applebot-Extended","DuckAssistBot","Meta-ExternalAgent","Amazonbot","MistralAI-User","CCBot"];
   await writeFile(join(dist,"robots.txt"),`User-agent: *\nAllow: /\n\n${aiCrawlers.map(name => `User-agent: ${name}\nAllow: /\n`).join("\n")}\n# AI summaries: ${origin}/llms.txt | ${origin}/llms-full.txt\nSitemap: ${origin}/sitemap.xml\n`);

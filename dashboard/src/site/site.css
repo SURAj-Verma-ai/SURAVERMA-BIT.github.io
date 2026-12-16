@@ -445,3 +445,6 @@
   .nav-mobile-menu a { padding: 10px 12px; border-radius: 8px; color: var(--ink); font-size: .875rem; text-decoration: none; }
   .nav-mobile-menu a:hover { background: var(--hover); color: var(--hover-ink); }
 }
+
+/* Not yet installable: the download places read as text, never as a link. */
+.nav-soon, .ft-soon, .xf-soon, .xp-soon { cursor: default; pointer-events: none; }

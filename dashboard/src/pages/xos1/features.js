@@ -81,7 +81,6 @@ export const CHAPTERS = [
       ["Markets", "Live charts, gainers, sectors, currencies, commodities."],
       ["Watchlist", "Followed entirely by voice."],
       ["Portfolio", "What you own, valued live, with its news."],
-      ["Wallet", "Bank messages become a running balance."],
       ["Weather", "Now, hourly and five days, for any city."],
       ["News", "Live headlines, local news, On This Day."],
       ["Clock", "Alarms, stopwatch, timers, world time."],

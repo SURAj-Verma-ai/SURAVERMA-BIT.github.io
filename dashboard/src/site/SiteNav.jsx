@@ -121,7 +121,7 @@ export default function SiteNav() {
           : <Link key={l.label} to={l.to} className="nav-link">{l.label}</Link>))}
 
         <span className="nav-spacer" />
-        <div className="nav-auth"><a href="https://xtec.xiteai.com/download" className="nav-login">Download</a></div>
+        <div className="nav-auth"><span className="nav-login nav-soon" aria-disabled="true">Coming soon</span></div>
         <button type="button" className="nav-menu" aria-label="Open navigation" aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}>
           <Icon name={menuOpen ? "x" : "menu"} size={18} />

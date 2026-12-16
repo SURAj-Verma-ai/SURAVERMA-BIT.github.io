@@ -21,6 +21,7 @@ export const routes = [
   page("/faq","XOS1 FAQ","faq"),
   page("/news","News","news"),page("/blog","Blog","blog"),
   page("/careers","Careers","careers"),page("/press","Press","press"),
+  page("/changelog","XOS1 Changelog","changelog"),
   page("/legal","Legal","legal"),page("/sitemap","Sitemap","sitemap"),
   page(connectorGuideMeta.path,"How Connectors Work","connectors",connectorGuideMeta),
   ...readJSON("site/legal/published.json").map(slug => page(`/legal/${slug}`,legalTitles[slug] || slug,"policy",{slug})),

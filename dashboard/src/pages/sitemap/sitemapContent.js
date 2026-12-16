@@ -9,11 +9,11 @@ export function sitemapGroups(roles = []) {
   return [
     { title: "XiteAI", links: [
       link(main("/"), "Main website home"), link(terminal("/"), "Terminal home"),
-      ...[["about", "About XiteAI"], ["news", "News"], ["blog", "Blog"], ["careers", "Careers"], ["press", "Press"], ["faq", "FAQ"]].map(([path, label]) => link(main(`/${path}/`), label)),
+      ...[["about", "About XiteAI"], ["news", "News"], ["blog", "Blog"], ["careers", "Careers"], ["press", "Press"], ["changelog", "Changelog"], ["faq", "FAQ"]].map(([path, label]) => link(main(`/${path}/`), label)),
     ] },
     { title: "XOS1", links: [link(main("/"), "Overview"), link(main("/pricing/"), "Pricing"), link(main("/connectors/"), "How Connectors Work"),
       ...["premium", "ultra", "max"].map(id => link(main(`/pricing/${id}/`), `XOS1 ${id[0].toUpperCase() + id.slice(1)}`)),
-      link(terminal("/download"), "Download"), link(terminal("/#help"), "Help desk and request tracking"),
+      link(terminal("/#help"), "Help desk and request tracking"),
     ] },
     { title: "Community", links: [link(terminal("/community"), "All conversations"),
       ...[["help", "Help and questions"], ["bugs", "Bug reports"], ["ideas", "Ideas and feedback"], ["reviews", "Reviews"]].map(([section, label]) => link(terminal(`/community?section=${section}`), label)),

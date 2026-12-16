@@ -29,6 +29,7 @@ export const pageSeo = {
   "/news": {title:"XiteAI News — XOS1 & Company Announcements",description:"Explore XiteAI’s News page for company and XOS1 product announcements. Current editorial previews are clearly marked as sample content and dates."},
   "/blog": {title:"XiteAI Blog — AI Memory Research & Engineering",description:"XOS1 NeuroTrace memory benchmarks from XiteAI: 89.4% LoCoMo, 82.71% LoCoMo-Refined and 66.72% REALTALK, with every prediction published."},
   "/careers": {title:"Careers at XiteAI — Help Build XOS1",description:"Learn about working at XiteAI, our principles and interview process. Explore open roles on the Terminal or find information for invited candidates."},
+  "/changelog": {title:"XOS1 Changelog — Every Update Since Day One | XiteAI",description:"Every XOS1 update since development began on 16 June 2026: new features, honest fixes and published NeuroTrace research, dated from the commit history."},
   "/press": {title:"XiteAI Press Kit — Startup Facts, Logos & Media",description:"Official facts on XiteAI (founded July 2024 by CEO Suraj Verma), XOS1 and the SUPERXOS1 roadmap, plus logos, brand assets and press desk contact."},
   "/legal": {title:"XiteAI Legal — XOS1 Terms, Privacy & Policies",description:"Read XiteAI’s published company, service, privacy, security and support policies for XOS1 and the Terminal. See which policies are still unpublished."},
   "/sitemap": {title:"XiteAI Sitemap — XOS1, Company & Legal Pages",description:"Browse the XiteAI website by page: XOS1, subscriptions, FAQ, company, careers, press, editorial previews and every published legal policy."},
@@ -59,7 +60,7 @@ const neurotraceId = `${SEO_ORIGIN}/#neurotrace`;
 export function pageGraph(meta) {
   if (pagePath(meta.path) === "/404") return null;
   const url = canonicalUrl(meta.path);
-  const type = meta.path === "/about" ? "AboutPage" : ["/news","/blog","/pricing","/legal","/sitemap"].includes(meta.path) ? "CollectionPage" : "WebPage";
+  const type = meta.path === "/about" ? "AboutPage" : ["/news","/blog","/pricing","/legal","/sitemap","/changelog"].includes(meta.path) ? "CollectionPage" : "WebPage";
   const founder = {
     "@type": "Person",
     "@id": founderId,
@@ -97,7 +98,7 @@ export function pageGraph(meta) {
       creator: {"@id": organizationId},
       featureList: [
         "FlowSpeak hands-free voice with Barge natural interruptions and Klines live captions",
-        "NeuroTrace three-tier memory, built as one of the world's best architectures for personal AI around a single human (~83 ms median / ~98-103 ms p95 local recall across 200,000 memories on a CPU, < 1 ms writes and ~585 MB RAM): Active Cortex, WonderCore Memory (10 Wonders, 106 subcategories with 88 built + Live Memory Profile), NeuroWeave self-healing truth maintenance, Connections multi-hop recall, Thinking It Over and Episode Weaving, and SelfCore AI self-memory",
+        "NeuroTrace three-tier memory, built as one of the world's best architectures for personal AI around a single human (~93 ms median / ~113 ms p95 local recall across 200,000 memories on a CPU, < 1 ms writes and ~450 MB RAM): Active Cortex, WonderCore Memory (10 Wonders, 106 subcategories with 88 built + Live Memory Profile), NeuroWeave self-healing truth maintenance, Connections multi-hop recall, Thinking It Over and Episode Weaving, and SelfCore AI self-memory",
         "Ambient Awareness across a rolling 7-day in-app activity log",
         "191 general assistant tools across 10 XOS1 Apps (Clock, Calendar, Notes, Weather, News, Markets, Files, Profile, Assets and Settings)",
         "Calendar timetable import with preview, approval, clash alerts and Shared Undo",
@@ -124,7 +125,7 @@ export function pageGraph(meta) {
     webpage.about = {"@id":organizationId};
     webpage.mentions = {"@id":founderId};
   }
-  if (meta.path.startsWith("/pricing")) webpage.about = {"@id":softwareId};
+  if (meta.path.startsWith("/pricing") || meta.path === "/changelog") webpage.about = {"@id":softwareId};
   if (meta.path !== "/") {
     const segments = meta.path.split("/").filter(Boolean);
     const crumbs = [{"@type":"ListItem",position:1,name:"XiteAI",item:`${SEO_ORIGIN}/`}];
