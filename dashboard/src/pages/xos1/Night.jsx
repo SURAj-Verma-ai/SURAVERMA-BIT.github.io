@@ -58,24 +58,34 @@ function MemoryUniverse() {
     const cv = canvas.current;
     if (!cv) return undefined;
     const ctx = cv.getContext("2d");
-    let raf = 0, w = 0, h = 0, dpr = 1, visible = true;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const colors = ["#ffffff", ...AREAS.map((_, g) => `rgb(255,${226 - g * 6},${190 - g * 10})`)];
+    let raf = 0, w = 0, h = 0, dpr = 1, visible = false;
     const size = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = cv.clientWidth; h = cv.clientHeight;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     };
+    const updateLoop = () => {
+      if (visible && !document.hidden) {
+        if (!raf) raf = requestAnimationFrame(draw);
+      } else if (raf) {
+        cancelAnimationFrame(raf); raf = 0;
+      }
+    };
     size();
     const ro = new ResizeObserver(size); ro.observe(cv);
-    // The loop only runs while the canvas is on screen; off screen it stops entirely.
+    // The loop only runs while the canvas is near/on screen and tab is active.
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (visible && !raf) raf = requestAnimationFrame(draw);
+      updateLoop();
     }, { rootMargin: "100px" });
     io.observe(cv);
+    document.addEventListener("visibilitychange", updateLoop);
     const draw = (t) => {
       raf = 0;
-      if (!visible) return;
-      raf = requestAnimationFrame(draw);
+      if (!visible || document.hidden) return;
+      if (!reduced.matches) raf = requestAnimationFrame(draw);
       const x = clamp(p.get());
       // Camera: from deep on one memory to the whole of it.
       const pull = clamp((x - 0.12) / 0.55);
@@ -90,30 +100,41 @@ function MemoryUniverse() {
       const S = Math.min(w, h * 1.6) * 0.55;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
+      const sc = 0.7 + zoom * 0.08;
+      const radCap = sc < 2.6 ? sc : 2.6;
       for (const q of uni.pts) {
-        const ca = Math.cos(spin * q.z), sa = Math.sin(spin * q.z);
+        const angle = spin * q.z;
+        const ca = Math.cos(angle), sa = Math.sin(angle);
         const px = q.x * ca - q.y * sa * 0.6, py = q.x * sa * 0.6 + q.y * ca;
         const sx = w / 2 + (px - cx0) * S * zoom * q.z;
         const sy = h / 2 + (py - cy0) * S * zoom * q.z;
         if (sx < -20 || sx > w + 20 || sy < -20 || sy > h + 20) continue;
         const tw = 0.65 + 0.35 * Math.sin(t * 0.0015 + q.tw);
-        const a = (q.g < 0 ? 0.25 : 0.75) * tw;
-        const rad = q.s * Math.min(2.6, 0.7 + zoom * 0.08);
-        ctx.fillStyle = q.g < 0 ? `rgba(255,255,255,${a})` : `rgba(255,${226 - q.g * 6},${190 - q.g * 10},${a})`;
-        ctx.beginPath(); ctx.arc(sx, sy, rad, 0, 6.283); ctx.fill();
+        ctx.globalAlpha = (q.g < 0 ? 0.25 : 0.75) * tw;
+        ctx.fillStyle = colors[q.g + 1];
+        const rad = q.s * radCap;
+        if (rad <= 1.25) {
+          const d = rad * 2;
+          ctx.fillRect(sx - rad, sy - rad, d, d);
+        } else {
+          ctx.beginPath(); ctx.arc(sx, sy, rad, 0, 6.283); ctx.fill();
+        }
       }
       // The memory you started on: one crisp star with a thin ring, gone once
       // the camera has pulled back to the whole.
       const fa = 1 - clamp(e * 1.6);
       if (fa > 0) {
+        ctx.globalAlpha = fa;
         const fx = w / 2 + (ffx - cx0) * S * zoom, fy = h / 2 + (ffy - cy0) * S * zoom;
-        ctx.fillStyle = `rgba(255,244,228,${fa})`;
+        ctx.fillStyle = "#fff4e4";
         ctx.beginPath(); ctx.arc(fx, fy, 3, 0, 6.283); ctx.fill();
-        ctx.strokeStyle = `rgba(255,244,228,${fa * 0.45})`; ctx.lineWidth = 1;
+        ctx.globalAlpha = fa * 0.45;
+        ctx.strokeStyle = "#fff4e4"; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.arc(fx, fy, 11, 0, 6.283); ctx.stroke();
       }
+      ctx.globalAlpha = 1;
     };
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", updateLoop); };
   }, [p, uni]);
 
   return (

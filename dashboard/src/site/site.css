@@ -71,6 +71,7 @@
   background-color: var(--paper);
   background-image: radial-gradient(120% 75% at 50% 0%, var(--bloom), var(--paper) 62%);
   background-repeat: no-repeat;
+  background-size: 100% 100vh;
 }
 .site main { flex: 1; }
 .site h1,
@@ -140,6 +141,9 @@
 .nav-bar::before {
   content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; pointer-events: none;
   opacity: var(--nav-t);
+  will-change: opacity;
+  transform: translateZ(0);
+  contain: layout style paint;
   -webkit-backdrop-filter: blur(15px) saturate(155%) brightness(103%);
   backdrop-filter: blur(15px) saturate(155%) brightness(103%);
 }

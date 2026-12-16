@@ -1,6 +1,6 @@
 # XOS1 by XiteAI
 
-Last updated: 2026-12-11. Short version: https://xiteai.com/llms.txt
+Last updated: 2026-12-16. Short version: https://xiteai.com/llms.txt
 
 Say it. It's done. XOS1 is a voice-first AI operating layer for Windows built around NeuroTrace persistent structured memory, 191 tools, permissioned XOS1 Automation and isolated system execution. If the Windows operating layer proves reliable in everyday use, XiteAI Technologies plans to build independent SUPERXOS1, an AI-native operating system based on Debian architecture focused on security, performance optimization and native task execution.
 
@@ -67,7 +67,7 @@ NeuroTrace is XOS1's personal memory engine, built as one of the world's best ar
 - Outage resilience and access guard: statements made while offline are saved with their original spoken timestamps and merged on recovery, and memory editors and Vision Memory galleries sit behind a 4-digit Memory PIN.
 - Connections: answers multi-hop questions across the people, places, companies and events of a life ("what does my cousin's dad do?"), with every step resting on something the user actually said. Recall by date brings back what the user said on a given day or range, even in different words.
 
-### 2.4 XOS1 Automation (WebSense, DeskFlow, TimeLoop, PathMemory, GoalFlow, CodeCheck, TaskControl, Handle from here, KeySafe, RunCode)
+### 2.4 XOS1 Automation (WebSense, DeskFlow, TimeLoop, PathMemory, GoalFlow, CodeCheck, TaskControl, Handle from here, Instinct, KeySafe, RunCode)
 XOS1 Automation executes multi-step work from chat or voice across browsers, Windows desktop controls, files and Word `.docx` documents in the Windows development app, backed by NeuroTrace memory context, live progress, Stop and Shared Undo:
 
 - WebSense (browser use): works in the user's real browser through the XOS1 extension or in a separate profile. Reads tables and shopping or travel listings as clean entries, completes styled quizzes and forms, and gets past pop-ups, fake download buttons and countdown traps on ad-heavy sites to save the real file.
@@ -76,6 +76,7 @@ XOS1 Automation executes multi-step work from chat or voice across browsers, Win
 - PathMemory & TimeLoop: a finished job becomes a reusable routine, and XOS1 remembers the user's own sites. TimeLoop runs jobs at any rhythm a person can say and sets up `Keep Eye On` watches that report only changes. Repeat runs are fast and need no model call, signing in from KeySafe when needed (scheduled background execution and concurrent tasks remain active development).
 - TaskControl & Fewer Interruptions: what the user's own words ask for runs without nagging; only an unclear recipient, an unrequested deletion or a graded exam submission pauses once. Approve, Continue and Stop stay one tap away, and questions are answered by voice or chat.
 - CodeCheck & Document Workflows: confirms that the song is really playing and the file really saved before saying done, fills Word `.docx` documents from images or scanned PDFs without disturbing surrounding content, and refuses destructive actions without a clearly named target.
+- Instinct (live voice control): say what you want in your own words and XOS1 does it on the PC while you are still talking. It opens apps and sites, switches windows and tabs, clicks, types, scrolls, plays, pauses and closes, from a small island at the top of the screen that shows what it heard and what it is doing. Plain one-step commands happen within a moment, requests with several steps are carried through one after another, and speech that is not meant for XOS1, such as talking to someone else or to an audience, is ignored. XOS1 keeps listening while it works, so the user can add or correct a request mid-task, and its replies stay short or silent. Speech is recognised on the PC and the window in front is read only while live mode is on. Sending and deleting wait a few seconds so they can be cancelled, payments, passwords and one-time codes are handed back to the user, and pressing Esc twice, moving the mouse or using Stop on the island returns control at once. Instinct works on Windows and follows the same permissions as the rest of XOS1 Automation.
 - KeySafe (Password Manager & Sign in for me): logins stay encrypted on the PC behind the Memory PIN, copied passwords clear from the clipboard after 30 seconds, weak and reused passwords are flagged, and tasks sign in for the user while no AI model ever sees a password.
 - Measured verification in the Windows development app: recorded end-to-end checks include 20/20 on timed web quizzes in one answering batch (~1 US cent), 4/4 accurate downloads avoiding pop-up traps on ad-heavy test sites, and 11-step multi-property travel extraction into structured Assets cards.
 - RunCode (Work It Out With Code): for counting, totals, averages and sorting across permitted folders or long lists, XOS1 writes and runs short scripts in a locked-down sandbox and answers from their exact output, including big tables and generated Word and PowerPoint files. Scripts only read and calculate, have no internet access and cannot touch private or system data. Measured selection accuracy reached 30/30 on held-out prompts needing code vs 0/14 false triggers, with 10/10 first-try execution.
@@ -127,7 +128,8 @@ XOS1 plans three individual subscription tiers - Premium, Ultra and Max - with m
 - SelfCore: Wonder 8 assistant self-knowledge storing traceable tastes, nicknames and speaking preferences strictly verified against its own delivered quotes.
 - FlowSpeak, Barge and Klines: XOS1's hands-free voice without wake words, natural interruption handling, and captions in exact time with the voice.
 - VoicePrint and Voice Identification: learns the owner's voice on-device from about a minute of normal conversation, with no setup phrases; trust is re-confirmed only by voice or the 4-digit Memory PIN. Guests never get the owner's memory, nicknames or personal tools, enforced in code rather than left to the AI.
-- XOS1 Automation (WebSense, DeskFlow, TimeLoop, PathMemory, GoalFlow, CodeCheck, TaskControl): XOS1's multi-step browser, desktop, document, scheduling and verified execution stack.
+- XOS1 Automation (WebSense, DeskFlow, TimeLoop, PathMemory, GoalFlow, CodeCheck, TaskControl, Instinct): XOS1's multi-step browser, desktop, document, scheduling and verified execution stack.
+- XOS1 Instinct: live voice control of the PC. The user speaks naturally and XOS1 acts on screen while they are still talking, shown on a small island at the top of the screen. One of the parts of XOS1 Automation.
 - KeySafe: XOS1's Windows DPAPI credential vault with 30-second clipboard clearing and an in-panel sign-in box where no AI model ever sees passwords.
 - RunCode: XOS1's 3-lock sandboxed Python and Constrained Language read-only PowerShell analysis engine.
 - ScreenView and Advanced FaceMatch: privacy-shielded per-message screen vision blocking 17 sensitive apps and labeled multi-face photo album matching.
@@ -154,6 +156,9 @@ NeuroTrace is a proprietary personal memory architecture, designed as one of the
 
 **Can XOS1 automate computer tasks, recurring routines or watch web pages?**
 Yes, in the Windows development app. XOS1 Automation combines WebSense, DeskFlow, PathMemory, GoalFlow, CodeCheck, TaskControl, KeySafe (where no AI model ever sees passwords) and RunCode sandboxed scripts. TimeLoop schedules and Keep Eye On watches repeat jobs with no model call (with live scheduled background execution still undergoing testing).
+
+**What is XOS1 Instinct?**
+XOS1 Instinct is live voice control of the PC and one of the parts of XOS1 Automation. The user says what they want in their own words and XOS1 does it on screen while they are still talking: opening apps and sites, switching windows and tabs, clicking, typing, scrolling, playing and closing. A small island at the top of the screen shows what XOS1 heard and what it is doing, plain commands happen within a moment, longer requests are carried through step by step, and speech that is not meant for XOS1 is ignored. Esc pressed twice or a touch of the mouse hands control straight back, and payments, passwords and one-time codes are always handed back to the user.
 
 **How does XOS1 connect to external apps, Gmail, or MCP tools?**
 XOS1 already includes multi-account read-only Gmail Connectors with Windows DPAPI credential protection, plus 39 MCP (Model Context Protocol) services ready to connect and any compatible MCP server added by link, opening XOS1 to 1,000+ external apps and services under explicit consent and per-action approval.
