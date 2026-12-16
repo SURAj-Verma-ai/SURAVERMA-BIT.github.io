@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { resolve, join } from "node:path";
+import { resolve, join, dirname } from "node:path";
+import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { build } from "vite";
 import react from "@vitejs/plugin-react";
@@ -75,7 +76,17 @@ try {
     await writeFile(file,html);
     if(page.kind === "not-found") await writeFile(join(dist,"404.html"),html);
   }
-  const urls = routes.filter(page => !page.noindex).map(page => `<url><loc>${escape(canonicalUrl(page.path))}</loc>${page.article?.publishedAt ? `<lastmod>${(page.article.updatedAt || page.article.publishedAt).slice(0,10)}</lastmod>` : ""}</url>`).join("\n");
+  // lastmod is the date of the last commit to the page's own source folder: a real change, never the build date.
+  const changed = new Map();
+  const lastChanged = path => {
+    if (!path) return "";
+    if (!changed.has(path)) { try { changed.set(path, execFileSync("git",["log","-1","--format=%cs","--",path],{cwd:root,encoding:"utf8"}).trim()); } catch { changed.set(path,""); } }
+    return changed.get(path);
+  };
+  // Each policy is dated by the file that holds its text; most share policies.js.
+  const policyFile = {terms:"src/site/legal/Terms.jsx",privacy:"src/site/legal/Privacy.jsx","company-policy":"src/site/legal/companyPolicy.js"};
+  const lastmodOf = page => page.article?.publishedAt ? (page.article.updatedAt || page.article.publishedAt).slice(0,10) : page.kind === "policy" ? lastChanged(policyFile[page.slug] || "src/site/legal/policies.js") : lastChanged(entryFor[page.kind] && dirname(entryFor[page.kind]));
+  const urls = routes.filter(page => !page.noindex).map(page => { const d = lastmodOf(page); return `<url><loc>${escape(canonicalUrl(page.path))}</loc>${d ? `<lastmod>${d}</lastmod>` : ""}</url>`; }).join("\n");
   await writeFile(join(dist,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   // Search and AI crawlers are named so the permission is explicit, not only implied by "*".
   const aiCrawlers = ["Googlebot","Bingbot","Applebot","GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-SearchBot","Claude-User","PerplexityBot","Perplexity-User","Google-Extended","Applebot-Extended","DuckAssistBot","Meta-ExternalAgent","Amazonbot","MistralAI-User","CCBot"];
