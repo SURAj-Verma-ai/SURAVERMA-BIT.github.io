@@ -71,7 +71,7 @@ export default function Privacy() {
 
       <Clause n="1" id="p1" title="Who we are">
         <p>
-          {site.name} ({site.shortName}) is provided under the {company.name} brand. {company.identity}{" "}
+          {site.name} ({site.shortName}) is provided by {company.legalName} (“{company.name}”, “we”, “us”). {company.identity}{" "}
           For privacy questions, contact <a href={`mailto:${site.contact.privacy}`}>{site.contact.privacy}</a>.
         </p>
       </Clause>

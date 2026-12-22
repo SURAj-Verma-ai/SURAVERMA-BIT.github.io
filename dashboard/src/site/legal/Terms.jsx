@@ -28,7 +28,7 @@ export default function Terms() {
   return (
     <LegalLayout slug="terms" rail={rail}>
       <Clause n="1" id="t1" title="The agreement">
-        <p>These terms apply to {site.name} ({site.shortName}), provided under the {company.name} brand. Installing or using XOS1 means you accept them. If you do not, do not install it.</p>
+        <p>These terms apply to {site.name} ({site.shortName}), provided by {company.legalName} (“{company.name}”, “we”, “us”). Installing or using XOS1 means you accept them. If you do not, do not install it.</p>
         <p>{betaLaunchAvailability} The <a href="/legal/beta-terms">Beta Terms</a> explain what to expect during this release stage and apply alongside these terms.</p>
         <p>{company.identity} For questions about these terms, contact <a href={`mailto:${site.contact.legal}`}>{site.contact.legal}</a>.</p>
         <p>{productAgeEligibility} If you cannot legally enter this agreement yourself, a parent or legal guardian must accept it on your behalf where required. Use remains subject to applicable law, including sanctions and export restrictions.</p>

@@ -9,7 +9,8 @@
 import publishedSlugs from "./legal/published.json";
 import { productAgePolicy } from "./agePolicy.js";
 
-/* Public location only. No street address or incubation affiliation is claimed. */
+/* Where XiteAI works: Noida, at its pre-incubation programme (`company.incubator`).
+   The registered office is elsewhere and is given in `company`. */
 export const office = {
   lines: ["Noida", "India"],
   timeZone: "Asia/Kolkata",
@@ -78,23 +79,40 @@ export const socials = [
   { name: "Product Hunt", handle: "@xiteai", href: "https://www.producthunt.com/@xiteai" },
 ];
 
-/* Founder-confirmed status, 24 October 2026. XiteAI is the startup's brand;
-   do not add a corporate suffix, registration number or registered office. */
+/* The company, exactly as its Certificate of Incorporation gives it (Central
+   Registration Centre, Manesar, 22 December 2026); founder-confirmed the same
+   day. XiteAI stays the brand everywhere. The legal name, CIN and registered
+   office appear in the footer (short form of the office), and in full in the
+   Terms, the Privacy Policy and the contact page. The registered office is not
+   where the company works: that is its pre-incubation programme in Noida. The
+   founder remains the Grievance Officer. */
+const legalName = "XiteAI Technologies Private Limited";
+const cin = "U58201UP2026PTC256272";
+const incorporated = "22 December 2026";
+const registeredOffice = "C/O Sapna Devi, Village and Post Sohramau, Unnao, Uttar Pradesh 209859, India";
 export const company = {
   name: "XiteAI",
+  legalName,
+  cin,
+  incorporated,
   status: "Early-stage startup",
-  identity: "XiteAI is an early-stage startup. It currently operates as an unregistered startup.",
+  registeredOffice,
+  registeredOfficeShort: "Unnao, Uttar Pradesh, India",
+  incubator: { stage: "Pre-incubated", name: "Amity Innovation Incubator", place: "Amity University, Noida, Uttar Pradesh" },
+  identity: `XiteAI is an early-stage startup. ${legalName} is a private limited company incorporated in India on ${incorporated} (CIN ${cin}). Its registered office is ${registeredOffice}.`,
   grievance: { name: "Suraj Verma", designation: "Grievance Officer", email: "grievance@xiteai.com" },
 };
 
 /* Press facts describe the startup. The kit contains the supplied brand assets. */
 export const press = {
-  boilerplate: "XiteAI is an early-stage startup based in Noida, India. It is developing XOS1, an AI-native operating system that brings voice, memory and computer actions into one experience, with speech and identity processed on the user's machine.",
+  boilerplate: "XiteAI is an early-stage startup based in Noida, India, pre-incubated at Amity Innovation Incubator. It is developing XOS1, an AI-native operating system that brings voice, memory and computer actions into one experience, with speech and identity processed on the user's machine.",
   facts: [
     ["Startup", company.name],
+    ["Company", company.legalName],
     ["Founder", "Suraj Verma"],
     ["Based in", "Noida, India"],
     ["Stage", company.status],
+    ["Incubation", `${company.incubator.stage} at ${company.incubator.name}`],
     ["Product", "XOS1, the XiteAI Operating System One"],
     ["Press contact", "press@xiteai.com"],
   ],

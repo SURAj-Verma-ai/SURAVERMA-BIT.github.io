@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "./CanonicalLink.jsx";
 import SocialMark from "./SocialMark.jsx";
 import { openPrivacyChoices } from "./privacyChoice.js";
-import { office, published, site, socials } from "./content.js";
+import { company, office, published, site, socials } from "./content.js";
 import "./site.css";
 import "./SiteFooter.css";
 
@@ -111,7 +111,10 @@ export default function SiteFooter() {
         </div>
 
         <div className="ft-base">
-          <span>© {new Date().getFullYear()} {site.company}. All rights reserved.</span>
+          <span className="ft-legal">
+            <span>© {new Date().getFullYear()} {company.legalName}. All rights reserved.</span>
+            <span className="ft-legal-id">CIN {company.cin} · Registered office: {company.registeredOfficeShort}</span>
+          </span>
           <span className="ft-base-links">
             <Link to="/legal/privacy" className="ft-link">Privacy</Link>
             <Link to="/legal/terms" className="ft-link">Terms</Link>

@@ -30,7 +30,8 @@ Reviewed 6 October 2026. These are implementation notes, not a claim of counsel 
 
 ## Founder-confirmed decisions
 
-- Reconfirmed 24 October 2026: XiteAI is an unregistered startup. Public branding describes an early-stage startup; no corporate suffix or registration identifier is claimed. The founder requested removal of the Amity address and affiliation. Only Noida, India remains as the public location; contact inboxes are in `site/content.js`.
+- Confirmed 22 December 2026, superseding the entry below: XiteAI Technologies Private Limited was incorporated on 22 December 2026 (Certificate of Incorporation, Central Registration Centre, Manesar), CIN U58201UP2026PTC256272, registered office C/O Sapna Devi, Village and Post Sohramau, Unnao, Uttar Pradesh 209859. XiteAI remains the brand. The founder chose the short registered office (Unnao, Uttar Pradesh) in the footer and the full address on the Terms, Privacy and contact pages, with the pre-incubation at Amity Innovation Incubator, Amity University, Noida shown on the contact page. The founder remains Grievance Officer.
+- Superseded 22 December 2026. Reconfirmed 24 October 2026: XiteAI is an unregistered startup. Public branding describes an early-stage startup; no corporate suffix or registration identifier is claimed. The founder requested removal of the Amity address and affiliation. Only Noida, India remains as the public location; contact inboxes are in `site/content.js`.
 - USD/INR; taxes shown at checkout.
 - No voluntary-cancellation refunds except mandatory rights; all verified duplicate/error charges refunded.
 - Paid-service discontinuation refunds 100/75/50/25 percent by elapsed quarters of **every** billing period.

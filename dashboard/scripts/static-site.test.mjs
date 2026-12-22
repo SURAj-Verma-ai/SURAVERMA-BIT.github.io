@@ -17,21 +17,28 @@ test("published pages, llms files and data do not reveal how NeuroTrace is built
 });
 
 test("public identity is accurate and standard pages share the same footer",() => {
-  const forbidden = /XiteAI Technologies (?:Pvt\.?\s*Ltd\.?|Private Limited)|U72900UP2026PTC000000|Amity|Sector 125|201313|Corporate Identity Number|registered office/i;
+  // The company as its Certificate of Incorporation gives it (22 December 2026). Retired guesses stay forbidden:
+  // the placeholder CIN, the "Pvt Ltd" form, the unregistered status and the incubator's street address.
+  const forbidden = /XiteAI Technologies Pvt\.?\s*Ltd|U72900UP2026PTC000000|Sector 125|201313|unregistered startup|XiteAI Technologies Private Limited Private/i;
   const files = readdirSync(dist,{recursive:true}).filter(name => /\.(html|js|txt|json|xml|svg)$/.test(name));
   for(const file of files) assert.doesNotMatch(readFileSync(join(dist,file),"utf8"),forbidden,file);
   const footer = htmlFor(routes[0]).match(/<footer class="ft">[\s\S]*?<\/footer>/)?.[0];
   assert.ok(footer);
-  assert.match(footer.replace(/<!--.*?-->/g,""),/XiteAI\. All rights reserved\./);
+  const plainFooter = footer.replace(/<!--.*?-->/g,"");
+  assert.match(plainFooter,/XiteAI Technologies Private Limited\. All rights reserved\./);
+  assert.match(plainFooter,/CIN U58201UP2026PTC256272 · Registered office: Unnao, Uttar Pradesh, India/);
+  assert.doesNotMatch(plainFooter,/Sapna Devi|209859/,"the footer carries only the short registered office");
   assert.match(footer,/<address>Noida, India<\/address>/);
   for(const page of routes.filter(page => page.kind !== "connectors")) assert.equal(htmlFor(page).match(/<footer class="ft">[\s\S]*?<\/footer>/)?.[0],footer,page.path);
   for(const path of ["/legal/terms","/legal/privacy"]) {
-    const html = htmlFor(routes.find(page => page.path === path));
+    const html = htmlFor(routes.find(page => page.path === path)).replace(/<!--.*?-->/g,"");
+    assert.match(html,/provided by XiteAI Technologies Private Limited/);
     assert.match(html,/XiteAI is an early-stage startup\./);
-    assert.match(html,/currently operates as an unregistered startup/);
+    assert.match(html,/incorporated in India on 22 December 2026 \(CIN U58201UP2026PTC256272\)/);
+    assert.match(html,/Its registered office is C\/O Sapna Devi, Village and Post Sohramau, Unnao, Uttar Pradesh 209859, India\./);
   }
   for(const path of ["/about","/press"]) assert.match(htmlFor(routes.find(page => page.path === path)),/XiteAI is an early-stage startup/);
-  for(const file of ["llms.txt","llms-full.txt"]) assert.match(readFileSync(join(dist,file),"utf8"),/Registration status: currently an unregistered startup/);
+  for(const file of ["llms.txt","llms-full.txt"]) assert.match(readFileSync(join(dist,file),"utf8"),/Legal entity: XiteAI Technologies Private Limited, incorporated in India on 22 December 2026, CIN U58201UP2026PTC256272/);
 });
 
 test("detailed flight renderer stays deferred and the replaced regional image is absent",() => {

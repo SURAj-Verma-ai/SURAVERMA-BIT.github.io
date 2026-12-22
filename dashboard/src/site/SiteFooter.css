@@ -28,6 +28,8 @@
 .ft-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--rule); font-size: .8rem; color: var(--muted); }
 .ft-meta address { font-style: normal; }
 .ft-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; padding: 1.5rem 0 2rem; border-top: 1px solid var(--rule); font-size: .8rem; color: var(--muted); }
+.ft-legal { display: flex; flex-direction: column; gap: .3rem; }
+.ft-legal-id { font-size: .7rem; letter-spacing: .01em; opacity: .8; }
 .ft-base-links { display: flex; flex-wrap: wrap; align-items:center; gap: 1.5rem; }
 .ft-base-links :is(a,button) { display:inline-flex; align-items:center; min-height:32px; }
 @media(max-width:760px) { .ft-base-links :is(a,button) { min-height:44px; } }
