@@ -200,7 +200,7 @@ export default function Privacy() {
 
       <Clause n="11" id="p11" title="Contact, and changes">
         <p>For privacy requests or complaints, contact <a href={`mailto:${site.contact.privacy}`}>{site.contact.privacy}</a>.{" "}
-          Our {company.grievance.designation} is {company.grievance.name}, reachable at <a href={`mailto:${company.grievance.email}`}>{company.grievance.email}</a>.</p>
+          Our {company.grievance.designation} is {company.grievance.name}, reachable at <a href={`mailto:${company.grievance.email}`}>{company.grievance.email}</a>. {company.grievance.response}</p>
         <p>No EU or UK representative has been appointed. This policy does not claim that representative requirements, where applicable, have been satisfied.</p>
         <p>We will explain material changes through an appropriate notice before new processing begins and obtain fresh consent where required. Continuing to use XOS1 or browse this website does not by itself provide consent to a new data-processing purpose. An updated notice does not substitute for the controls required in the release.</p>
       </Clause>

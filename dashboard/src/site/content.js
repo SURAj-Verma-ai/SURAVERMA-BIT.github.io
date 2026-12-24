@@ -100,7 +100,7 @@ export const company = {
   registeredOfficeShort: "Unnao, Uttar Pradesh, India",
   incubator: { stage: "Pre-incubated", name: "Amity Innovation Incubator", place: "Amity University, Noida, Uttar Pradesh" },
   identity: `XiteAI is an early-stage startup. ${legalName} is a private limited company incorporated in India on ${incorporated} (CIN ${cin}). Its registered office is ${registeredOffice}.`,
-  grievance: { name: "Suraj Verma", designation: "Grievance Officer", email: "grievance@xiteai.com" },
+  grievance: { name: "Suraj Verma", designation: "Grievance Officer", email: "grievance@xiteai.com", response: "We acknowledge every complaint within 24 hours and resolve it within 15 days." },
 };
 
 /* Press facts describe the startup. The kit contains the supplied brand assets. */
