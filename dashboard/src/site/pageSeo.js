@@ -16,7 +16,7 @@ export function canonicalLink(to) {
 // Authored descriptions describe the actual page, including release limits.
 // There are no keyword lists, fabricated ratings or implied live checkout.
 export const pageSeo = {
-  "/about": {title:"About XiteAI — Founded by Suraj Verma | Building XOS1",description:"Meet XiteAI, founded in July 2024 by CEO Suraj Verma in Noida, India. Learn how we are building XOS1 and planning the AI-native SUPERXOS1 operating system."},
+  "/about": {title:"About XiteAI — Founded by Suraj Verma | Building XOS1",description:"Meet XiteAI Technologies Private Limited, founded by CEO Suraj Verma in Noida, India. See our path from 2019 to today and how we are building XOS1."},
   "/": {
     title: "XOS1 by XiteAI | An AI Operating Layer for Windows",
     description: "Say it. It's done. XOS1 is a voice-first AI operating layer for Windows with NeuroTrace on-device memory, 191 tools and automation, paving the way for Debian-based SUPERXOS1.",
@@ -30,7 +30,7 @@ export const pageSeo = {
   "/blog": {title:"XiteAI Blog — AI Memory Research & Engineering",description:"XOS1 NeuroTrace memory benchmarks from XiteAI: 89.4% LoCoMo, 82.71% LoCoMo-Refined and 66.72% REALTALK, with every prediction published."},
   "/careers": {title:"Careers at XiteAI — Help Build XOS1",description:"Learn about working at XiteAI, our principles and interview process. Explore open roles on the Terminal or find information for invited candidates."},
   "/changelog": {title:"XOS1 Changelog — Every Update Since Day One | XiteAI",description:"Every XOS1 update since development began on 16 June 2026: new features, honest fixes and published NeuroTrace research, dated from the commit history."},
-  "/press": {title:"XiteAI Press Kit — Startup Facts, Logos & Media",description:"Official facts on XiteAI (founded July 2024 by CEO Suraj Verma), XOS1 and the SUPERXOS1 roadmap, plus logos, brand assets and press desk contact."},
+  "/press": {title:"XiteAI Press Kit — Startup Facts, Logos & Media",description:"Official facts on XiteAI Technologies Private Limited, founded by CEO Suraj Verma, XOS1 and the SUPERXOS1 roadmap, plus logos, brand assets and press desk contact."},
   "/legal": {title:"XiteAI Legal — XOS1 Terms, Privacy & Policies",description:"Read XiteAI’s published company, service, privacy, security and support policies for XOS1 and the Terminal. See which policies are still unpublished."},
   "/sitemap": {title:"XiteAI Sitemap — XOS1, Company & Legal Pages",description:"Browse the XiteAI website by page: XOS1, subscriptions, FAQ, company, careers, press, editorial previews and every published legal policy."},
   "/legal/company-policy": {title:"XiteAI Company Policy — Principles & Working Practices",description:"Read the XiteAI Code, company principles, published policies and proposed working practices. Find the right contact for questions and concerns."},
@@ -66,7 +66,7 @@ export function pageGraph(meta) {
     "@id": founderId,
     name: "Suraj Verma",
     jobTitle: "Founder & CEO",
-    description: "Founder and CEO of XiteAI since July 2024, and architect of XOS1.",
+    description: "Founder and CEO of XiteAI, and architect of XOS1.",
     url: `${SEO_ORIGIN}/about/#founder`,
     image: `${SEO_ORIGIN}/brand/press/previews/founder.jpg`,
     worksFor: {"@id": organizationId},
@@ -78,7 +78,7 @@ export function pageGraph(meta) {
       "Debian-Based AI Operating Systems",
     ],
   };
-  const organization = {"@type":"Organization","@id":organizationId,name:"XiteAI",legalName:"XiteAI Technologies Private Limited",identifier:{"@type":"PropertyValue",propertyID:"CIN",value:"U58201UP2026PTC256272"},alternateName:"XiteAI Technologies",foundingDate:"2024-07",founder:{"@id":founderId},numberOfEmployees:{"@type":"QuantitativeValue",value:1},description:"XiteAI Technologies Private Limited is an early-stage AI systems startup founded in July 2024 in Noida, India, and incorporated on 22 December 2026, with an employee count of 1 led by Founder & CEO Suraj Verma as sole architect and engineer of XOS1 and the planned Debian-based SUPERXOS1 operating system.",url:`${SEO_ORIGIN}/`,logo:{"@type":"ImageObject",url:`${SEO_ORIGIN}/brand/xiteai.png`},email:"contact@xiteai.com",sameAs:["https://www.linkedin.com/company/xiteai-technologies","https://x.com/XiteAI","https://www.instagram.com/xiteai/","https://www.threads.com/@xiteai","https://www.facebook.com/people/Xiteai/61579296371742/","https://www.producthunt.com/@xiteai"]};
+  const organization = {"@type":"Organization","@id":organizationId,name:"XiteAI",legalName:"XiteAI Technologies Private Limited",identifier:{"@type":"PropertyValue",propertyID:"CIN",value:"U58201UP2026PTC256272"},alternateName:"XiteAI Technologies",foundingDate:"2024-10",founder:{"@id":founderId},description:"XiteAI Technologies Private Limited is an early-stage AI systems startup based in Noida, India. It began operations in October 2024, was incorporated on 22 December 2026 and is led by Founder & CEO Suraj Verma. It is developing XOS1 and plans the Debian-based SUPERXOS1 operating system.",url:`${SEO_ORIGIN}/`,logo:{"@type":"ImageObject",url:`${SEO_ORIGIN}/brand/xiteai.png`},email:"contact@xiteai.com",sameAs:["https://www.linkedin.com/company/xiteai-technologies","https://x.com/XiteAI","https://www.instagram.com/xiteai/","https://www.threads.com/@xiteai","https://www.facebook.com/people/Xiteai/61579296371742/","https://www.producthunt.com/@xiteai"]};
   const website = {"@type":"WebSite","@id":websiteId,url:`${SEO_ORIGIN}/`,name:"XiteAI",alternateName:"XiteAI Technologies",publisher:{"@id":organizationId},inLanguage:"en"};
   const webpage = {"@type":type,"@id":`${url}#webpage`,url,name:meta.title,description:meta.description,isPartOf:{"@id":websiteId},publisher:{"@id":organizationId},inLanguage:"en",primaryImageOfPage:{"@type":"ImageObject",url:meta.image.startsWith("/") ? SEO_ORIGIN+meta.image : meta.image}};
   const graph = [organization,founder,website,webpage];
@@ -93,12 +93,12 @@ export function pageGraph(meta) {
       url,
       operatingSystem: "Windows",
       applicationCategory: "ProductivityApplication",
-      description: "Say it. It's done. XOS1 is a voice-first AI operating layer for Windows featuring NeuroTrace three-tier personal memory (Active Cortex, WonderCore Memory, NeuroWeave), 191 tools, and XOS1 Automation with TimeLoop and KeySafe. Once proven on Windows, XiteAI Technologies plans to build independent SUPERXOS1, an AI-native Debian-based operating system.",
+      description: "Say it. It's done. XOS1 is a voice-first AI operating layer for Windows featuring NeuroTrace three-tier personal memory (Active Cortex, WonderCore Memory, NeuroWeave), 191 tools, and XOS1 Automation with TimeLoop and KeySafe. Once proven on Windows, XiteAI Technologies Private Limited plans to build independent SUPERXOS1, an AI-native Debian-based operating system.",
       author: {"@id": founderId},
       creator: {"@id": organizationId},
       featureList: [
         "FlowSpeak hands-free voice with Barge natural interruptions and Klines live captions",
-        "NeuroTrace three-tier memory, built as one of the world's best architectures for personal AI around a single human (~93 ms median / ~113 ms p95 local recall across 200,000 memories on a CPU, < 1 ms writes and ~450 MB RAM): Active Cortex, WonderCore Memory (10 Wonders, 106 subcategories with 88 built + Live Memory Profile), NeuroWeave self-healing truth maintenance, Connections multi-hop recall, Thinking It Over and Episode Weaving, and SelfCore AI self-memory",
+        "NeuroTrace three-tier memory, built for personal AI around a single person (~93 ms median / ~113 ms p95 local recall across 200,000 memories on a CPU, < 1 ms writes and ~450 MB RAM): Active Cortex, WonderCore Memory (10 Wonders, 106 subcategories with 88 built + Live Memory Profile), NeuroWeave self-healing truth maintenance, Connections multi-hop recall, Thinking It Over and Episode Weaving, and SelfCore AI self-memory",
         "Ambient Awareness across a rolling 7-day in-app activity log",
         "191 general assistant tools across 10 XOS1 Apps (Clock, Calendar, Notes, Weather, News, Markets, Files, Profile, Assets and Settings)",
         "Calendar timetable import with preview, approval, clash alerts and Shared Undo",

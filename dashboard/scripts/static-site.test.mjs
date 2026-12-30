@@ -19,7 +19,8 @@ test("published pages, llms files and data do not reveal how NeuroTrace is built
 test("public identity is accurate and standard pages share the same footer",() => {
   // The company as its Certificate of Incorporation gives it (22 December 2026). Retired guesses stay forbidden:
   // the placeholder CIN, the "Pvt Ltd" form, the unregistered status and the incubator's street address.
-  const forbidden = /XiteAI Technologies Pvt\.?\s*Ltd|U72900UP2026PTC000000|Sector 125|201313|unregistered startup|XiteAI Technologies Private Limited Private/i;
+  // Operations began in October 2024; headcount and "world's best" claims stay out of public copy.
+  const forbidden = /XiteAI Technologies Pvt\.?\s*Ltd|U72900UP2026PTC000000|Sector 125|201313|unregistered startup|XiteAI Technologies Private Limited Private|July 2024|employee count|one of the world's best/i;
   const files = readdirSync(dist,{recursive:true}).filter(name => /\.(html|js|txt|json|xml|svg)$/.test(name));
   for(const file of files) assert.doesNotMatch(readFileSync(join(dist,file),"utf8"),forbidden,file);
   const footer = htmlFor(routes[0]).match(/<footer class="ft">[\s\S]*?<\/footer>/)?.[0];

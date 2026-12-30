@@ -109,6 +109,7 @@ export const press = {
   facts: [
     ["Startup", company.name],
     ["Company", company.legalName],
+    ["Incorporated", `${company.incorporated}, India`],
     ["Founder", "Suraj Verma"],
     ["Based in", "Noida, India"],
     ["Stage", company.status],

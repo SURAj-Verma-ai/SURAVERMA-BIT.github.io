@@ -65,8 +65,8 @@ export default function NeuroTraceLoCoMoBenchmark() {
             Re-sending entire chat histories to the cloud on every turn collapses over five years of real life, and
             shallow snippet retrieval misses how moments connect across time. NeuroTrace solves memory at the operating
             layer: uniting live session awareness, a 104-domain structured life model, and conflict-safe truth curation
-            in one local system built specifically for multi-year continuity around a single user. We designed it as one
-            of the world's best memory architectures for personal AI, and this is the first time we have put it to a
+            in one local system built specifically for multi-year continuity around a single user. We designed it for
+            personal AI, and this is the first time we have put it to a
             public test.
           </p>
           <p>

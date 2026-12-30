@@ -9,7 +9,7 @@
   "publishedAt": "2026-12-07T18:00:00Z",
   "status": "published",
   "paragraphs": [
-    "XOS1 NeuroTrace, designed as one of the world's best memory architectures for personal AI, scored 89.4% on LoCoMo across all 1,540 questions (89.0% on held-out conversations 1 to 9, 94.0% multi-hop, 91.6% temporal) using DeepSeek-V4.1-Flash, a fast economical model, where the systems it sits beside were published on frontier models: Mem0's 92.5% used GPT-5 and Hindsight's 89.61% used Gemini-3. That puts NeuroTrace within 3 points of Mem0 and level with Hindsight while passing 3,169 mean tokens per question (under half of Mem0's 6,956) with 82 ms local recall on CPU. The whole run, covering memory builds, answers, grading and the full-context control, cost ₹260.64."
+    "XOS1 NeuroTrace, designed for personal AI, scored 89.4% on LoCoMo across all 1,540 questions (89.0% on held-out conversations 1 to 9, 94.0% multi-hop, 91.6% temporal) using DeepSeek-V4.1-Flash, a fast economical model, where the systems it sits beside were published on frontier models: Mem0's 92.5% used GPT-5 and Hindsight's 89.61% used Gemini-3. That puts NeuroTrace within 3 points of Mem0 and level with Hindsight while passing 3,169 mean tokens per question (under half of Mem0's 6,956) with 82 ms local recall on CPU. The whole run, covering memory builds, answers, grading and the full-context control, cost ₹260.64."
   ],
   "keywords": [
     "LoCoMo",
