@@ -65,12 +65,12 @@ export default function AboutPage() {
         <Reveal className="ab-founder-heading"><p className="ab-label ab-section-label">Founder</p></Reveal>
         <div className="ab-founder-layout">
           <Reveal className="ab-founder-portrait"><img src="/brand/press/previews/founder.jpg" width="1086" height="1448" alt="Suraj Verma" loading="lazy" decoding="async" /><div className="ab-founder-name"><h2 id="ab-founder-title">Suraj Verma</h2><p>Founder</p></div></Reveal>
-          <Reveal className="ab-founder-copy"><blockquote>“Honestly? I just wanted to build something. XiteAI is what came out of it.”</blockquote><p className="ab-founder-bio">Suraj started working on XiteAI in 2024 with the Student Chat App. He now leads the development of XOS1.</p><Link className="ab-text-link" to="/press">Press resources <span aria-hidden="true">↗</span></Link></Reveal>
+          <Reveal className="ab-founder-copy"><blockquote>“Honestly? I just wanted to build something. XiteAI is what came out of it.”</blockquote><p className="ab-founder-bio">Suraj founded XiteAI and began operations in October 2024 with the Student Chat App. He now leads XiteAI Technologies Private Limited and the development of XOS1.</p><Link className="ab-text-link" to="/press">Press resources <span aria-hidden="true">↗</span></Link></Reveal>
         </div>
       </section>
 
       <section id="progress" className="ab-progress ab-frame ab-section" aria-labelledby="ab-progress-title">
-        <Reveal className="ab-progress-head"><div><p className="ab-label ab-section-label">Our path of progress</p><h2 id="ab-progress-title">From 2024 to today.</h2></div></Reveal>
+        <Reveal className="ab-progress-head"><div><p className="ab-label ab-section-label">Our path of progress</p><h2 id="ab-progress-title">From a dream to today.</h2></div></Reveal>
         <ProgressTimeline milestones={milestones} />
       </section>
 

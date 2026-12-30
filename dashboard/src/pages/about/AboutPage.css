@@ -52,15 +52,7 @@
 .ab-page .ab-founder-name h2 { font:500 22px/1.4 var(--sans); letter-spacing:-.025em; }.ab-founder-name>p { font-size:12px; color:var(--muted); margin-top:6px; }
 .ab-founder-bio { max-width:52ch; font-size:15px; line-height:1.85; color:var(--muted); margin-top:24px; }.ab-founder-copy .ab-text-link { margin-top:20px; }
 .ab-progress-head { display:flex; align-items:flex-end; justify-content:space-between; gap:48px; }.ab-progress-head h2 { margin-top:26px; }
-.ab-preview-note { font-size:11px; line-height:1.8; color:var(--muted); max-width:32ch; }.ab-timeline { position:relative; margin-top:72px; }.ab-timeline-line { position:absolute; top:72px; left:0; right:0; height:1px; background:#af895d; transform-origin:left; }
-.ab-timeline ol { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; padding:0; margin:0; gap:38px; }.ab-timeline li { min-width:0; }
-.ab-year { display:block; font:500 clamp(31px,3vw,44px)/1.2 var(--ab-heading); letter-spacing:-.04em; color:var(--ink); height:72px; }
-.ab-milestone-dot { display:block; width:9px; height:9px; border-radius:50%; background:var(--ember); transform:translateY(-4px); outline:6px solid var(--paper); }.ab-milestone-dot.is-preview { background:var(--paper); border:1px solid #ae8e6a; }
-.ab-milestone-status { margin-top:27px; font-size:10px; color:var(--muted); }.ab-page .ab-timeline h3 { font-size:21px; margin-top:12px; line-height:1.4; }.ab-milestone-copy { font-size:14px; line-height:1.85; color:var(--muted); margin-top:16px; }
-.ab-progress-sequence ol { grid-template-columns:repeat(var(--ab-years),minmax(0,1fr)); }
-.ab-progress-sequence li { position:relative; }.ab-progress-sequence li>div { position:relative; z-index:1; }
-.ab-progress-connector { position:absolute; left:0; top:72px; width:calc(100% + 38px); height:1px; background:#af895d; transform:scaleX(var(--ab-line,1)); transform-origin:left; }
-.ab-progress-sequence .ab-milestone-copy { max-width:42ch; }
+.ab-preview-note { font-size:11px; line-height:1.8; color:var(--muted); max-width:32ch; }
 .ab-news-head { display:flex; align-items:center; justify-content:space-between; gap:24px; }.ab-stories { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; margin-top:46px; }
 .ab-story { display:flex; flex-direction:column; width:100%; text-align:left; color:var(--ink); }.ab-story-image { width:100%; display:block; overflow:hidden; border-radius:4px; }.ab-story-image img { display:block; width:100%; height:auto; aspect-ratio:1.55; object-fit:cover; transition:transform .6s var(--ease); }.ab-story:hover img { transform:scale(1.025); }
 .ab-story-category { margin-top:24px; font-size:10px; color:var(--muted); }.ab-story-title { display:flex; align-items:start; justify-content:space-between; gap:18px; font:500 23px/1.3 var(--sans); letter-spacing:-.035em; margin-top:12px; }.ab-story-title>span { color:var(--ember); font-size:17px; }.ab-story-description { font-size:14px; line-height:1.8; color:var(--muted); margin-top:12px; max-width:35ch; }
@@ -69,7 +61,7 @@
 .ab-page :is(a,button,summary):focus-visible { outline:2px solid var(--ember); outline-offset:5px; }
 @media(max-width:1050px) {
  .ab-hero-body,.ab-mission-copy,.ab-mission-foot { gap:48px; }.ab-hero-copy>p { font-size:16px; }
- .ab-work { gap:56px; }.ab-principle { gap:28px; }.ab-section { padding-top:76px; padding-bottom:84px; }.ab-timeline ol { gap:24px; }.ab-progress-connector { width:calc(100% + 24px); }
+ .ab-work { gap:56px; }.ab-principle { gap:28px; }.ab-section { padding-top:76px; padding-bottom:84px; }
 }
 @media(max-width:760px) {
  .ab-hero { padding-top:42px; }.ab-location { font-size:10px; }.ab-label { font-size:10px; }
@@ -88,9 +80,6 @@
  .ab-founder-heading { margin-bottom:30px; }.ab-founder-layout { grid-template-columns:1fr; gap:36px; }.ab-founder-portrait { max-width:240px; }.ab-founder-name { margin-top:20px; }.ab-founder blockquote { font-size:28px; line-height:1.45; }
  .ab-policy-reference { flex-direction:column; align-items:start; gap:12px; }
  .ab-progress-head { align-items:start; flex-direction:column; gap:26px; }.ab-progress-head h2 { margin-top:24px; }
- .ab-timeline { margin-top:40px; }.ab-timeline-line { display:none; }.ab-timeline ol { grid-template-columns:1fr; gap:0; padding-left:28px; border-left:1px solid #ba9c7b; margin-left:4px; }
- .ab-timeline li { position:relative; padding:0 0 38px; }.ab-timeline li:last-child { padding-bottom:0; }.ab-year { height:auto; font-size:34px; }.ab-milestone-dot { position:absolute; left:-33px; top:15px; transform:none; }.ab-milestone-status { margin-top:16px; }.ab-page .ab-timeline h3 { font-size:21px; }.ab-milestone-copy { font-size:14px; margin-top:12px; max-width:42ch; }
- .ab-progress-sequence ol { grid-template-columns:1fr; border-left:0; }.ab-progress-connector { left:-29px; top:15px; width:1px; height:100%; transform:scaleY(var(--ab-line,1)); transform-origin:top; }
  .ab-news-head { align-items:start; gap:20px; }.ab-stories { grid-template-columns:1fr; gap:40px; margin-top:36px; }.ab-story-title { font-size:23px; }.ab-story-description { max-width:45ch; }
  .ab-join-inner { align-items:start; flex-direction:column; gap:30px; }.ab-join .ab-actions { gap:18px 28px; }
 }
