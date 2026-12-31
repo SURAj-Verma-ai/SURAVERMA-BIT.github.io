@@ -2,14 +2,14 @@
   "id": "xos1-arth",
   "category": "Research",
   "title": "Introducing XOS1 Arth",
-  "summary": "A small model that finds text by its meaning in Indian languages and English, even when Hindi is typed in English letters.",
+  "summary": "XOS1 Arth is a compact text embedding model for Indian languages and English, including Indian languages typed in English letters.",
   "image": "/media/editorial/xos1-arth-1200.webp",
   "imageSmall": "/media/editorial/xos1-arth-480.webp",
   "alt": "81.4%, XOS1 Arth's score on typed Indian languages, in ivory serif on a warm dark background",
   "publishedAt": "2026-12-31T04:37:00Z",
   "status": "published",
   "paragraphs": [
-    "XOS1 Arth finds text by its meaning in Indian languages and English. On Indian sentences typed in English letters it finds the right one 81.4 times in 100, against 44.8 for the strongest open model in the comparison."
+    "XOS1 Arth is a compact text embedding model from XiteAI for Indian languages and English. On sentences in nine Indian languages typed in English letters, it retrieves the correct match 81.4% of the time, compared with 44.8% for the next best model in the comparison."
   ],
   "keywords": [
     "XOS1 Arth",
@@ -24,7 +24,7 @@
   "datasets": [
     {
       "name": "XOS1 Arth benchmark results, item by item",
-      "description": "Where the right answer ranked for every test item, for XOS1 Arth and each compared model, with the exact version of every test set and rival.",
+      "description": "The rank of the correct answer for every test item, for XOS1 Arth and each compared model, with the exact version of every test set and model.",
       "files": [
         "/research/xos1-arth/xos1-arth.jsonl.gz",
         "/research/xos1-arth/multilingual-e5-small.jsonl.gz",

@@ -5,15 +5,15 @@ const MODELS = ["XOS1 Arth", "e5-small", "bekko", "granite", "paraphrase", "bge 
 // One row per test, scores in the order of MODELS. null: the model cannot do that test.
 const TESTS = [
   ["Typed in English letters, 9 languages (Dakshina)", [81.4, 37.9, 44.8, 5.7, 3.8, null]],
-  ["Indian sentence to its English, 10 languages (IN22)", [99.8, 98.6, 99.8, 34.5, 36.9, null]],
-  ["Indian sentence to its English, 10 languages (FLORES-200)", [99.9, 99.3, 99.8, 34.8, 39.4, null]],
-  ["Indian request to its English, 6 languages (MASSIVE)", [78.3, 66.0, 73.3, 19.0, 17.7, null]],
-  ["Meaning match across languages, 10 languages (Indic STS)", [52.8, 42.5, 51.3, 16.9, 24.0, null]],
-  ["One Indian language to another, 90 pairs (FLORES-200)", [99.9, 99.9, 99.8, 13.5, 20.7, null]],
-  ["Hindi question, English passage (XQuAD)", [83.7, 81.2, 83.2, 60.1, 63.2, null]],
-  ["Hindi question, Hindi passage (XQuAD)", [88.8, 90.8, 87.2, 76.9, 65.1, null]],
-  ["English meaning match (STS Benchmark)", [85.8, 83.9, 85.8, 78.0, 84.2, 85.7]],
-  ["English search, 13 sets (NanoBEIR)", [60.2, 58.2, 61.8, 58.9, 46.9, 62.6]],
+  ["Indian language to English, 10 languages (IN22)", [99.8, 98.6, 99.8, 34.5, 36.9, null]],
+  ["Indian language to English, 10 languages (FLORES-200)", [99.9, 99.3, 99.8, 34.8, 39.4, null]],
+  ["Assistant requests, Indian language to English, 6 languages (MASSIVE)", [78.3, 66.0, 73.3, 19.0, 17.7, null]],
+  ["Sentence similarity across languages, 10 languages (Indic STS)", [52.8, 42.5, 51.3, 16.9, 24.0, null]],
+  ["Between Indian languages, 90 language pairs (FLORES-200)", [99.9, 99.9, 99.8, 13.5, 20.7, null]],
+  ["Hindi question to English passage (XQuAD)", [83.7, 81.2, 83.2, 60.1, 63.2, null]],
+  ["Hindi question to Hindi passage (XQuAD)", [88.8, 90.8, 87.2, 76.9, 65.1, null]],
+  ["English sentence similarity (STS Benchmark)", [85.8, 83.9, 85.8, 78.0, 84.2, 85.7]],
+  ["English search, 13 datasets (NanoBEIR)", [60.2, 58.2, 61.8, 58.9, 46.9, 62.6]],
 ];
 const AVERAGE = [85.6, 77.0, 79.9, 32.7, 33.9, null];
 
@@ -40,7 +40,7 @@ const TYPED_BY_LANGUAGE = [
 
 // Model, file (MB), English (ms), Hindi (ms), memory (MB)
 const COST = [
-  ["XOS1 Arth, PC size", 124, 9.3, 13.3, 222],
+  ["XOS1 Arth", 124, 9.3, 13.3, 222],
   ["multilingual-e5-small", 118, 8.7, 9.0, 527],
   ["bekko-embedding-v1-a25m", 124, 9.1, 13.7, 357],
   ["granite-embedding-97m-multilingual-r2", 98, 10.2, 14.3, 296],
@@ -49,12 +49,12 @@ const COST = [
 ];
 
 const PROTOCOL = [
-  ["Rivals", "Open models of a similar size, chosen before any score was seen. The English-only model shows a dash on Indian-language tests."],
-  ["Same conditions", "Every model ran on the same items on the same laptop, and was asked the way its own model card says."],
-  ["Training and testing", "No test set was used for training. The final model was selected on separate practice sets."],
-  ["Duplicates", "Test sentences that also appear in the training text are removed for every model."],
-  ["Precision", "Accuracy is measured at full precision for XOS1 Arth and every model compared with it."],
-  ["Reading the numbers", "A difference under half a point is best read as level."],
+  ["Compared models", "Four open multilingual models of similar size and one English model, selected before any results were seen. The English model is not scored on Indian-language tests."],
+  ["Test conditions", "All models were tested on the same items and the same laptop, using the input format given in each model's documentation."],
+  ["Training data", "No test set was used in training. The final model was selected on separate validation sets."],
+  ["Overlap", "Test sentences that also appear in the training text were removed for every model."],
+  ["Precision", "Accuracy was measured at full precision for every model."],
+  ["Significance", "Differences of less than half a point should be read as equivalent."],
 ];
 
 const PROOF = [
@@ -64,7 +64,7 @@ const PROOF = [
   ["granite-embedding-97m-multilingual-r2.jsonl.gz", "granite-embedding-97m-multilingual-r2"],
   ["paraphrase-multilingual-minilm-l12-v2.jsonl.gz", "paraphrase-multilingual-MiniLM-L12-v2"],
   ["bge-small-en-v1.5.jsonl.gz", "bge-small-en-v1.5"],
-  ["versions.json", "exact version of every test set and rival"],
+  ["versions.json", "exact version of every test set and model"],
 ];
 
 const score = (value) => (value === null ? "–" : value.toFixed(1));
@@ -81,29 +81,31 @@ export default function ResearchArticle() {
     <div className="ab-frame nt-report">
       <section className="nt-intro-split" aria-labelledby="xe-thesis">
         <div>
-          <p className="ab-label">Research</p>
+          <p className="ab-label">Model release</p>
           <p className="nt-pull-statement" id="xe-thesis">
-            “meri maa ka janamdin kab hai” is Hindi, typed on an English keyboard. It asks when my mother&rsquo;s birthday
-            is.
+            XOS1 Arth is designed for Indian languages written in their own scripts and in English letters.
           </p>
         </div>
 
         <div className="nt-prose">
           <p>
-            XOS1 Arth is a small model that finds things by meaning. You ask a question and it picks out the
-            note that answers it, even if the two share no words. Arth is the Hindi word for meaning.
+            XiteAI is introducing XOS1 Arth, a compact text embedding model for Indian languages and English. It matches
+            text by meaning, so a question can be paired with the passage that answers it even when the two share no
+            words. Arth is the Hindi word for meaning.
           </p>
           <p>
-            Many people type Hindi, Tamil or Bengali this way, and small multilingual models struggle with it. On sentences
-            typed like this, the strongest of the four multilingual models in our comparison finds the right one 44.8
-            times in 100. XOS1 Arth finds it 81.4 times in 100, and 95 times in 100 for Hindi.
+            Hindi, Tamil, Bengali and other Indian languages are often typed in English letters rather than in their own
+            scripts. For example, “meri maa ka janamdin kab hai” is Hindi for “when is my mother&rsquo;s birthday”. On
+            sentences typed this way in nine Indian languages, XOS1 Arth retrieves the correct match 81.4% of the time.
+            The next best model in the comparison retrieves it 44.8% of the time.
           </p>
           <p>
-            XOS1 Arth is built on{" "}
+            XOS1 Arth has 123 million parameters and runs on a laptop processor using 222 MB of memory. It is built on{" "}
             <a href="https://huggingface.co/hotchpotch/bekko-embedding-v1-a25m" target="_blank" rel="noopener noreferrer">
               bekko-embedding-v1-a25m
             </a>
-            , an open model by Yuichi Tateno, and trained further by XiteAI. bekko is included in the comparison.
+            , an open model by Yuichi Tateno, and trained further by XiteAI. This report compares it with five open
+            models, including bekko, on ten public tests.
           </p>
         </div>
       </section>
@@ -111,34 +113,34 @@ export default function ResearchArticle() {
       <section className="nt-metrics-band" aria-label="Headline results">
         <div className="nt-metric is-accent">
           <p className="nt-metric-num">81.4%</p>
-          <p className="nt-metric-title">Typed in English letters</p>
-          <p className="nt-metric-note">Nine Indian languages. The next best model of its size: 44.8%.</p>
+          <p className="nt-metric-title">Typed in English Letters</p>
+          <p className="nt-metric-note">Average across nine Indian languages. Next best model: 44.8%.</p>
         </div>
         <div className="nt-metric">
           <p className="nt-metric-num">95.0%</p>
-          <p className="nt-metric-title">Typed Hindi</p>
-          <p className="nt-metric-note">The next best model of its size: 55.0%.</p>
+          <p className="nt-metric-title">Hindi in English Letters</p>
+          <p className="nt-metric-note">Next best model: 55.0%.</p>
         </div>
         <div className="nt-metric">
           <p className="nt-metric-num">85.6</p>
-          <p className="nt-metric-title">Indian-language average</p>
-          <p className="nt-metric-note">Across eight tests. The next best: 79.9.</p>
+          <p className="nt-metric-title">Indian-Language Average</p>
+          <p className="nt-metric-note">Mean score on eight tests. Next best model: 79.9.</p>
         </div>
         <div className="nt-metric">
           <p className="nt-metric-num">222 MB</p>
-          <p className="nt-metric-title">Memory while running</p>
-          <p className="nt-metric-note">On a laptop processor, with no graphics card. multilingual-e5-small: 527 MB.</p>
+          <p className="nt-metric-title">Memory in Use</p>
+          <p className="nt-metric-note">On a laptop processor. multilingual-e5-small uses 527 MB.</p>
         </div>
       </section>
 
       <section className="nt-section is-first" aria-labelledby="xe-typed">
         <div className="nt-section-head">
           <div>
-            <p className="ab-label">Typed in English letters</p>
-            <h2 id="xe-typed">Results on typed text</h2>
+            <p className="ab-label">Typed text</p>
+            <h2 id="xe-typed">Indian Languages Typed in English Letters</h2>
           </div>
           <p className="nt-section-note">
-            The sentences come from Dakshina: people typed them in English letters. The score is how often the model
+            The sentences are from the public Dakshina dataset. The score is the share of sentences for which a model
             ranks the same sentence, written in its own script, first.
           </p>
         </div>
@@ -180,13 +182,13 @@ export default function ResearchArticle() {
       <section className="nt-section" aria-labelledby="xe-all">
         <div className="nt-section-head">
           <div>
-            <p className="ab-label">All tests</p>
-            <h2 id="xe-all">Ten public tests</h2>
+            <p className="ab-label">Full results</p>
+            <h2 id="xe-all">Results on Ten Public Tests</h2>
           </div>
           <p className="nt-section-note">
-            Higher is better. For finding tests the score is how often the right text comes first, in 100. Meaning
-            match is agreement with human raters. English search uses nDCG@10, a standard measure of how high the right
-            results come.
+            Higher scores are better, and the best score in each row is in bold. Similarity tests report agreement with
+            human ratings, and English search reports nDCG@10. All other tests report how often the correct text is
+            ranked first.
           </p>
         </div>
 
@@ -214,12 +216,13 @@ export default function ResearchArticle() {
       <section className="nt-section" aria-labelledby="xe-cost">
         <div className="nt-section-head">
           <div>
-            <p className="ab-label">On a laptop</p>
-            <h2 id="xe-cost">Size, speed and memory</h2>
+            <p className="ab-label">Efficiency</p>
+            <h2 id="xe-cost">Size, Speed and Memory</h2>
           </div>
           <p className="nt-section-note">
-            Processor only, one sentence at a time, the middle of five runs. File size is the model alone; XOS1 Arth
-            and bekko also need a 34 MB word list.
+            Measured on a laptop processor with four threads, one sentence at a time, with every model in 8-bit form.
+            Times are the median of five runs. File size covers the model only. XOS1 Arth and bekko also use a 34 MB
+            tokenizer file.
           </p>
         </div>
 
@@ -246,8 +249,8 @@ export default function ResearchArticle() {
       <section className="nt-section" aria-labelledby="xe-method">
         <div className="nt-section-head">
           <div>
-            <p className="ab-label">Protocol</p>
-            <h2 id="xe-method">How we tested</h2>
+            <p className="ab-label">Method</p>
+            <h2 id="xe-method">Evaluation Method</h2>
           </div>
         </div>
 
@@ -266,11 +269,11 @@ export default function ResearchArticle() {
         <div className="nt-section-head">
           <div>
             <p className="ab-label">Data</p>
-            <h2 id="xe-proof">Published results</h2>
+            <h2 id="xe-proof">Result Files</h2>
           </div>
           <p className="nt-section-note">
-            Each line in these files is one test item and a model's result on it. Every score above can be recomputed from
-            them.
+            The files list every test item with each model&rsquo;s result. All accuracy scores in this report can be
+            recalculated from them.
           </p>
         </div>
         <ul className="nt-downloads">
@@ -286,11 +289,12 @@ export default function ResearchArticle() {
         <div className="nt-section-head">
           <div>
             <p className="ab-label">Licence</p>
-            <h2 id="xe-licence">Made for XOS1</h2>
+            <h2 id="xe-licence">Availability</h2>
           </div>
           <p className="nt-section-note">
-            XOS1 Arth is XiteAI&rsquo;s own model, made only for XOS1. It is not open source, and other products and
-            companies may not use it. It is built on bekko-embedding-v1-a25m, used under the MIT License.
+            XOS1 Arth is developed by XiteAI exclusively for XOS1. It is proprietary, and it is not licensed for use in
+            other products or by other companies. It is built on bekko-embedding-v1-a25m, which is used under the MIT
+            License.
           </p>
         </div>
       </section>

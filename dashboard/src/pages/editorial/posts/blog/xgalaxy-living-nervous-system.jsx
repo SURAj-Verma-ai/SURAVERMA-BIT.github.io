@@ -96,66 +96,66 @@ const SHOTS = [
   {
     src: "/media/editorial/xgalaxy-wide-1200.webp",
     srcSmall: "/media/editorial/xgalaxy-wide-480.webp",
-    title: "Full XOS1 Constellation",
-    caption: "Every class and function maps to a star while major subsystems cluster into orbital arms.",
+    title: "Full View",
+    caption: "Each class and function is shown as a point, and subsystems are grouped by colour.",
   },
   {
     src: "/media/editorial/xgalaxy-cluster-gold-1200.webp",
     srcSmall: "/media/editorial/xgalaxy-cluster-gold-480.webp",
-    title: "Live Caller-to-Callee Arcs",
-    caption: "Real execution ignites directed paths as impulses move between modules in real time.",
+    title: "Function Calls",
+    caption: "Lines show the direction of each call from one function to another.",
   },
   {
     src: "/media/editorial/xgalaxy-cluster-crimson-1200.webp",
     srcSmall: "/media/editorial/xgalaxy-cluster-crimson-480.webp",
-    title: "Cross-Subsystem Firing",
-    caption: "Voice, NeuroTrace memory, tool routing and automation layers signal each other live.",
+    title: "Calls Between Subsystems",
+    caption: "Voice, memory, tools and automation in XOS1, shown as they call one another.",
   },
   {
     src: "/media/editorial/xgalaxy-mid-1200.webp",
     srcSmall: "/media/editorial/xgalaxy-mid-480.webp",
-    title: "Mid-Field Execution Paths",
-    caption: "Hot call chains brighten proportionally while waiting threads keep an Austin resting pulse.",
+    title: "Active and Waiting Code",
+    caption: "Frequently used paths appear brighter, and waiting threads remain faintly visible.",
   },
   {
     src: "/media/editorial/xgalaxy-close-1200.webp",
     srcSmall: "/media/editorial/xgalaxy-close-480.webp",
-    title: "Single-Draw-Call Neurons",
-    caption: "Rendered together in one WebGL2 GPU draw call with zero modifications to the target codebase.",
+    title: "Close View",
+    caption: "Individual functions within a single subsystem.",
   },
   {
     src: "/media/editorial/xgalaxy-hero-1200.webp",
     srcSmall: "/media/editorial/xgalaxy-hero-480.webp",
-    title: "High-Resolution Architectural Export",
-    caption: "Save clean 4K PNG stills alongside JSON activity recordings for inspection and playback.",
+    title: "Image Export",
+    caption: "Views can be saved as 4K images, and activity can be recorded as JSON.",
   },
 ];
 
 const ARCHITECTURE_STEPS = [
   {
     num: "01",
-    step: "AST Graph Layout",
-    detail: "Built on graphify (Apache-2.0), XGalaxy parses local Python modules without API keys into classes, functions and folder-grouped nebulae.",
+    step: "Code Analysis",
+    detail: "XGalaxy uses graphify to read the Python modules in a project and list their classes and functions, grouped by folder. No API keys are required.",
   },
   {
     num: "02",
-    step: "Zero-Edit Live Attach",
-    detail: "Uses debugpy attach injection to run a pure-stdlib probe inside your target repository, ignoring external libraries after first contact.",
+    step: "Attachment",
+    detail: "It attaches to the running program through debugpy with a probe written in the Python standard library. Calls into external libraries are ignored.",
   },
   {
     num: "03",
-    step: "10 ms sys.monitoring Feed",
-    detail: "On Python 3.12+, PY_START hooks stream compressed caller-to-callee batches over local UDP every 10 ms and self-remove cleanly on exit.",
+    step: "Call Recording",
+    detail: "On Python 3.12 and later, the probe uses sys.monitoring and sends function calls to the viewer every 10 ms. It is removed when XGalaxy closes.",
   },
   {
     num: "04",
-    step: "Austin Resting Heartbeat",
-    detail: "Samples blocked threads, event loops and background queues externally so quiet system rhythms remain softly visible.",
+    step: "Waiting Threads",
+    detail: "Austin, an external sampling profiler, can be used to show threads, event loops and queues that are waiting.",
   },
   {
     num: "05",
-    step: "Unified WebGL2 Renderer",
-    detail: "Draws all glowing nodes, directional signal sparks and edges in a single GPU draw call with instant search and editor jump.",
+    step: "Display",
+    detail: "Live activity is drawn with WebGL2 in a single draw call. Functions can be searched and opened in a code editor.",
   },
 ];
 
@@ -164,66 +164,66 @@ export default function XGalaxyLivingNervousSystem() {
     <div className="ab-frame nt-report">
       <section className="nt-intro-split" aria-labelledby="xg-thesis-title">
         <div>
-          <p className="ab-label">Open source visualization</p>
+          <p className="ab-label">Open source</p>
           <p className="nt-pull-statement" id="xg-thesis-title">
-            Tens of thousands of Python functions inside XOS1, captured as they call one another live.
+            XGalaxy shows the functions of a running Python program as they call one another.
           </p>
         </div>
 
         <div className="nt-prose">
           <p>
-            Every lit node and moving pulse on this page comes directly from a live XOS1 runtime while it listens, queries
-            NeuroTrace memory, triggers desktop actions, and manages background queues. Nothing here is pre-animated.
+            In a large codebase, static diagrams do not show what happens at run time. XGalaxy is a visualization tool that
+            displays every function as a point and every call as a line between two points, while the program is running.
           </p>
           <p>
-            Once an operating layer passes a few hundred thousand lines of code, static diagrams stop telling you what
-            actually happens at runtime. Built on top of the open-source{" "}
+            XiteAI developed XGalaxy to observe XOS1, and has released it under the Apache 2.0 licence for use with any
+            Python project. It is built on{" "}
             <a href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener noreferrer">
               graphify
-            </a>{" "}
-            AST engine, we created and released{" "}
+            </a>
+            , an open-source code analysis tool. The source code is available on{" "}
             <a href="https://github.com/xiteai/XGalaxy" target="_blank" rel="noopener noreferrer">
-              XGalaxy
-            </a>{" "}
-            under Apache-2.0 so any Python team can watch real caller-to-callee paths fire live on their own PC.
+              GitHub
+            </a>
+            .
+          </p>
+          <p>
+            The images and recordings on this page were captured from a running XOS1 system.
           </p>
         </div>
       </section>
 
-      <section className="nt-metrics-band" aria-label="XGalaxy highlights">
+      <section className="nt-metrics-band" aria-label="Main features">
         <div className="nt-metric is-accent">
           <p className="nt-metric-num">10 ms</p>
-          <p className="nt-metric-title">Call Telemetry Cadence</p>
-          <p className="nt-metric-note">Caller-to-callee batches streamed over local UDP via sys.monitoring.</p>
+          <p className="nt-metric-title">Update Interval</p>
+          <p className="nt-metric-note">Function calls are sent to the viewer every 10 ms.</p>
         </div>
         <div className="nt-metric">
           <p className="nt-metric-num">1 Call</p>
-          <p className="nt-metric-title">WebGL2 GPU Pass</p>
-          <p className="nt-metric-note">Every neuron, fibre edge and pulse rendered in a single GPU draw call.</p>
+          <p className="nt-metric-title">Per Frame</p>
+          <p className="nt-metric-note">Live activity is drawn in one GPU draw call.</p>
         </div>
         <div className="nt-metric">
           <p className="nt-metric-num">Zero</p>
-          <p className="nt-metric-title">Target Code Changes</p>
-          <p className="nt-metric-note">Pure-stdlib probe attaches live and detaches cleanly within seconds on exit.</p>
+          <p className="nt-metric-title">Code Changes</p>
+          <p className="nt-metric-note">The program under observation does not need to be modified.</p>
         </div>
         <div className="nt-metric">
-          <p className="nt-metric-num">Apache 2</p>
-          <p className="nt-metric-title">Open Source Release</p>
-          <p className="nt-metric-note">Full source available at github.com/xiteai/XGalaxy for Python 3.10+.</p>
+          <p className="nt-metric-num">Apache 2.0</p>
+          <p className="nt-metric-title">Open-Source Licence</p>
+          <p className="nt-metric-note">Supports Python 3.10 and later.</p>
         </div>
       </section>
 
       <section className="nt-section is-first" aria-labelledby="xg-video-title">
         <div className="nt-section-head">
           <div>
-            <p className="ab-label">Live motion captures</p>
-            <h2 id="xg-video-title">Watch Neurons Fire Across Live Code</h2>
+            <p className="ab-label">Recordings</p>
+            <h2 id="xg-video-title">XOS1 in Operation</h2>
           </div>
           <p className="nt-section-note">
-            Real recordings of XOS1 subsystems signalling across the orbital graph. Repository:{" "}
-            <a href="https://github.com/xiteai/XGalaxy" target="_blank" rel="noopener noreferrer">
-              github.com/xiteai/XGalaxy
-            </a>
+            Two recordings of XOS1 made with XGalaxy, one of the full system and one at close range.
           </p>
         </div>
 
@@ -236,8 +236,8 @@ export default function XGalaxyLivingNervousSystem() {
               />
             </div>
             <figcaption>
-              <strong>Wide Constellation: Live System Activity</strong>
-              <span>Full XOS1 subsystem graph firing across voice, memory retrieval and background loops.</span>
+              <strong>Full system</strong>
+              <span>Voice, memory and background tasks in XOS1.</span>
             </figcaption>
           </figure>
 
@@ -249,8 +249,8 @@ export default function XGalaxyLivingNervousSystem() {
               />
             </div>
             <figcaption>
-              <strong>Close-Up: Neural Impulse Propagation</strong>
-              <span>Signal packets propagating strictly along real caller-to-callee arcs at 10 ms cadence.</span>
+              <strong>Close range</strong>
+              <span>Signals moving from the calling function to the function called.</span>
             </figcaption>
           </figure>
         </div>
@@ -259,12 +259,11 @@ export default function XGalaxyLivingNervousSystem() {
       <section className="nt-section" aria-labelledby="xg-gallery-title">
         <div className="nt-section-head">
           <div>
-            <p className="ab-label">Inside the graph</p>
-            <h2 id="xg-gallery-title">Six Captures Across XOS1’s Call Graph</h2>
+            <p className="ab-label">Images</p>
+            <h2 id="xg-gallery-title">Views of XOS1</h2>
           </div>
           <p className="nt-section-note">
-            Keyboard inspection includes live search (/), hot-function telemetry panel (L), neuron toggle (N), 4K PNG
-            snapshot export and direct editor jump.
+            Keyboard controls include search (/), the live activity panel (L) and showing or hiding live calls (N).
           </p>
         </div>
 
@@ -293,11 +292,10 @@ export default function XGalaxyLivingNervousSystem() {
       <section className="nt-section" aria-labelledby="xg-why-title">
         <div className="xg-arch">
           <div className="xg-arch-intro">
-            <p className="ab-label">Under the hood</p>
-            <h2 id="xg-why-title">Two Telemetry Streams, One GPU Pass.</h2>
+            <p className="ab-label">Technical overview</p>
+            <h2 id="xg-why-title">How XGalaxy Works</h2>
             <p>
-              Runs strictly on loopback 127.0.0.1 with per-run secret tokens so external sites can never probe or inspect
-              local processes.
+              XGalaxy runs only on the local computer, and each session is protected by its own access token.
             </p>
             <pre className="xg-cli">
 {`git clone https://github.com/xiteai/XGalaxy.git
@@ -305,7 +303,7 @@ cd XGalaxy
 python galaxy.py "C:/path/to/your/repo"`}
             </pre>
             <a className="xg-cli-link" href="https://github.com/xiteai/XGalaxy" target="_blank" rel="noopener noreferrer">
-              View source on GitHub <span aria-hidden="true">↗</span>
+              View the source on GitHub <span aria-hidden="true">↗</span>
             </a>
           </div>
 
@@ -324,16 +322,16 @@ python galaxy.py "C:/path/to/your/repo"`}
       </section>
 
       <section className="nt-refs" aria-label="Open-source links">
-        <h3>Repository and Credits</h3>
+        <h3>Repository and credits</h3>
         <ol>
           <li>
-            XiteAI Open Source:{" "}
+            XGalaxy:{" "}
             <a href="https://github.com/xiteai/XGalaxy" target="_blank" rel="noopener noreferrer">github.com/xiteai/XGalaxy</a>{" "}
             (Apache License 2.0).
           </li>
           <li>
             Built on <a href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener noreferrer">graphify</a>{" "}
-            (Apache-2.0) with optional resting-thread sampling via{" "}
+            (Apache License 2.0), with optional thread sampling by{" "}
             <a href="https://github.com/P403n1x87/austin" target="_blank" rel="noopener noreferrer">Austin</a>.
           </li>
         </ol>

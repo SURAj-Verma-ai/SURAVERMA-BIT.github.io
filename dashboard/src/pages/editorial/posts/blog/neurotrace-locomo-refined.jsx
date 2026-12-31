@@ -1,8 +1,8 @@
 import "./neurotrace-locomo.css";
 
 const LEADERBOARD = [
-  { name: "XOS1 NeuroTrace", note: "Official judge and code · every answer published · submitted for maintainer verification", score: 82.71, tone: "win" },
-  { name: "MemoraX AI", note: "Listed leader · answer model not stated", score: 82.65, tone: "peer" },
+  { name: "XOS1 NeuroTrace", note: "DeepSeek-V4.1-Flash answers · submitted for maintainer verification", score: 82.71, tone: "win" },
+  { name: "MemoraX AI", note: "Answer model not stated", score: 82.65, tone: "peer" },
   { name: "MemOS", note: "GPT-4o mini answers", score: 63.6, tone: "peer" },
   { name: "MemPalace", note: "GPT-4o mini answers", score: 58.68, tone: "peer" },
   { name: "EverMemOS", note: "GPT-4o mini answers", score: 58.25, tone: "peer" },
@@ -41,20 +41,20 @@ const CONVERSATIONS = [
 ];
 
 const PROTOCOL = [
-  ["Benchmark", "LoCoMo-Refined, all 10 conversations, all 1,382 questions, repository commit 8870911"],
-  ["Judge", "The official judge: Qwen3-14B with the refined prompt, temperature 0, thinking off"],
-  ["Code", "The repository's own evaluator and summary scripts, unmodified"],
-  ["Answers", "1,359 questions are word for word the original LoCoMo questions; their answers are the ones NeuroTrace gave in its LoCoMo run, unchanged. The 23 questions the maintainers reworded were answered once, from the same memories, with the same prompt and model"],
-  ["Answer model", "DeepSeek-V4.1-Flash. The systems listed by the maintainers used GPT-4o mini"],
-  ["No tuning", "Nothing in XOS1 was changed for this benchmark; the memories are the ones built for the LoCoMo run"],
-  ["Stability", "Graded twice in full: 82.71% both times, 2 of 1,382 verdicts flipped and cancelled out, 0 judge errors"],
-  ["Judge host", "Served through DeepInfra rather than the maintainers' provider, with the same model, prompt and settings"],
-  ["Uncertainty", "About ±2.0 points (95% interval)"],
-  ["Status", "Every answer and verdict published. Predictions submitted to the LoCoMo-Refined maintainers for verification"],
+  ["Benchmark", "LoCoMo-Refined, all ten conversations, all 1,382 questions, repository commit 8870911"],
+  ["Judge", "The official judge, Qwen3-14B with the refined prompt, temperature 0 and thinking off"],
+  ["Code", "The repository's own evaluator and summary scripts, used without changes"],
+  ["Answers", "1,359 questions are identical to the original LoCoMo questions and use the answers from the LoCoMo evaluation. The 23 questions reworded by the maintainers were answered from the same memories with the same prompt and model"],
+  ["Answer model", "DeepSeek-V4.1-Flash. The systems listed by the maintainers used GPT-4o mini, except MemoraX AI, whose answer model is not stated"],
+  ["Configuration", "The memories and settings of the LoCoMo evaluation, with no changes for this benchmark"],
+  ["Repeatability", "All answers were graded twice. Both passes scored 82.71% and agreed on 1,380 of 1,382 verdicts"],
+  ["Judge hosting", "DeepInfra, with the same model, prompt and settings as the maintainers"],
+  ["Confidence interval", "About ±2.0 points at 95%"],
+  ["Verification", "Predictions submitted to the LoCoMo-Refined maintainers"],
 ];
 
 const SAME_MODEL = [
-  { name: "XOS1 NeuroTrace", note: "GPT-4o mini answers · same memories, prompt and judge as the 82.71% run", score: 70.91, tone: "win" },
+  { name: "XOS1 NeuroTrace", note: "GPT-4o mini answers · same memories, prompt and judge", score: 70.91, tone: "win" },
   { name: "MemOS", note: "GPT-4o mini answers", score: 63.6, tone: "peer" },
   { name: "MemPalace", note: "GPT-4o mini answers", score: 58.68, tone: "peer" },
   { name: "EverMemOS", note: "GPT-4o mini answers", score: 58.25, tone: "peer" },
@@ -74,68 +74,67 @@ export default function NeuroTraceLoCoMoRefined() {
     <div className="ab-frame nt-report">
       <section className="nt-intro-split" aria-labelledby="nt-r-thesis">
         <div>
-          <p className="ab-label">LoCoMo-Refined</p>
+          <p className="ab-label">Benchmark report</p>
           <p className="nt-pull-statement" id="nt-r-thesis">
-            On its first run on the stricter, corrected edition of LoCoMo, NeuroTrace scores 82.71%, level with the top of the leaderboard.
+            LoCoMo-Refined applies corrected questions and a stricter judge to the LoCoMo memory benchmark.
           </p>
         </div>
 
         <div className="nt-prose">
           <p>
-            LoCoMo-Refined is the cleaned-up edition of LoCoMo, the long-term conversational memory benchmark. Its
-            maintainers corrected 337 questions and replaced the original grader with a stricter judge that agrees with
-            human annotators 86.33% of the time, against 43.67% for the original setup. Scores that look strong on the
-            original benchmark fall sharply here.
+            LoCoMo-Refined is a revised edition of LoCoMo, a public benchmark for long-term conversational memory. Its
+            maintainers corrected 337 questions and introduced a judge that agrees with human annotators 86.33% of the
+            time, compared with 43.67% for the original judge.
           </p>
           <p>
-            Its public leaderboard ranks some of the most widely used memory architectures in the world on this harder
-            test. MemOS scores 63.60%, MemPalace 58.68%, EverMemOS 58.25% and Mem0 48.91%; the listed leader, MemoraX AI,
-            scores 82.65%. Across all 1,382 questions, XOS1 NeuroTrace scored 82.71%, level with MemoraX at the top of the board and
-            33.8 points above Mem0. It is the same memory and the same answers that scored 89.4%
-            on the original LoCoMo, with nothing changed for this test.
+            XOS1 NeuroTrace scored 82.71% across all 1,382 questions, level with MemoraX AI, the highest entry on the
+            public leaderboard at 82.65%. The other listed systems score between 48.91% and 63.60%.
           </p>
           <p>
-            The result comes from the official judge and the repository's own code, graded twice with identical
-            results, and submitted to the maintainers for verification. Every answer and every verdict is published below.
+            The evaluation used the official judge and the repository&rsquo;s own code, together with the memories built for
+            the{" "}
+            <a href="/blog/neurotrace-locomo-benchmark/">LoCoMo evaluation</a>, where NeuroTrace scored 89.4%. All answers
+            and verdicts are published with this report and have been submitted to the maintainers for verification.
           </p>
         </div>
       </section>
 
-      <section className="nt-metrics-band" aria-label="Headline results">
+      <section className="nt-metrics-band" aria-label="Main results">
         <div className="nt-metric is-accent">
           <p className="nt-metric-num">82.71%</p>
           <p className="nt-metric-title">LoCoMo-Refined Overall</p>
-          <p className="nt-metric-note">All 1,382 questions; 83.16% on text-only questions.</p>
+          <p className="nt-metric-note">All 1,382 questions. Text-only questions: 83.16%.</p>
         </div>
         <div className="nt-metric">
           <p className="nt-metric-num">+33.8</p>
           <p className="nt-metric-title">Points Above Mem0</p>
-          <p className="nt-metric-note">Mem0 scores 48.91% on the same benchmark.</p>
+          <p className="nt-metric-note">Mem0 is listed at 48.91%.</p>
         </div>
         <div className="nt-metric">
           <p className="nt-metric-num">6.87</p>
-          <p className="nt-metric-title">Points Lost to the Strict Judge</p>
-          <p className="nt-metric-note">Every other measured system lost between 15.56 and 22.07.</p>
+          <p className="nt-metric-title">Points Below the Original Judge</p>
+          <p className="nt-metric-note">Other listed systems: 15.56 to 22.07.</p>
         </div>
         <div className="nt-metric">
-          <p className="nt-metric-num">2×</p>
-          <p className="nt-metric-title">Graded Twice</p>
-          <p className="nt-metric-note">82.71% both times; 2 of 1,382 verdicts flipped.</p>
+          <p className="nt-metric-num">70.91%</p>
+          <p className="nt-metric-title">With GPT-4o Mini</p>
+          <p className="nt-metric-note">The answer model used by four of the listed systems.</p>
         </div>
       </section>
 
       <section className="nt-section is-first" aria-labelledby="nt-r-board">
         <div className="nt-section-head">
           <div>
-            <p className="ab-label">Leaderboard</p>
-            <h2 id="nt-r-board">Level With the Top, 34 Points Above Mem0</h2>
+            <p className="ab-label">Overall results</p>
+            <h2 id="nt-r-board">Comparison With Listed Systems</h2>
           </div>
           <p className="nt-section-note">
-            Scores of other systems are the ones listed in the{" "}
+            Scores for other systems are those listed in the{" "}
             <a href="https://github.com/mem-eval-suite/LoCoMo_refined" target="_blank" rel="noopener noreferrer">
               LoCoMo-Refined repository
             </a>
-            . NeuroTrace leads MemoraX by 0.06 points, well inside the margin, so the two share the top.
+            . The difference of 0.06 points between NeuroTrace and MemoraX AI is within the confidence interval, and the two
+            results are level.
           </p>
         </div>
 
@@ -155,222 +154,15 @@ export default function NeuroTraceLoCoMoRefined() {
         </div>
       </section>
 
-      <section className="nt-section" aria-labelledby="nt-r-hard">
-        <div className="nt-section-head">
-          <div>
-            <p className="ab-label">Why this is hard</p>
-            <h2 id="nt-r-hard">A Judge That Does Not Give Credit for Being Close</h2>
-          </div>
-          <p className="nt-section-note">
-            The original LoCoMo judge accepts an answer that touches the right topic. The refined judge accepts it only if
-            it is right in the way a person would check it.
-          </p>
-        </div>
-
-        <div className="nt-table-wrap">
-          <table className="nt-table is-facts">
-            <tbody>
-              <tr><td>Dates</td><td>The answer must match the exact unit asked for. A day is wrong where the answer is a month, and a computed date is wrong where the answer is "the week before 9 June".</td></tr>
-              <tr><td>Lists</td><td>Every item must be there, and extra items generally count as wrong.</td></tr>
-              <tr><td>Questions</td><td>337 questions were corrected for ambiguous wording, reversed subjects and dates that did not match the conversations.</td></tr>
-              <tr><td>Agreement with people</td><td>86.33% agreement with five human annotators on 300 samples, against 43.67% for the original judge.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div className="nt-table-wrap">
-          <table className="nt-table">
-            <thead>
-              <tr>
-                <th>System</th>
-                <th>Original LoCoMo Judge</th>
-                <th>Refined Judge</th>
-                <th>Points Lost</th>
-              </tr>
-            </thead>
-            <tbody>
-              {DROPS.map((r) => (
-                <tr className={r.win ? "is-summary" : ""} key={r.name}>
-                  <td>{r.win ? <strong>{r.name}</strong> : r.name}</td>
-                  <td className={r.win ? "is-best" : ""}>{r.original}</td>
-                  <td className={r.win ? "is-best" : ""}>{r.refined}</td>
-                  <td className={r.win ? "is-best" : ""}>{r.drop}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="nt-section-note">
-          Other systems' original-judge scores are their refined score plus the drop listed by the maintainers.
-          NeuroTrace's were measured by grading the same answers with the repository's original-judge prompt, on the same
-          Qwen3-14B judge model.
-        </p>
-      </section>
-
-      <section className="nt-section" aria-labelledby="nt-r-twice">
-        <div className="nt-section-head">
-          <div>
-            <p className="ab-label">Two benchmarks, one memory</p>
-            <h2 id="nt-r-twice">89.4% on LoCoMo, 82.71% on LoCoMo-Refined</h2>
-          </div>
-          <p className="nt-section-note">
-            The same NeuroTrace memories answered both. On the original LoCoMo, graded with Mem0's published judge,
-            they scored{" "}
-            <a href="/blog/neurotrace-locomo-benchmark/">89.4% across 1,540 questions</a>. On the refined edition, graded
-            with the strict judge, 82.71%. Every conversation scores 77% or higher.
-          </p>
-        </div>
-
-        <div className="nt-table-wrap">
-          <table className="nt-table">
-            <thead>
-              <tr>
-                <th>Question Type</th>
-                <th>Questions</th>
-                <th>Refined Judge</th>
-              </tr>
-            </thead>
-            <tbody>
-              {CATEGORIES.map((r) => (
-                <tr className={r.summary ? "is-summary" : ""} key={r.name}>
-                  <td>{r.summary ? <strong>{r.name}</strong> : r.name}</td>
-                  <td>{r.n.toLocaleString()}</td>
-                  <td className={r.best ? "is-best" : ""}>{r.score}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="nt-table-wrap">
-          <table className="nt-table">
-            <thead>
-              <tr>
-                <th>Conversation</th>
-                <th>Speakers</th>
-                <th>Questions</th>
-                <th>Refined Judge</th>
-              </tr>
-            </thead>
-            <tbody>
-              {CONVERSATIONS.map((r) => (
-                <tr className={r.best ? "is-summary" : ""} key={r.conv}>
-                  <td>{r.conv}</td>
-                  <td>{r.speakers}</td>
-                  <td>{r.n}</td>
-                  <td className={r.best ? "is-best" : ""}>{r.score}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="nt-section" aria-labelledby="nt-r-method">
-        <div className="nt-section-head">
-          <div>
-            <p className="ab-label">Protocol</p>
-            <h2 id="nt-r-method">How We Tested</h2>
-          </div>
-          <p className="nt-section-note">
-            Every question graded, nothing excluded or re-run. Open to independent verification: on request we will
-            re-run the full evaluation under third-party supervision.
-          </p>
-        </div>
-
-        <div className="nt-table-wrap">
-          <table className="nt-table is-facts">
-            <tbody>
-              {PROTOCOL.map(([k, v]) => (
-                <tr key={k}><td>{k}</td><td>{v}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="nt-section" aria-labelledby="nt-r-cost">
-        <div className="nt-section-head">
-          <div>
-            <p className="ab-label">What an answer costs</p>
-            <h2 id="nt-r-cost">Under Half the Memory Tokens, Recalled in 82 Milliseconds</h2>
-          </div>
-          <p className="nt-section-note">
-            Measured on the LoCoMo run whose memories and answers this page reuses. The token count is what NeuroTrace
-            hands the answer model for each question, and the recall time is the whole search on an ordinary CPU with no
-            model call.
-          </p>
-        </div>
-
-        <div className="nt-table-wrap">
-          <table className="nt-table is-facts">
-            <tbody>
-              <tr><td>Memory tokens per question</td><td><strong>3,169</strong> on average · 2,874 median · 4,879 at the 90th percentile</td></tr>
-              <tr><td>The whole conversation instead</td><td>22,366 tokens on average</td></tr>
-              <tr><td>Recall time</td><td><strong>82 ms</strong> median, on a CPU, with no model call</td></tr>
-              <tr><td>Mem0, for reference</td><td>6,956 tokens per query on average, as published by Mem0 for the original LoCoMo</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="nt-section" aria-labelledby="nt-r-proof">
-        <div className="nt-section-head">
-          <div>
-            <p className="ab-label">Proof</p>
-            <h2 id="nt-r-proof">Every Answer and Every Verdict</h2>
-          </div>
-          <p className="nt-section-note">
-            The predictions file is in the repository's submission format and can be scored by anyone with the official
-            evaluator. The verdicts file lists, for every question, the answer NeuroTrace gave and how each grading pass
-            judged it.
-          </p>
-        </div>
-        <ul className="nt-downloads">
-          <li><a href="/research/locomo-refined/neurotrace-predictions.jsonl" download>neurotrace-predictions.jsonl</a> · 1,382 answers, submission format</li>
-          <li><a href="/research/locomo-refined/neurotrace-verdicts.jsonl" download>neurotrace-verdicts.jsonl</a> · question, reference answer, NeuroTrace's answer and all three verdicts</li>
-        </ul>
-      </section>
-
-      <div className="nt-principles">
-        <section>
-          <span>01</span>
-          <h3>What the margin means.</h3>
-          <p>
-            NeuroTrace and MemoraX are 0.06 points apart, inside a ±2-point margin. The fair reading is that both sit at
-            the top, and that every other measured system is at least 19 points behind.
-          </p>
-        </section>
-        <section>
-          <span>02</span>
-          <h3>Check it yourself.</h3>
-          <p>
-            Every answer is published, so anyone can re-score it with the official evaluator, and it has been submitted to the maintainers for verification. NeuroTrace answered with DeepSeek-V4.1-Flash; the
-            other listed systems answered with GPT-4o mini. Both are small, low-cost models, but they are not the same model,
-            so we also ran GPT-4o mini. That result is below.
-          </p>
-        </section>
-        <section>
-          <span>03</span>
-          <h3>Why it matters.</h3>
-          <p>
-            A strict judge rewards a memory that keeps what actually happened, when it happened and everything that was
-            said, and gives no credit for answers that are only nearby. That is the memory NeuroTrace was built to be,
-            running privately on the user's own PC.
-          </p>
-        </section>
-      </div>
-
       <section className="nt-section" aria-labelledby="nt-r-same">
         <div className="nt-section-head">
           <div>
-            <p className="ab-label">Same model as the others</p>
-            <h2 id="nt-r-same">70.91% With GPT-4o Mini, Ahead of Every System That Used It</h2>
+            <p className="ab-label">Matched answer model</p>
+            <h2 id="nt-r-same">Results With GPT-4o Mini</h2>
           </div>
           <p className="nt-section-note">
-            The systems on the board answered with GPT-4o mini, so we ran it too. Same NeuroTrace memories, same answer
-            prompt, same official judge. The only change was the model that reads the memories and writes the answer.
-            MemoraX is left out here because its answer model is not stated.
+            Four of the listed systems used GPT-4o mini as the answer model. This section compares them with NeuroTrace
+            using the same answer model. The memories, answer prompt and judge are those of the main evaluation.
           </p>
         </div>
 
@@ -393,10 +185,10 @@ export default function NeuroTraceLoCoMoRefined() {
           <table className="nt-table">
             <thead>
               <tr>
-                <th>Question Type</th>
+                <th>Question type</th>
                 <th>Questions</th>
                 <th>DeepSeek-V4.1-Flash</th>
-                <th>GPT-4o Mini</th>
+                <th>GPT-4o mini</th>
               </tr>
             </thead>
             <tbody>
@@ -412,36 +204,190 @@ export default function NeuroTraceLoCoMoRefined() {
           </table>
         </div>
 
-        <div className="nt-prose">
+        <div className="nt-prose" style={{ marginTop: "40px" }}>
           <p>
-            On the same model, NeuroTrace leads MemOS by 7.3 points and Mem0 by 22. The 11.8 points between the two runs
-            come from the answer model, not the memory: both read the same memories for every question. Single-hop
-            lookups drop least, by 7.5 points. The drop is largest where the model has to combine several memories or work out a date from
-            them, and where GPT-4o mini often hedged or declined to answer when the memory held what it needed.
+            With GPT-4o mini, NeuroTrace scored 7.3 points above MemOS and 22 points above Mem0. The run was graded once
+            with the official judge.
           </p>
           <p>
-            XOS1 answers with DeepSeek-V4.1-Flash, so 82.71% is the score of the system people actually use. The GPT-4o
-            mini run is here so the comparison with the rest of the board is like for like. It was graded once with the
-            official judge, with 0 judge errors.
+            Both NeuroTrace runs supplied the same memories for every question, so the 11.8 points between them are
+            attributable to the answer model. On the 1,103 questions where the supplied memories contained most of the words
+            of the reference answer, DeepSeek-V4.1-Flash answered 89.8% correctly and GPT-4o mini 78.5%.
           </p>
-          <p>
-            Handing a model the answer does not guarantee that it uses it. On 1,103 questions the memory shown to the
-            model held most of the reference answer's words. DeepSeek-V4.1-Flash answered 89.8% of those correctly and
-            GPT-4o mini 78.5%. Those are shares of this smaller set, not new scores: the headline results stay 82.71%
-            and 70.91% across all 1,382 questions. On 153 of them GPT-4o mini missed what DeepSeek got right from the same memory text.
-            The strict judge counts a slightly different date as wrong, and the rest is an older model that hedges or
-            drops items from a list. A very large model can hide weak retrieval and an older small one can fail to use
-            good retrieval, so a fast mid-size model gives the fairest picture.{" "}
-            <a href="https://www.hpcwire.com/off-the-wire/exabase-achieves-highest-reported-score-on-leading-ai-memory-benchmark-using-a-smaller-cheaper-model/" target="_blank" rel="noopener noreferrer">
-              Exabase makes the first point
-            </a>{" "}
-            in its own releases.
+        </div>
+      </section>
+
+      <section className="nt-section" aria-labelledby="nt-r-hard">
+        <div className="nt-section-head">
+          <div>
+            <p className="ab-label">The benchmark</p>
+            <h2 id="nt-r-hard">How the Refined Judge Differs</h2>
+          </div>
+          <p className="nt-section-note">
+            The original judge accepts answers that address the correct topic. The refined judge also requires the correct
+            level of detail and a complete answer.
           </p>
         </div>
 
+        <div className="nt-table-wrap">
+          <table className="nt-table is-facts">
+            <tbody>
+              <tr><td>Dates</td><td>The answer must be given in the unit requested. A day is not accepted where the answer is a month, and a calculated date is not accepted where the answer is "the week before 9 June".</td></tr>
+              <tr><td>Lists</td><td>Every item must be present, and additional items are generally marked incorrect.</td></tr>
+              <tr><td>Questions</td><td>337 questions were corrected for ambiguous wording, reversed subjects and dates that did not match the conversations.</td></tr>
+              <tr><td>Human agreement</td><td>86.33% agreement with five human annotators on 300 samples, against 43.67% for the original judge.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div className="nt-table-wrap">
+          <table className="nt-table">
+            <thead>
+              <tr>
+                <th>System</th>
+                <th>Original judge</th>
+                <th>Refined judge</th>
+                <th>Difference in points</th>
+              </tr>
+            </thead>
+            <tbody>
+              {DROPS.map((r) => (
+                <tr className={r.win ? "is-summary" : ""} key={r.name}>
+                  <td>{r.win ? <strong>{r.name}</strong> : r.name}</td>
+                  <td className={r.win ? "is-best" : ""}>{r.original}</td>
+                  <td className={r.win ? "is-best" : ""}>{r.refined}</td>
+                  <td className={r.win ? "is-best" : ""}>{r.drop}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="nt-section-note" style={{ marginTop: "28px" }}>
+          For other systems, the original-judge score is the refined score plus the difference listed by the maintainers.
+          For NeuroTrace, the same answers were graded with the repository&rsquo;s original-judge prompt on the same
+          Qwen3-14B model.
+        </p>
+      </section>
+
+      <section className="nt-section" aria-labelledby="nt-r-twice">
+        <div className="nt-section-head">
+          <div>
+            <p className="ab-label">Detailed results</p>
+            <h2 id="nt-r-twice">Results by Question Type and Conversation</h2>
+          </div>
+          <p className="nt-section-note">
+            All results in this section use the refined judge and DeepSeek-V4.1-Flash. NeuroTrace scored 77% or higher on
+            every conversation.
+          </p>
+        </div>
+
+        <div className="nt-table-wrap">
+          <table className="nt-table">
+            <thead>
+              <tr>
+                <th>Question type</th>
+                <th>Questions</th>
+                <th>Refined judge</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CATEGORIES.map((r) => (
+                <tr className={r.summary ? "is-summary" : ""} key={r.name}>
+                  <td>{r.summary ? <strong>{r.name}</strong> : r.name}</td>
+                  <td>{r.n.toLocaleString()}</td>
+                  <td className={r.best ? "is-best" : ""}>{r.score}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="nt-table-wrap">
+          <table className="nt-table">
+            <thead>
+              <tr>
+                <th>Conversation</th>
+                <th>Speakers</th>
+                <th>Questions</th>
+                <th>Refined judge</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CONVERSATIONS.map((r) => (
+                <tr className={r.best ? "is-summary" : ""} key={r.conv}>
+                  <td>{r.conv}</td>
+                  <td>{r.speakers}</td>
+                  <td>{r.n}</td>
+                  <td className={r.best ? "is-best" : ""}>{r.score}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="nt-section" aria-labelledby="nt-r-method">
+        <div className="nt-section-head">
+          <div>
+            <p className="ab-label">Method</p>
+            <h2 id="nt-r-method">Evaluation Method</h2>
+          </div>
+          <p className="nt-section-note">
+            All 1,382 questions were graded. On request, XiteAI will repeat the evaluation under independent supervision.
+          </p>
+        </div>
+
+        <div className="nt-table-wrap">
+          <table className="nt-table is-facts">
+            <tbody>
+              {PROTOCOL.map(([k, v]) => (
+                <tr key={k}><td>{k}</td><td>{v}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="nt-section" aria-labelledby="nt-r-cost">
+        <div className="nt-section-head">
+          <div>
+            <p className="ab-label">Efficiency</p>
+            <h2 id="nt-r-cost">Context Size and Recall Time</h2>
+          </div>
+          <p className="nt-section-note">
+            Measured in the LoCoMo evaluation, which used the same memories. The token count is the context supplied to
+            the answer model for each question. Recall time covers the complete search.
+          </p>
+        </div>
+
+        <div className="nt-table-wrap">
+          <table className="nt-table is-facts">
+            <tbody>
+              <tr><td>Tokens per question</td><td><strong>3,169</strong> on average · 2,874 median · 4,879 at the 90th percentile</td></tr>
+              <tr><td>Full conversation</td><td>22,366 tokens on average</td></tr>
+              <tr><td>Recall time</td><td><strong>82 ms</strong> median, on a CPU, without model calls</td></tr>
+              <tr><td>Mem0</td><td>6,956 tokens per question on average, as published by Mem0 for the original LoCoMo</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="nt-section" aria-labelledby="nt-r-proof">
+        <div className="nt-section-head">
+          <div>
+            <p className="ab-label">Data</p>
+            <h2 id="nt-r-proof">Result Files</h2>
+          </div>
+          <p className="nt-section-note">
+            The predictions file follows the repository&rsquo;s submission format and can be scored with the official
+            evaluator. The verdicts file lists the answer and the result of each grading pass for every question.
+          </p>
+        </div>
         <ul className="nt-downloads">
+          <li><a href="/research/locomo-refined/neurotrace-predictions.jsonl" download>neurotrace-predictions.jsonl</a> · 1,382 answers, submission format</li>
+          <li><a href="/research/locomo-refined/neurotrace-verdicts.jsonl" download>neurotrace-verdicts.jsonl</a> · questions, reference answers, NeuroTrace answers and all three verdicts</li>
           <li><a href="/research/locomo-refined/neurotrace-gpt4o-mini-predictions.jsonl" download>neurotrace-gpt4o-mini-predictions.jsonl</a> · 1,382 GPT-4o mini answers, submission format</li>
-          <li><a href="/research/locomo-refined/neurotrace-gpt4o-mini-verdicts.jsonl" download>neurotrace-gpt4o-mini-verdicts.jsonl</a> · question, reference answer, GPT-4o mini's answer and the refined verdict</li>
+          <li><a href="/research/locomo-refined/neurotrace-gpt4o-mini-verdicts.jsonl" download>neurotrace-gpt4o-mini-verdicts.jsonl</a> · questions, reference answers, GPT-4o mini answers and refined verdicts</li>
         </ul>
       </section>
 

@@ -3,37 +3,37 @@ import "./neurotrace-locomo.css";
 const LEADERBOARD = [
   {
     name: "XOS1 NeuroTrace (DeepSeek-V4.1-Flash)",
-    note: "6,127 mean tokens per question · 94.6 ms local CPU recall",
+    note: "6,127 tokens per question",
     score: 66.72,
     tone: "win",
   },
   {
     name: "GPT-4o (Full Context)",
-    note: "Published Table 3 full-conversation baseline · unpruned 21-day chat in prompt",
+    note: "Published baseline · full conversation in context",
     score: 62.6,
     tone: "ceiling",
   },
   {
     name: "XOS1 NeuroTrace (GPT-4o mini)",
-    note: "Matched model to Table 3 · 5,730 mean tokens per question",
+    note: "5,730 tokens per question",
     score: 59.86,
     tone: "win",
   },
   {
     name: "GPT-4o mini (Full Context)",
-    note: "Published Table 3 full-conversation baseline · unpruned 21-day chat in prompt",
+    note: "Published baseline · full conversation in context",
     score: 55.9,
     tone: "peer",
   },
   {
     name: "GPT-4o (Event Memory)",
-    note: "Published Table 3 event-memory baseline",
+    note: "Published baseline · event memory",
     score: 37.2,
     tone: "peer",
   },
   {
     name: "GPT-4o mini (Event Memory)",
-    note: "Published Table 3 event-memory baseline",
+    note: "Published baseline · event memory",
     score: 35.9,
     tone: "peer",
   },
@@ -106,10 +106,10 @@ const CATEGORY_SPLIT = [
 ];
 
 const SAME_MODEL_BARS = [
-  { name: "XOS1 NeuroTrace (GPT-4o mini)", note: "5,730 mean tokens per question · sweeps Full Context across every category", score: 59.86, tone: "win" },
-  { name: "GPT-4o mini (Full Context)", note: "Published Table 3 baseline reading the entire 21-day conversation", score: 55.9, tone: "peer" },
-  { name: "GPT-4o (Event Memory)", note: "Published Table 3 full GPT-4o baseline on retrieved event memory", score: 37.2, tone: "peer" },
-  { name: "GPT-4o mini (Event Memory)", note: "Published Table 3 GPT-4o mini baseline on retrieved event memory", score: 35.9, tone: "peer" },
+  { name: "XOS1 NeuroTrace (GPT-4o mini)", note: "5,730 tokens per question", score: 59.86, tone: "win" },
+  { name: "GPT-4o mini (Full Context)", note: "Published baseline · full conversation in context", score: 55.9, tone: "peer" },
+  { name: "GPT-4o (Event Memory)", note: "Published baseline · event memory", score: 37.2, tone: "peer" },
+  { name: "GPT-4o mini (Event Memory)", note: "Published baseline · event memory", score: 35.9, tone: "peer" },
 ];
 
 const CONVERSATIONS = [
@@ -126,16 +126,16 @@ const CONVERSATIONS = [
 ];
 
 const PROTOCOL = [
-  ["Benchmark", "REALTALK (arXiv:2502.13270), all 10 real-world human conversations spanning 21 days (219 sessions, 8,944 chat bubbles merged into 3,998 dialogue turns)"],
-  ["Evaluation Scope", "All 728 scorable questions across Multi-Hop (301), Temporal (319) and Commonsense (108); categories 4 and 5 omitted per the repository's evaluate_memory.py"],
-  ["Scoring Metrics", "Official continuous [0, 1] GPT-4o mini judge (gpt_score) and Porter-stemmed Lexical F1 (compute_lexical_score), plus an independent DeepSeek-V4.1-Flash judge pass"],
-  ["Aggregation", "Unweighted macro average across the 3 categories matching Table 3 of the REALTALK paper; micro averages across all 728 questions are reported alongside"],
-  ["Memory Engine", "Untouched production XOS1 NeuroTrace path writing 20 isolated speaker memories (1,931 active facts, 629 stories, 0 failed writes)"],
-  ["Recall Profile", "Local CPU recall (94.6 ms median across all 20 memories, range 69.3 to 116.1 ms)"],
-  ["Answer Runs", "Dual 728-question runs on the exact same 20 XOS1 memory stores: DeepSeek-V4.1-Flash (66.72%) and GPT-4o mini (59.86%), with only the final answer line passed to the judge"],
-  ["Timestamps", "Conversations 1 to 9 align turn dates to session headers to match the official evaluator (which exposes session dates rather than raw UTC bubble offsets); conversation 0 used raw message timestamps"],
-  ["Answer Key", "Used completely verbatim across all 728 questions without excluding speaker-swap questions, reference date typos or numeric dot-date formats"],
-  ["Verification", "All 728 predictions, reference answers, Lexical F1 values and judge scores for both models are published below in JSONL format for independent re-scoring"],
+  ["Benchmark", "REALTALK (arXiv:2502.13270), all ten conversations over 21 days, with 219 sessions and 8,944 messages merged into 3,998 dialogue turns"],
+  ["Questions", "All 728 questions covered by the official evaluator: Multi-Hop (301), Temporal (319) and Commonsense (108)"],
+  ["Scoring", "The official GPT-4o mini judge, which gives a score between 0 and 1, and Porter-stemmed lexical F1. A second judge, DeepSeek-V4.1-Flash, is reported alongside"],
+  ["Aggregation", "The unweighted average of the three categories, as in Table 3 of the REALTALK paper. Averages across all 728 questions are also reported"],
+  ["Memory", "Written by XOS1, with a separate memory for each speaker, 20 in total"],
+  ["Recall time", "94.6 ms median on a CPU across all 20 memories, with a range of 69.3 to 116.1 ms"],
+  ["Answer models", "DeepSeek-V4.1-Flash (66.72%) and GPT-4o mini (59.86%), using the same 20 memories. Only the final answer line is passed to the judge"],
+  ["Timestamps", "Session dates for conversations 1 to 9, as in the official evaluator, and message timestamps for conversation 0"],
+  ["Answer key", "Used as published"],
+  ["Verification", "The predictions, reference answers, lexical F1 values and judge scores of both runs are published below"],
 ];
 
 export default function NeuroTraceRealtalkBenchmark() {
@@ -143,81 +143,76 @@ export default function NeuroTraceRealtalkBenchmark() {
     <div className="ab-frame nt-report">
       <section className="nt-intro-split" aria-labelledby="nt-rt-thesis">
         <div>
-          <p className="ab-label">Real-world memory evaluation</p>
+          <p className="ab-label">Benchmark report</p>
           <p className="nt-pull-statement" id="nt-rt-thesis">
-            Synthetic benchmarks are tidy. Real human chats across 21 days are messy, unscripted and full of shifting plans. XOS1 NeuroTrace beat full-context GPT-4o on them.
+            REALTALK measures long-term memory on real conversations between people, collected over 21 days.
           </p>
         </div>
 
         <div className="nt-prose">
           <p>
-            LoCoMo tests long-term memory using simulated dialogues generated by language models.{" "}
+            Benchmarks for conversational memory such as LoCoMo use generated dialogue.{" "}
             <a href="https://arxiv.org/abs/2502.13270" target="_blank" rel="noopener noreferrer">
               REALTALK
             </a>{" "}
-            replaces simulation with 21 days of real messaging-app conversations between pairs of people: 219 sessions
-            and 8,944 chat bubbles packed with incomplete thoughts, slang, implicit callbacks, corrections and erratic
-            schedules.
+            uses messages exchanged by pairs of people over 21 days. The dataset contains ten conversations with 219 sessions
+            and 8,944 messages.
           </p>
           <p>
-            On that corpus, the paper's published Table 3 baselines set two distinct bars. Placing the entire 21-day
-            conversation directly inside the prompt scores 62.6% with GPT-4o and 55.9% with GPT-4o mini, while event-based
-            memory drops sharply to 37.2% and 35.9%. Reading 6,127 mean retrieved tokens from XOS1's local memory engine,
-            NeuroTrace with DeepSeek-V4.1-Flash scored 66.72% across all 728 questions, beating full-context GPT-4o by
-            4.12 points and GPT-4o Event Memory by 29.52 points.
+            XOS1 NeuroTrace scored 66.72% across all 728 questions with DeepSeek-V4.1-Flash as the answer model. In the
+            results published with the benchmark, GPT-4o scores 62.6% with the full conversation in context and 37.2% with
+            event memory. NeuroTrace supplied an average of 6,127 tokens per question.
           </p>
           <p>
-            To isolate the contribution of the memory architecture from the answering model, we ran all 728 questions a
-            second time on the exact same XOS1 memories using GPT-4o mini itself. NeuroTrace scored 59.86% overall,
-            beating GPT-4o mini Full Context across every reported column: Multi-Hop, Temporal, Commonsense, Overall
-            and Lexical F1. Every prediction and every judge verdict from both 728-question runs is published below.
+            To separate the contribution of the memory system from that of the answer model, the evaluation was repeated on
+            the same memories with GPT-4o mini. NeuroTrace scored 59.86%, compared with 55.9% for GPT-4o mini with the full
+            conversation in context. The predictions and verdicts of both runs are published with this report.
           </p>
         </div>
       </section>
 
-      <section className="nt-metrics-band" aria-label="Headline REALTALK metrics">
+      <section className="nt-metrics-band" aria-label="Main results">
         <div className="nt-metric is-accent">
           <p className="nt-metric-num">66.72%</p>
           <p className="nt-metric-title">REALTALK Overall</p>
-          <p className="nt-metric-note">+4.12 points above full-context GPT-4o (62.6%) across all 728 questions.</p>
+          <p className="nt-metric-note">All 728 questions. GPT-4o with full context: 62.6%.</p>
         </div>
         <div className="nt-metric">
           <p className="nt-metric-num">59.86%</p>
-          <p className="nt-metric-title">Same-Model GPT-4o mini</p>
-          <p className="nt-metric-note">+3.96 points above full-context GPT-4o mini (55.9%); +23.96 above Event Memory.</p>
+          <p className="nt-metric-title">With GPT-4o Mini</p>
+          <p className="nt-metric-note">GPT-4o mini with full context: 55.9%.</p>
         </div>
         <div className="nt-metric">
           <p className="nt-metric-num">6,127</p>
-          <p className="nt-metric-title">Mean Tokens per Query</p>
-          <p className="nt-metric-note">5,730 tokens on the GPT-4o mini run instead of the full 21-day chat history.</p>
+          <p className="nt-metric-title">Tokens per Question</p>
+          <p className="nt-metric-note">Average with DeepSeek-V4.1-Flash. GPT-4o mini run: 5,730.</p>
         </div>
         <div className="nt-metric">
           <p className="nt-metric-num">94.6 ms</p>
-          <p className="nt-metric-title">Local CPU Recall</p>
-          <p className="nt-metric-note">Zero remote model calls during retrieval; 0 failed writes across 20 memory builds.</p>
+          <p className="nt-metric-title">Recall Time</p>
+          <p className="nt-metric-note">Median on a CPU, without remote model calls.</p>
         </div>
       </section>
 
       <section className="nt-section is-first" aria-labelledby="nt-rt-board">
         <div className="nt-section-head">
           <div>
-            <p className="ab-label">Official Table 3 comparison</p>
-            <h2 id="nt-rt-board">Ahead of Full-Context GPT-4o and Event Memory</h2>
+            <p className="ab-label">Overall results</p>
+            <h2 id="nt-rt-board">Comparison With Published Baselines</h2>
           </div>
           <p className="nt-section-note">
-            Evaluated with the official{" "}
+            NeuroTrace was evaluated with the judge and lexical F1 metric of the official{" "}
             <a href="https://github.com/danny911kr/REALTALK" target="_blank" rel="noopener noreferrer">
               danny911kr/REALTALK
             </a>{" "}
-            GPT-4o mini judge and Porter-stemmed Lexical F1 across all 728 questions. Published baseline rows reflect the
-            paper's Table 3 figures.
+            repository. Baseline results are from Table 3 of the REALTALK paper. The best result in each column is in bold.
           </p>
         </div>
 
         <div
           className="nt-leaderboard"
           role="img"
-          aria-label="REALTALK overall accuracy comparison showing XOS1 NeuroTrace at 66.72% above GPT-4o Full Context at 62.6% and XOS1 GPT-4o mini at 59.86% above GPT-4o mini Full Context at 55.9%"
+          aria-label="REALTALK overall accuracy: XOS1 NeuroTrace 66.72%, GPT-4o Full Context 62.6%, XOS1 NeuroTrace with GPT-4o mini 59.86%, GPT-4o mini Full Context 55.9%, GPT-4o Event Memory 37.2%, GPT-4o mini Event Memory 35.9%"
         >
           {LEADERBOARD.map((row) => (
             <div className={`nt-bar-row is-${row.tone}`} key={row.name}>
@@ -264,19 +259,19 @@ export default function NeuroTraceRealtalkBenchmark() {
       <section className="nt-section" aria-labelledby="nt-rt-same">
         <div className="nt-section-head">
           <div>
-            <p className="ab-label">Matched-model check</p>
-            <h2 id="nt-rt-same">Sweeping Full Context on GPT-4o mini Alone</h2>
+            <p className="ab-label">Matched answer model</p>
+            <h2 id="nt-rt-same">Results With GPT-4o Mini</h2>
           </div>
           <p className="nt-section-note">
-            With identical GPT-4o mini weights generating answers, XOS1 NeuroTrace outperforms Full Context on all five
-            metrics while outperforming GPT-4o Full Context in Multi-Hop (55.57% vs 51.9%) and Commonsense (62.94% vs 62.1%).
+            With GPT-4o mini as the answer model, NeuroTrace scored higher than the full conversation in context on all five
+            reported measures. The second table compares the two answer models by question category.
           </p>
         </div>
 
         <div
           className="nt-leaderboard"
           role="img"
-          aria-label="Matched GPT-4o mini leaderboard: XOS1 NeuroTrace 59.86%, GPT-4o mini Full Context 55.9%, GPT-4o Event Memory 37.2%, GPT-4o mini Event Memory 35.9%"
+          aria-label="REALTALK results with GPT-4o mini: XOS1 NeuroTrace 59.86%, GPT-4o mini Full Context 55.9%, GPT-4o Event Memory 37.2%, GPT-4o mini Event Memory 35.9%"
         >
           {SAME_MODEL_BARS.map((row) => (
             <div className={`nt-bar-row is-${row.tone}`} key={row.name}>
@@ -296,12 +291,12 @@ export default function NeuroTraceRealtalkBenchmark() {
           <table className="nt-table">
             <thead>
               <tr>
-                <th>Question Category</th>
+                <th>Question category</th>
                 <th>Questions</th>
-                <th>DeepSeek (GPT Judge)</th>
-                <th>DeepSeek (DS Judge)</th>
+                <th>DeepSeek (GPT-4o mini judge)</th>
+                <th>DeepSeek (DeepSeek judge)</th>
                 <th>GPT-4o mini</th>
-                <th>Lexical F1 (DS / Mini)</th>
+                <th>Lexical F1 (DeepSeek / GPT-4o mini)</th>
               </tr>
             </thead>
             <tbody>
@@ -323,13 +318,12 @@ export default function NeuroTraceRealtalkBenchmark() {
       <section className="nt-section" aria-labelledby="nt-rt-convs">
         <div className="nt-section-head">
           <div>
-            <p className="ab-label">All 10 conversations</p>
-            <h2 id="nt-rt-convs">Complete Breakdown Across Every REALTALK Chat</h2>
+            <p className="ab-label">Detailed results</p>
+            <h2 id="nt-rt-convs">Results by Conversation</h2>
           </div>
           <p className="nt-section-note">
-            Building 20 isolated speaker stores produced 1,931 active facts and 629 woven stories with
-            0 failed writes. Conversations 1 to 9 average 66.56% macro overall with DeepSeek-V4.1-Flash (69.41% Temporal)
-            and 60.38% with GPT-4o mini (62.20% Temporal).
+            Macro averages give equal weight to the three question categories. Micro averages give equal weight to every
+            question.
           </p>
         </div>
 
@@ -337,13 +331,13 @@ export default function NeuroTraceRealtalkBenchmark() {
           <table className="nt-table">
             <thead>
               <tr>
-                <th>Chat</th>
+                <th>Conversation</th>
                 <th>Participants</th>
                 <th>Questions</th>
-                <th>DeepSeek Macro</th>
-                <th>DeepSeek Micro</th>
-                <th>GPT-4o mini Macro</th>
-                <th>GPT-4o mini Micro</th>
+                <th>DeepSeek, macro</th>
+                <th>DeepSeek, micro</th>
+                <th>GPT-4o mini, macro</th>
+                <th>GPT-4o mini, micro</th>
               </tr>
             </thead>
             <tbody>
@@ -366,12 +360,12 @@ export default function NeuroTraceRealtalkBenchmark() {
       <section className="nt-section" aria-labelledby="nt-rt-method">
         <div className="nt-section-head">
           <div>
-            <p className="ab-label">Protocol</p>
-            <h2 id="nt-rt-method">How We Tested</h2>
+            <p className="ab-label">Method</p>
+            <h2 id="nt-rt-method">Evaluation Method</h2>
           </div>
           <p className="nt-section-note">
-            Full coverage across all 728 scorable questions with zero cherry-picking or filtered omissions. On request, we
-            re-run the complete evaluation from scratch under independent third-party supervision.
+            All 728 questions were answered and graded with both answer models. On request, XiteAI will repeat the
+            evaluation under independent supervision.
           </p>
         </div>
 
@@ -389,12 +383,12 @@ export default function NeuroTraceRealtalkBenchmark() {
       <section className="nt-section" aria-labelledby="nt-rt-proof">
         <div className="nt-section-head">
           <div>
-            <p className="ab-label">Proof</p>
-            <h2 id="nt-rt-proof">All 728 Predictions and Judge Verdicts</h2>
+            <p className="ab-label">Data</p>
+            <h2 id="nt-rt-proof">Result Files</h2>
           </div>
           <p className="nt-section-note">
-            Every question ID, gold answer, model prediction, Lexical F1 score and official GPT-4o mini judge verdict from
-            both runs is published directly below so anyone can audit or re-score the evaluation independently.
+            The files contain the question identifiers, reference answers, predictions, lexical F1 scores and judge verdicts
+            of both runs, and can be used to score the evaluation independently.
           </p>
         </div>
         <ul className="nt-downloads">
@@ -408,7 +402,7 @@ export default function NeuroTraceRealtalkBenchmark() {
             <a href="/research/realtalk/neurotrace-realtalk-deepseek-verdicts.jsonl" download>
               neurotrace-realtalk-deepseek-verdicts.jsonl
             </a>{" "}
-            · 728 questions, reference answers, Lexical F1 and both LLM judge verdicts
+            · 728 questions, reference answers, lexical F1 and the verdicts of both judges
           </li>
           <li>
             <a href="/research/realtalk/neurotrace-realtalk-gpt4o-mini-predictions.jsonl" download>
@@ -420,7 +414,7 @@ export default function NeuroTraceRealtalkBenchmark() {
             <a href="/research/realtalk/neurotrace-realtalk-gpt4o-mini-verdicts.jsonl" download>
               neurotrace-realtalk-gpt4o-mini-verdicts.jsonl
             </a>{" "}
-            · 728 questions, reference answers, Lexical F1 and official GPT-4o mini judge verdicts
+            · 728 questions, reference answers, lexical F1 and GPT-4o mini judge verdicts
           </li>
         </ul>
       </section>
@@ -428,27 +422,26 @@ export default function NeuroTraceRealtalkBenchmark() {
       <div className="nt-principles">
         <section>
           <span>01</span>
-          <h3>Why memory beats dumping 21 days into context.</h3>
+          <h3>Accuracy and context</h3>
           <p>
-            Stuffing raw human chat logs into a giant prompt mixes casual banter, typoed side threads and superseded dates
-            together. Curating discrete facts, linked entities and verbatim episodes lets smaller retrieved slices beat
-            the unpruned transcript itself.
+            With GPT-4o mini, NeuroTrace scored 3.96 points above the same model with the full conversation in context,
+            using an average of 5,730 tokens per question.
           </p>
         </section>
         <section>
           <span>02</span>
-          <h3>Independently verifiable end to end.</h3>
+          <h3>Comparability</h3>
           <p>
-            Both the primary DeepSeek-V4.1-Flash run (66.72%) and the matched GPT-4o mini run (59.86%) publish every
-            single prediction and judge score across all 728 questions with nothing withheld.
+            The GPT-4o mini run uses the same answer model as the published baseline, which allows a direct comparison
+            between the two approaches.
           </p>
         </section>
         <section>
           <span>03</span>
-          <h3>Built for real PC continuity.</h3>
+          <h3>Related reports</h3>
           <p>
-            Across LoCoMo (89.4%), LoCoMo-Refined (82.71%) and REALTALK (66.72%), the same local on-device memory engine
-            now tops three distinct long-horizon memory benchmarks at sub-100 ms recall speed on CPU.
+            NeuroTrace has also been evaluated on <a href="/blog/neurotrace-locomo-benchmark/">LoCoMo</a> (89.4%) and{" "}
+            <a href="/blog/neurotrace-locomo-refined/">LoCoMo-Refined</a> (82.71%).
           </p>
         </section>
       </div>
@@ -461,7 +454,7 @@ export default function NeuroTraceRealtalkBenchmark() {
             <a href="https://arxiv.org/abs/2502.13270" target="_blank" rel="noopener noreferrer">arXiv:2502.13270</a>
           </li>
           <li>
-            REALTALK Official Repository and Evaluator:{" "}
+            REALTALK repository and evaluator:{" "}
             <a href="https://github.com/danny911kr/REALTALK" target="_blank" rel="noopener noreferrer">danny911kr/REALTALK</a>
           </li>
           <li>

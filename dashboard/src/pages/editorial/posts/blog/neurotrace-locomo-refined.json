@@ -1,15 +1,15 @@
 {
   "id": "neurotrace-locomo-refined",
   "category": "Research",
-  "title": "XOS1 NeuroTrace levels with the top of LoCoMo-Refined at 82.71%.",
-  "summary": "On LoCoMo-Refined, the stricter edition of the LoCoMo memory benchmark where leading systems score 48.91% to 82.65%, XOS1 NeuroTrace scored 82.71% on its first run, level with the top.",
+  "title": "XOS1 NeuroTrace scores 82.71% on LoCoMo-Refined",
+  "summary": "XOS1 NeuroTrace scores 82.71% on LoCoMo-Refined, a revised edition of the LoCoMo memory benchmark with a stricter judge, level with the highest entry on its public leaderboard.",
   "image": "/media/editorial/neurotrace-locomo-refined-1200.webp",
   "imageSmall": "/media/editorial/neurotrace-locomo-refined-480.webp",
   "alt": "82.71%, XOS1 NeuroTrace's score on LoCoMo-Refined, set in ivory serif on a warm dark background",
   "publishedAt": "2026-12-08T18:00:00Z",
   "status": "published",
   "paragraphs": [
-    "On LoCoMo-Refined, the corrected edition of the LoCoMo long-term memory benchmark with a stricter judge, XOS1 NeuroTrace scored 82.71% across all 1,382 questions (83.16% text-only), level with MemoraX AI (82.65%) at the top of the leaderboard and 33.8 points above Mem0 (48.91%). Graded with the official judge and code, graded twice with identical results, and submitted for maintainer verification. With GPT-4o mini answers, the model the other listed systems used, NeuroTrace scored 70.91% from the same memories, prompt and judge, ahead of MemOS (63.60%) and every other system that used it."
+    "XOS1 NeuroTrace scored 82.71% on LoCoMo-Refined across all 1,382 questions, and 83.16% on text-only questions. The highest entry on the public leaderboard, MemoraX AI, is listed at 82.65%, and Mem0 at 48.91%. With GPT-4o mini, the answer model used by four of the listed systems, NeuroTrace scored 70.91% from the same memories, compared with 63.60% for MemOS. All answers and verdicts are published and have been submitted to the maintainers for verification."
   ],
   "keywords": [
     "LoCoMo-Refined",
@@ -52,5 +52,6 @@
       "name": "Evaluating Very Long-Term Conversational Memory of LLM Agents (LoCoMo)",
       "url": "https://arxiv.org/abs/2402.17753"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-31T05:00:00Z"
 }
