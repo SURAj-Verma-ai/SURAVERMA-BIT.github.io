@@ -15,6 +15,7 @@ const rail = [
       { href: "#p2", label: "2 · What we collect" },
       { href: "#google-accounts", label: "2a · Google accounts & Gmail" },
       { href: "#files", label: "2b · Files on your computer" },
+      { href: "#connected-services", label: "2c · Connected services" },
       { href: "#p3", label: "3 · Voice & face" },
       { href: "#p4", label: "4 · Emotional state" },
       { href: "#p5", label: "5 · Who else sees it" },
@@ -112,6 +113,16 @@ export default function Privacy() {
         <p><strong>Administrator system information (optional).</strong> A separate, optional setting lets a small XOS1 helper read system details that Windows only reveals to administrators, such as disk health and recent system errors. It requires its own administrator prompt, reads a fixed list, stores the result where only your Windows account can read it, and is removed completely after one more prompt when you turn it off. It does not read file contents. When you ask about your computer, the relevant readings go with your message to the AI provider.</p>
       </Clause>
 
+      <Clause n="2c" id="connected-services" title="Connected services">
+        <p><strong>Your choice.</strong> Besides Gmail, XOS1 can work with online services you connect, either from its list or by adding a link. Connecting is optional and needs your permission in XOS1. When a service asks you to sign in, you do so on its own page in your browser. XOS1 does not receive the password you enter there.</p>
+        <p><strong>What the service receives.</strong> When XOS1 uses a connected service for you, your computer contacts that service directly. The service receives the action requested, the details needed for it, your sign-in, XOS1’s name and version, and ordinary network information such as your IP address. XOS1 does not send it your conversation history or your collection of saved memories. The details can include something you said or something XOS1 remembers, for example the name of a person or the text of a note you asked it to add.</p>
+        <p><strong>What happens to the answer.</strong> The service’s answer, and descriptions of what the service can do, go with your message through XiteAI’s gateway to the AI provider so that XOS1 can reply. This can include personal information held in that service. The gateway does not save this content, and our <a href="#p5">provider rule</a> applies to it. XOS1 first hides the passwords and keys it recognises, but recognition cannot catch every format. What XOS1 tells you stays in your conversation history on your computer and can become part of its memory.</p>
+        <p><strong>Approval.</strong> XOS1 asks before an action that changes something, unless you choose to allow that action without asking. You can set each action to allow, ask or off. XOS1 relies on the service to say which of its actions only read information, and treats the others as changes.</p>
+        <p><strong>Storage.</strong> Your sign-in is saved on this computer, encrypted for your Windows user account. The service’s list of actions and your choices are also saved here. They are not included in Ecosystem sync or portable exports. XOS1 does not keep a separate archive of what a service sends back.</p>
+        <p><strong>The service’s own rules.</strong> Each service handles what it receives under its own terms and privacy policy, which XiteAI does not control. XiteAI does not review services you add by link. Add only services you trust.</p>
+        <p><strong>Pausing and disconnecting.</strong> Turning off Connected services in Settings › Privacy &amp; Data pauses all of them and keeps your sign-ins. Disconnecting one removes its saved sign-in, list of actions and choices from this computer, and asks the service to end XOS1’s access. A service may not confirm that request, so you can also review access in your account there. Disconnecting does not delete information held by the service, or replies already in your conversation history and memory.</p>
+      </Clause>
+
       <Clause n="3" id="p3" title="Voice and face recognition">
         <p>XOS1 can learn to recognise you by voice and, when camera features are enabled, by face. It creates mathematical templates rather than storing the template as a raw recording or photograph. Templates can identify a person and must still be treated as sensitive information.</p>
         <p>These templates are <strong>biometric identifiers</strong> and are treated as sensitive personal data. They are:</p>
@@ -139,6 +150,7 @@ export default function Privacy() {
           head={["Provider", "What it receives", "Purpose"]}
           rows={[
             [<b key="a">DeepInfra</b>, "AI request text and relevant context through XiteAI’s gateway", "Model calls, including replies, tool selection and memory extraction"],
+            [<b key="s">Services you connect</b>, <>The action, the details needed for it and your sign-in, sent directly from your computer (see <a href="#connected-services">2c</a>)</>, "Reading or changing things in that service when you ask"],
             [<b key="c">DuckDuckGo · Brave · Yahoo</b>, "Your search phrase", "Answering questions about current events"],
             [<b key="d">Yahoo Finance · CoinGecko · NSE</b>, "The symbols you look up", "Prices and market data"],
             [<b key="e">Open-Meteo</b>, "The city or coordinates you save", "Weather"],

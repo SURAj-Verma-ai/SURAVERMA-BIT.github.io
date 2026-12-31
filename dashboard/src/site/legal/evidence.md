@@ -108,3 +108,10 @@ Read-only source: `C:/Users/SURAJ/XOS1/XOS1-CORE/XOS1 V17/oldreferencefrontend/p
 ## Factory reset wording removed — 31 December 2026
 
 - Privacy, Terms, Data Deletion and the FAQ said a factory reset clears all local records. In 1.1.6 that control is disabled, and later builds do not show it. They now name what Settings really deletes: individual memories, all voiceprints and all faces, behind the Memory PIN. If a reset is released, describe it only after checking what it removes.
+
+## Connected services disclosed — 1 January 2027
+
+- Privacy covered Gmail only, while the app can also connect to listed services and to servers added by link. Clause 2c now describes them, with a row in clause 5. The Google accounts clause is unchanged.
+- Checked in the app source, `core/plugins/mcp`, `core/web/bridge_parts/service_tools.py` and `core/permissions/pages/services.json`: the computer calls the service directly; sign-ins are sealed for the Windows user; actions a service does not mark as read-only are treated as changes and wait for approval by default; disconnect removes the sign-in, action list and choices and requests revocation, which can go unconfirmed.
+- Sync and portable export copy a fixed list of files (`core/system/portable/inventory.py`, `core/ecosystem/data.py`). Plugin files are not on it.
+- Local log lines can name an action and a service's refusal, so the clause says there is no separate archive, not that nothing is ever written.

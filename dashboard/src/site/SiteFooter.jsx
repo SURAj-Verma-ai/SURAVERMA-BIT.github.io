@@ -23,6 +23,7 @@ const COLUMNS = [
       { to: "/pricing", label: "Pricing" },
       { soon: true, label: "Download: coming soon" },
       { href: "https://xtec.xiteai.com/#help", label: "Help desk" },
+      { to: "/docs", label: "Documentation" },
       { to: "/faq", label: "FAQ" },
       { to: "/legal/privacy", label: "Where data goes" },
     ],

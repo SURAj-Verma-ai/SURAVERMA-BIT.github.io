@@ -5,7 +5,7 @@ import vm from "node:vm";
 
 // Execute the actual controller lifecycle against browser/input adapters.
 // This verifies gesture ownership and scheduling, not simulated device FPS.
-function mount({coarse=false,reduced=false,hash=""}={}) {
+function mount({coarse=false,reduced=false,hash="",how="POP",parts={}}={}) {
   const media=new Map(),events=new Map(),frames=new Map(),engines=[],cleanups=[],native=[];
   let next=1;
   const query = name => {
@@ -26,11 +26,11 @@ function mount({coarse=false,reduced=false,hash=""}={}) {
     destroy(){this.destroyed=true;this.isScrolling=false;}
   }
   const context=vm.createContext({Lenis,performance:{now:()=>10},
-    useLocation:()=>({pathname:"/about"}),useRef:value=>({current:value}),
+    useLocation:()=>({pathname:"/about"}),useNavigationType:()=>how,useRef:value=>({current:value}),
     useEffect:callback=>{const cleanup=callback();if(cleanup)cleanups.push(cleanup);},
     window:{location:{hash},matchMedia:query,scrollTo:options=>native.push(options),
       addEventListener:(name,callback)=>events.set(name,callback),removeEventListener:name=>events.delete(name)},
-    document:{hidden:false,addEventListener:(name,callback)=>events.set(name,callback),removeEventListener:name=>events.delete(name)},
+    document:{hidden:false,getElementById:id=>parts[id]||null,addEventListener:(name,callback)=>events.set(name,callback),removeEventListener:name=>events.delete(name)},
     requestAnimationFrame:callback=>{const id=next++;frames.set(id,callback);return id;},
     cancelAnimationFrame:id=>frames.delete(id),
   });
@@ -101,4 +101,16 @@ test("native navigation resets a new page but preserves a requested fragment",()
   const fragment=mount({coarse:true,hash:"#memory"});
   assert.equal(fragment.native.length,0);
   fragment.cleanup();
+});
+
+test("a link to a part of another page goes there once that page has arrived",()=>{
+  const went=[],parts={};
+  const page=mount({coarse:true,hash:"#tools",how:"PUSH",parts});
+  page.flush();assert.equal(page.frames.size,1,"still waiting for the page");
+  parts.tools={scrollIntoView:options=>went.push(options.behavior)};
+  page.flush();assert.deepEqual(went,["instant"]);
+  assert.equal(page.frames.size,0,"and then it stops looking");
+  page.cleanup();
+  const left=mount({coarse:true,hash:"#gone",how:"PUSH"});
+  left.cleanup();assert.equal(left.frames.size,0,"leaving the page ends the search");
 });

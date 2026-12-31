@@ -34,6 +34,8 @@ Last updated: 2026-12-30. [Full XOS1 product and architecture reference](https:/
 - [XOS1 Premium](https://xiteai.com/pricing/premium/)
 - [XOS1 Ultra](https://xiteai.com/pricing/ultra/)
 - [XOS1 Max](https://xiteai.com/pricing/max/)
+- [Documentation](https://xiteai.com/docs/)
+- [Build a Connector: developer guide](https://xiteai.com/connectors/build/)
 - [FAQ](https://xiteai.com/faq/)
 - [Download for Windows](https://xtec.xiteai.com/download)
 

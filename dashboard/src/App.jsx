@@ -18,6 +18,8 @@ const PressPage = lazy(() => import("./pages/press/PressPage.jsx"));
 const ChangelogPage = lazy(() => import("./pages/changelog/ChangelogPage.jsx"));
 const SitemapPage = lazy(() => import("./pages/sitemap/SitemapPage.jsx"));
 const ConnectorGuide = lazy(() => import("./pages/connectors/ConnectorGuide.jsx"));
+const DocsPage = lazy(() => import("./pages/docs/DocsPage.jsx"));
+const BuildGuide = lazy(() => import("./pages/connectors/build/BuildGuide.jsx"));
 const LegalHub = lazy(() => import("./site/legal/LegalHub.jsx"));
 const Privacy = lazy(() => import("./site/legal/Privacy.jsx"));
 const Terms = lazy(() => import("./site/legal/Terms.jsx"));
@@ -41,6 +43,8 @@ export default function App({ initialPages = {} }) {
   const Changelog = initialPages.changelog || ChangelogPage;
   const Sitemap = initialPages.sitemap || SitemapPage;
   const Connectors = initialPages.connectors || ConnectorGuide;
+  const Docs = initialPages.docs || DocsPage;
+  const ConnectorBuild = initialPages.connectorBuild || BuildGuide;
   const Legal = initialPages.legal || LegalHub;
   const PrivacyPolicy = initialPages.privacy || Privacy;
   const TermsPolicy = initialPages.terms || Terms;
@@ -65,7 +69,9 @@ export default function App({ initialPages = {} }) {
         <Route path="/press" element={<Press />} />
         <Route path="/changelog" element={<Changelog />} />
         <Route path="/sitemap" element={<Sitemap />} />
+        <Route path="/docs" element={<Docs />} />
         <Route path="/connectors" element={<Connectors />} />
+        <Route path="/connectors/build" element={<ConnectorBuild />} />
         <Route path="/legal" element={<Legal />} />
         {published.map(doc => <Route key={doc.slug} path={`/legal/${doc.slug}`} element={
           doc.slug === "privacy" ? <PrivacyPolicy /> : doc.slug === "terms" ? <TermsPolicy /> : doc.slug === "company-policy" ? <CompanyPolicy /> : <Policy slug={doc.slug} />

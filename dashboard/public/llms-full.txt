@@ -175,7 +175,9 @@ Intelligence is hosted by default (an offline local-model switch is off by defau
 - Privacy Policy: https://xiteai.com/legal/privacy/
 - Terms of Service: https://xiteai.com/legal/terms/
 - Data Deletion: https://xiteai.com/legal/data-deletion/
+- Documentation: https://xiteai.com/docs/
 - Connector Guide: https://xiteai.com/connectors/
+- Build a Connector (developer guide): https://xiteai.com/connectors/build/
 - Blog: https://xiteai.com/blog/
 - NeuroTrace REALTALK Benchmark (66.72%, ahead of GPT-4o Full Context): https://xiteai.com/blog/neurotrace-realtalk-benchmark/
 - NeuroTrace LoCoMo Benchmark (89.4% on DeepSeek-V4.1-Flash, a small model): https://xiteai.com/blog/neurotrace-locomo-benchmark/

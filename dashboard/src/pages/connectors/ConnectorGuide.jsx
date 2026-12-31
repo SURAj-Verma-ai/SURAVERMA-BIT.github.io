@@ -74,6 +74,7 @@ export default function ConnectorGuide() {
 
             <Clause n="07" id="policies" title="Policies and questions">
               <p>Read our <Link to="/legal/privacy#google-accounts">Privacy Policy’s Google accounts section</Link> for the data disclosures, the <Link to="/legal/terms">Terms of Service</Link> for using XOS1 and the <Link to="/legal/acceptable-use-policy">Acceptable Use Policy</Link> for prohibited uses.</p>
+              <p>Building your own connector? Read <Link to="/connectors/build">Build a Connector</Link>.</p>
               <p>For questions about account data, consent or deletion, contact <a href="mailto:privacy@xiteai.com">privacy@xiteai.com</a>.</p>
             </Clause>
           </article>

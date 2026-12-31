@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigationType } from "react-router-dom";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
@@ -11,6 +11,7 @@ export function glideTo(y) {
 
 export default function SmoothScroll() {
   const { pathname } = useLocation();
+  const how = useNavigationType();
   const lenis = useRef(null);
   const on = true;
 
@@ -79,9 +80,23 @@ export default function SmoothScroll() {
   }, [on]);
 
   useEffect(() => {
-    if (window.location.hash) return;
+    if (window.location.hash) {
+      // A link to a part of another page: go there once that page has arrived. Loading and Back are the browser's own.
+      if (how === "POP") return undefined;
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const until = performance.now() + 4000;
+      let wait = 0;
+      const look = () => {
+        const part = document.getElementById(id);
+        if (part) part.scrollIntoView({ behavior: "instant" });
+        else if (performance.now() < until) wait = requestAnimationFrame(look);
+      };
+      look();
+      return () => cancelAnimationFrame(wait);
+    }
     if (lenis.current) lenis.current.scrollTo(0, { immediate: true, force: true });
     else window.scrollTo({ top: 0, behavior: "instant" });
+    return undefined;
   }, [pathname]);
   return null;
 }

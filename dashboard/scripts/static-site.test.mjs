@@ -32,7 +32,7 @@ test("public identity is accurate and standard pages share the same footer",() =
   assert.match(plainFooter,/CIN U58201UP2026PTC256272 · Registered office: Unnao, Uttar Pradesh, India/);
   assert.doesNotMatch(plainFooter,/Sapna Devi|209859/,"the footer carries only the short registered office");
   assert.match(footer,/<address>Noida, India<\/address>/);
-  for(const page of routes.filter(page => page.kind !== "connectors")) assert.equal(htmlFor(page).match(/<footer class="ft">[\s\S]*?<\/footer>/)?.[0],footer,page.path);
+  for(const page of routes.filter(page => !["connectors","connectorBuild"].includes(page.kind))) assert.equal(htmlFor(page).match(/<footer class="ft">[\s\S]*?<\/footer>/)?.[0],footer,page.path);
   for(const path of ["/legal/terms","/legal/privacy"]) {
     const html = htmlFor(routes.find(page => page.path === path)).replace(/<!--.*?-->/g,"");
     assert.match(html,/provided by XiteAI Technologies Private Limited/);
@@ -220,7 +220,7 @@ test("Gmail privacy disclosures are publicly rendered in policy documentation", 
   assert.match(policy, /AI-generated non-consensual intimate imagery/);
 });
 
-test("connector guide is a standalone document discoverable only through the sitemaps", () => {
+test("connector guide is a standalone document reached from Documentation and the sitemaps", () => {
   const route = routes.find(page => page.path === "/connectors");
   assert.ok(route && !route.noindex);
   const guide = htmlFor(route);
@@ -232,9 +232,48 @@ test("connector guide is a standalone document discoverable only through the sit
   for (const [, id] of guide.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(id), `Missing guide section: ${id}`);
   assert.ok(readFileSync(join(dist,"sitemap.xml"),"utf8").includes(`<loc>${canonicalUrl(route.path)}</loc>`));
   assert.ok(htmlFor(routes.find(page => page.path === "/sitemap")).includes(`href="${canonicalUrl(route.path)}"`));
-  for (const page of routes.filter(page => !["/sitemap", "/connectors"].includes(page.path))) {
+  for (const page of routes.filter(page => !["/sitemap", "/docs", "/connectors", "/connectors/build"].includes(page.path))) {
     assert.doesNotMatch(htmlFor(page), /href="(?:https:\/\/xiteai.com)?\/connectors\/?(?:#.*?)?"/, page.path);
   }
+});
+
+test("Documentation leads to every guide, and the footer and sitemaps lead to it", () => {
+  const docs = htmlFor(routes.find(page => page.path === "/docs"));
+  assert.match(docs, /<h1>Documentation<\/h1>/);
+  for (const [, path, id] of docs.slice(docs.indexOf("<main"), docs.indexOf("</main>")).matchAll(/href="(\/[^"#]*)(?:#([^"]+))?"/g)) {
+    const target = routes.find(page => canonicalUrl(page.path) === `https://xiteai.com${path}`);
+    assert.ok(target, path);
+    if (id) assert.ok(htmlFor(target).includes(`id="${id}"`), `${path}#${id}`);
+  }
+  for (const path of ["/connectors/", "/connectors/build/", "/faq/", "/changelog/", "https://xtec.xiteai.com/community?section=help"]) assert.ok(docs.includes(`href="${path}"`), path);
+  assert.match(htmlFor(routes[0]).match(/<footer class="ft">[\s\S]*?<\/footer>/)[0], /href="\/docs\/"/);
+  assert.ok(htmlFor(routes.find(page => page.path === "/sitemap")).includes('href="https://xiteai.com/docs/"'));
+  assert.ok(readFileSync(join(dist,"sitemap.xml"),"utf8").includes("<loc>https://xiteai.com/docs/</loc>"));
+});
+
+test("the Privacy Policy covers connected services and leaves the Gmail terms as they were", () => {
+  const privacy = htmlFor(routes.find(page => page.path === "/legal/privacy"));
+  const clause = privacy.match(/id="connected-services"[\s\S]*?id="p3"/)[0];
+  for (const said of ["your computer contacts that service directly", "gateway to the AI provider", "XOS1 asks before an action that changes something", "encrypted for your Windows user account", "does not review services you add by link", "Disconnecting does not delete information held by the service"]) assert.ok(clause.includes(said), said);
+  assert.ok(privacy.includes("does not send mail content to XiteAI’s gateway or an AI provider"));
+});
+
+test("connector developer guide is complete, public-safe and shows the tested example", () => {
+  const route = routes.find(page => page.path === "/connectors/build");
+  assert.ok(route && !route.noindex);
+  const guide = htmlFor(route);
+  assert.match(guide, /<h1>Build a Connector<\/h1>/);
+  assert.doesNotMatch(guide, /<footer\b|class="nav(?: |")|aria-label="Main navigation"/);
+  const ids = new Set([...guide.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
+  for (const [, id] of guide.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(id), `Missing guide section: ${id}`);
+  for (const path of ["/connectors/", "/legal/privacy/#connected-services", "/legal/acceptable-use-policy/", ...["", "?section=help", "?section=bugs", "?section=ideas"].map(part => `https://xtec.xiteai.com/community${part}`)]) assert.ok(guide.includes(`href="${path}"`), path);
+  const text = guide.slice(guide.indexOf("<main")).replace(/<[^>]+>/g,"").replaceAll("&quot;",'"').replaceAll("&#x27;","'").replaceAll("&gt;",">").replaceAll("&lt;","<").replaceAll("&amp;","&");
+  // Every example is the file that was run, whole, in both languages; the short pieces are cut from the same code.
+  const source = name => readFileSync(join(root,"src/pages/connectors/build",name),"utf8").replaceAll("\r\n","\n").trim();
+  for (const name of readdirSync(join(root,"src/pages/connectors/build/examples"))) assert.ok(text.includes(source(`examples/${name}`)), `${name} is shown whole`);
+  for (const line of ["READS = ToolAnnotations(readOnlyHint=True)","CHANGES = ToolAnnotations(readOnlyHint=False)"]) assert.equal(text.split(line).length,3,`${line}: same in the example and the short version`);
+  // What a developer needs, never how XOS1 is built: no source paths, setting names, providers, prompts or keys.
+  assert.doesNotMatch(text, /\b(?:core|prompts|user|logs)\/|XOS1_[A-Z]|(?<!process)\.env\b|C:\\|DeepInfra|DeepSeek|OpenAI|Groq|Gemini|\bJev\b|\bLuna\b|NeuroTrace|Instinct|embedding|selector|system prompt|DPAPI|pywebview|WebView|gateway|\bsk-|api[_-]key\s*=/i);
 });
 
 test("changelog: whole record in the HTML from day one, a page at a time on screen, with a valid feed",async () => {

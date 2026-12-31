@@ -230,9 +230,9 @@ export const legalDocs = [
     slug: "privacy", path: "privacy-policy",
     title: "Privacy Policy",
     group: "Privacy & Data",
-    summary: "What stays on your computer, what leaves it, and who receives it, including optional Google account connections and file access.",
+    summary: "What stays on your computer, what leaves it, and who receives it, including optional Google account connections, connected services and file access.",
     status: "drafted",
-    updated: "31 December 2026",
+    updated: "1 January 2027",
     version: "0.1 draft",
   },
   {
