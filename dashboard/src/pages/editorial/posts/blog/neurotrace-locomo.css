@@ -321,6 +321,12 @@
   font-weight: 400;
 }
 
+/* A label and a sentence, no header row: the sentence reads left and wraps like any text. */
+.nt-table.is-facts td:not(:first-child) {
+  text-align: left;
+  white-space: normal;
+}
+
 .nt-table td strong {
   color: var(--ember);
   font-weight: 600;

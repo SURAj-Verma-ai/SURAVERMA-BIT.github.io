@@ -1,0 +1,49 @@
+{
+ "flores": {
+  "repo": "mteb/flores",
+  "revision": "69edd3336d102dd184dd531b57defac6c9c60c8f"
+ },
+ "massive": {
+  "repo": "mteb/amazon_massive_intent",
+  "revision": "940fd47a81eaa7f2cc7b129674d945d618ac38c2"
+ },
+ "xquad": {
+  "repo": "google/xquad",
+  "revision": "51adfef1c1287aab1d2d91b5bead9bcfb9c68583"
+ },
+ "stsb": {
+  "repo": "mteb/stsbenchmark-sts",
+  "revision": "96943a16ea6a35129e253c659081cb59daf81b30"
+ },
+ "indicsts": {
+  "repo": "mteb/IndicCrosslingualSTS",
+  "revision": "c4d2c4d658ff6dbf1d373d44cc558c9f1bb16f52"
+ },
+ "nanobeir": {
+  "repo": "sentence-transformers/NanoBEIR-en",
+  "revision": "beb106fbcfaa599c508c667041bf8c85fd78736b"
+ },
+ "bge": {
+  "repo": "BAAI/bge-small-en-v1.5",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+ },
+ "paraphrase": {
+  "repo": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+ },
+ "e5": {
+  "repo": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+ },
+ "granite": {
+  "repo": "ibm-granite/granite-embedding-97m-multilingual-r2",
+  "revision": "d0638e6c9b1f30388df3fd3187951b547c422883"
+ },
+ "bekko": {
+  "repo": "hotchpotch/bekko-embedding-v1-a25m",
+  "revision": "44f0b8af0f487acd0ccf1a7cb7ae7a29a6dfc09c"
+ },
+ "dakshina": {
+  "url": "https://storage.googleapis.com/gresearch/dakshina/dakshina_dataset_v1.0.tar"
+ }
+}

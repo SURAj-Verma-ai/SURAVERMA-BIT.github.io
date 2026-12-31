@@ -13,7 +13,9 @@ test("published pages, llms files and data do not reveal how NeuroTrace is built
   // NeuroTrace is proprietary: the site states what it achieves (scale and scores), never the mechanism or its internal taxonomy.
   const internals = /\bonnx\w*|MiniLM|four[- ]verb|bi-temporal|graph links|hybrid (?:search|retrieval|recall|similarity)|embedder|query encod|slot-level|adjudicat|collision guard|neural indexing|zero-model-call recall|Chronotype|Trauma Triggers|Dopamine Regulation|Nutritional Adherence|Physiological Maintenance|route[- ]replay|echo[- ]gat|execution ladder|clipnote|loopback OAuth|end-of-thought model|sample-locked|subqueue Calendar|step controls|model-step/i;
   const files = readdirSync(dist,{recursive:true}).filter(name => /\.(html|js|txt|json|xml)$/.test(name));
-  for(const file of files) assert.doesNotMatch(readFileSync(join(dist,file),"utf8"),internals,`${file} reveals NeuroTrace internals`);
+  // A research article compares our model with public ones; this one carries a listed word in its own name.
+  const rival = /paraphrase-multilingual-MiniLM-L12-v2/gi;
+  for(const file of files) assert.doesNotMatch(readFileSync(join(dist,file),"utf8").replace(rival,""),internals,`${file} reveals NeuroTrace internals`);
 });
 
 test("public identity is accurate and standard pages share the same footer",() => {

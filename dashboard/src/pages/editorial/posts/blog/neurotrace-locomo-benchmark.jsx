@@ -389,7 +389,7 @@ export default function NeuroTraceLoCoMoBenchmark() {
         </div>
 
         <div className="nt-table-wrap">
-          <table className="nt-table">
+          <table className="nt-table is-facts">
             <tbody>
               <tr><td>Benchmark</td><td>LoCoMo, all 10 conversations, categories 1 to 4: 1,540 questions</td></tr>
               <tr><td>Harness</td><td>Mem0's published answer prompt and judge (mem0ai/memory-benchmarks), used verbatim</td></tr>

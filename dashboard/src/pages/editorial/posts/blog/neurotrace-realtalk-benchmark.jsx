@@ -376,7 +376,7 @@ export default function NeuroTraceRealtalkBenchmark() {
         </div>
 
         <div className="nt-table-wrap">
-          <table className="nt-table">
+          <table className="nt-table is-facts">
             <tbody>
               {PROTOCOL.map(([k, v]) => (
                 <tr key={k}><td>{k}</td><td>{v}</td></tr>

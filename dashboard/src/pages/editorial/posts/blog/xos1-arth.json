@@ -1,0 +1,73 @@
+{
+  "id": "xos1-arth",
+  "category": "Research",
+  "title": "XOS1 Arth scores 81.4% on Indian languages typed in English letters",
+  "summary": "XOS1 Arth, XiteAI's model for finding text by its meaning, measured on ten public benchmarks against open models of its size.",
+  "image": "/media/editorial/xos1-arth-1200.webp",
+  "imageSmall": "/media/editorial/xos1-arth-480.webp",
+  "alt": "81.4%, XOS1 Arth's score on typed Indian languages, in ivory serif on a warm dark background",
+  "publishedAt": "2026-12-31T04:37:00Z",
+  "status": "published",
+  "paragraphs": [
+    "XOS1 Arth finds text by its meaning in Indian languages and English. On Indian sentences typed in English letters it finds the right one 81.4 times in 100, against 44.8 for the strongest open model in the comparison."
+  ],
+  "keywords": [
+    "XOS1 Arth",
+    "embedding model",
+    "Indian languages",
+    "Hindi",
+    "Hinglish",
+    "romanised text",
+    "semantic search",
+    "on-device AI"
+  ],
+  "datasets": [
+    {
+      "name": "XOS1 Arth benchmark results, item by item",
+      "description": "Where the right answer ranked for every test item, for XOS1 Arth and each compared model, with the exact version of every test set and rival.",
+      "files": [
+        "/research/xos1-arth/xos1-arth.jsonl.gz",
+        "/research/xos1-arth/multilingual-e5-small.jsonl.gz",
+        "/research/xos1-arth/bekko-embedding-v1-a25m.jsonl.gz",
+        "/research/xos1-arth/granite-embedding-97m-multilingual-r2.jsonl.gz",
+        "/research/xos1-arth/paraphrase-multilingual-minilm-l12-v2.jsonl.gz",
+        "/research/xos1-arth/bge-small-en-v1.5.jsonl.gz",
+        "/research/xos1-arth/versions.json"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "name": "Dakshina dataset (Google)",
+      "url": "https://github.com/google-research-datasets/dakshina"
+    },
+    {
+      "name": "FLORES-200",
+      "url": "https://huggingface.co/datasets/mteb/flores"
+    },
+    {
+      "name": "IN22, published with IndicTrans2 (AI4Bharat)",
+      "url": "https://github.com/AI4Bharat/IndicTrans2"
+    },
+    {
+      "name": "MASSIVE (Amazon)",
+      "url": "https://huggingface.co/datasets/mteb/amazon_massive_intent"
+    },
+    {
+      "name": "Indic cross-lingual STS",
+      "url": "https://huggingface.co/datasets/mteb/IndicCrosslingualSTS"
+    },
+    {
+      "name": "XQuAD (Google)",
+      "url": "https://huggingface.co/datasets/google/xquad"
+    },
+    {
+      "name": "STS Benchmark",
+      "url": "https://huggingface.co/datasets/mteb/stsbenchmark-sts"
+    },
+    {
+      "name": "NanoBEIR",
+      "url": "https://huggingface.co/datasets/sentence-transformers/NanoBEIR-en"
+    }
+  ]
+}

@@ -168,7 +168,7 @@ export default function NeuroTraceLoCoMoRefined() {
         </div>
 
         <div className="nt-table-wrap">
-          <table className="nt-table">
+          <table className="nt-table is-facts">
             <tbody>
               <tr><td>Dates</td><td>The answer must match the exact unit asked for. A day is wrong where the answer is a month, and a computed date is wrong where the answer is "the week before 9 June".</td></tr>
               <tr><td>Lists</td><td>Every item must be there, and extra items generally count as wrong.</td></tr>
@@ -279,7 +279,7 @@ export default function NeuroTraceLoCoMoRefined() {
         </div>
 
         <div className="nt-table-wrap">
-          <table className="nt-table">
+          <table className="nt-table is-facts">
             <tbody>
               {PROTOCOL.map(([k, v]) => (
                 <tr key={k}><td>{k}</td><td>{v}</td></tr>
@@ -303,7 +303,7 @@ export default function NeuroTraceLoCoMoRefined() {
         </div>
 
         <div className="nt-table-wrap">
-          <table className="nt-table">
+          <table className="nt-table is-facts">
             <tbody>
               <tr><td>Memory tokens per question</td><td><strong>3,169</strong> on average · 2,874 median · 4,879 at the 90th percentile</td></tr>
               <tr><td>The whole conversation instead</td><td>22,366 tokens on average</td></tr>
