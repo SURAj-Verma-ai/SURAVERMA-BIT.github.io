@@ -286,11 +286,11 @@ export default function ResearchArticle() {
         <div className="nt-section-head">
           <div>
             <p className="ab-label">Licence</p>
-            <h2 id="xe-licence">Use of the model</h2>
+            <h2 id="xe-licence">Made for XOS1</h2>
           </div>
           <p className="nt-section-note">
-            XOS1 Arth belongs to XiteAI. It is not open source, and other products and companies may not use it.
-            It is not in the XOS1 app yet. It is built on bekko-embedding-v1-a25m, used under the MIT License.
+            XOS1 Arth is XiteAI&rsquo;s own model, made only for XOS1. It is not open source, and other products and
+            companies may not use it. It is built on bekko-embedding-v1-a25m, used under the MIT License.
           </p>
         </div>
       </section>
