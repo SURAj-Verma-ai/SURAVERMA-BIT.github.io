@@ -1,8 +1,8 @@
 {
   "id": "xos1-arth",
   "category": "Research",
-  "title": "XOS1 Arth scores 81.4% on Indian languages typed in English letters",
-  "summary": "XOS1 Arth, XiteAI's model for finding text by its meaning, measured on ten public benchmarks against open models of its size.",
+  "title": "Introducing XOS1 Arth",
+  "summary": "A small model that finds text by its meaning in Indian languages and English, even when Hindi is typed in English letters.",
   "image": "/media/editorial/xos1-arth-1200.webp",
   "imageSmall": "/media/editorial/xos1-arth-480.webp",
   "alt": "81.4%, XOS1 Arth's score on typed Indian languages, in ivory serif on a warm dark background",
