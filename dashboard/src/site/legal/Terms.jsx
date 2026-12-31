@@ -89,7 +89,7 @@ export default function Terms() {
       </Clause>
 
       <Clause n="9" id="t9" title="Ending it">
-        <p>You can stop at any time: cancel, and uninstall. Local records remain on your machine until removed. Factory reset clears records within its reset scope; it is not secure disk erasure and does not remove exports, external backups or company-held information. See <a href="/legal/data-deletion">Data Deletion</a> for the separate steps.</p>
+        <p>You can stop at any time: cancel, and uninstall. Local records remain on your machine until removed. Deleting records in the app is not secure disk erasure and does not remove exports, external backups or company-held information. See <a href="/legal/data-deletion">Data Deletion</a> for the separate steps.</p>
         <p>We may suspend or end your access if you materially breach these terms, and we will tell you why unless the law prevents us. The sections on liability, intellectual property and governing law survive.</p>
       </Clause>
 

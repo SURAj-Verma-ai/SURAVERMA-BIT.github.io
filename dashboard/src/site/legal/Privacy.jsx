@@ -118,7 +118,7 @@ export default function Privacy() {
         <ul>
           <li>stored on your device only, never transmitted to us or anyone else;</li>
           <li>never sold, leased, traded or used for advertising;</li>
-          <li>removed by the app’s factory-reset function; this is not a secure wipe of external backups or your disk;</li>
+          <li>deleted when you choose to forget all voiceprints or all faces in Settings, protected by your Memory PIN; this is not a secure wipe of external backups or your disk;</li>
         </ul>
         <p>The camera is off by default. With it off, it is never opened, sampled or read.</p>
         <p>A recognised name or label may be included in AI context. The voiceprint or faceprint used to make that recognition stays on your device. A recognition label and a biometric template are different kinds of information.</p>
@@ -168,7 +168,7 @@ export default function Privacy() {
       </Clause>
 
       <Clause n="7" id="p7" title="How long things are kept">
-        <p><strong>On your device:</strong> records follow the app’s local storage and deletion behavior. Factory reset clears the app’s user state, including its conversation history, memory records and biometric templates. It does not securely wipe your disk or erase exported copies or external backups.</p>
+        <p><strong>On your device:</strong> records follow the app’s local storage and deletion behavior. In Settings you can delete individual memories, every stored voiceprint and every stored face. Other local records, including conversation history, remain on your computer until they are removed. Deleting records in the app does not securely wipe your disk or erase exported copies or external backups.</p>
         <p><strong>With our AI providers:</strong> our rule is zero retention of customer prompts and responses, and a provider that will not commit to it is not used. Zero retention of conversation content does not mean that account, billing or service-usage metadata is never retained.</p>
         <p>DeepInfra’s Terms separate inference content from operational metadata and from legal, security and abuse records, and list exceptions for features a customer chooses to use. If we change provider, we update this notice before the change reaches the app.</p>
         <p><strong>With us:</strong> the reviewed gateway does not save request or response bodies as conversation logs. Install/check-in, support, application, account and security records are separate. A single retention schedule for those records and backups has not yet been confirmed; we do not promise automatic deletion after an invented period.</p>

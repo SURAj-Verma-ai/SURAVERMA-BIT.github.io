@@ -16,7 +16,7 @@ Reviewed 6 October 2026. These are implementation notes, not a claim of counsel 
 | Support submissions store the submitted details and IP | `server/features/public/routes.py` |
 | Account sessions record user agent/IP; access and privileged actions have audit records | `server/security/sessions.py`, `server/core/audit.py` |
 | Download counts include hashed IP, time, optional country header and referrer | `server/web/pages.py`, `download` |
-| Factory reset clears many local app records, memories and templates; not secure disk erasure | XOS1 `run_lite.py`, `clear_all_memory_and_data` |
+| Settings deletes individual memories, all voiceprints and all faces, behind the Memory PIN; no factory reset is offered to users (the function runs only at first launch) | XOS1 1.1.6 `core/web/bridge_parts/{memory,voice_identity,vision}.py`, Settings Behaviour, Vision and System |
 | Voice onboarding silently creates templates; no separate biometric opt-in was found | XOS1 `introduction/identity_enroll.py`, `intro_ai.py` |
 | Voice-state interpretation is active; separate Emotional Presence/Pulse defaults differ | XOS1 `XOS1readme.md`, voice/Pulse sections; further settings validation needed |
 | File access is off until allowed, read-only; hidden folders and app data are skipped (4 Dec 2026) | XOS1 `core/permissions/pages/files.json`, `core/explorer/tools/files_tools/tree_cache.py` (`_walk_roots_parallel`, noise folders) |
@@ -104,3 +104,7 @@ Read-only source: `C:/Users/SURAJ/XOS1/XOS1-CORE/XOS1 V17/oldreferencefrontend/p
 - The explicit mail view uses Gmail GET endpoints to display today's and yesterday's metadata and selected message text. It does not persist message content, fetch attachments, call a model or activate a Mail queue. Account pause/provider/master consent and session revisions gate requests and discard late results. Disconnect deletes local identity/credentials and requests Google revocation, reporting unconfirmed revocation.
 - Reviewed source: XOS1 `core/connectors/{settings,oauth,google,vault,mail}.py`, `core/web/bridge_parts/connectors.py` and Settings Connectors UI. 86 isolated backend checks and 783 frontend checks passed, plus real-bridge desktop/phone checks with fake Google responses. Windows DPAPI and local callback were exercised; no real Google account consent or mailbox request was made by these automated checks. This is implementation evidence, not Google restricted-scope approval.
 - Privacy and the connector guide now describe these data flows and retention/control behavior. The homepage, shared visual styles and site navigation remain unchanged. Later AI mail processing needs its own disclosed provider/retention terms and permission before activation.
+
+## Factory reset wording removed — 31 December 2026
+
+- Privacy, Terms, Data Deletion and the FAQ said a factory reset clears all local records. In 1.1.6 that control is disabled, and later builds do not show it. They now name what Settings really deletes: individual memories, all voiceprints and all faces, behind the Memory PIN. If a reset is released, describe it only after checking what it removes.

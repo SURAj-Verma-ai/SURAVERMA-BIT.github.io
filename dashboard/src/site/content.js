@@ -191,7 +191,7 @@ export const legalDocs = [
     group: "Terms & Usage",
     summary: "The agreement between you and us. Eligibility, licence, subscriptions, and where you stand.",
     status: "drafted",
-    updated: "4 December 2026",
+    updated: "31 December 2026",
     version: "0.1 draft",
   },
   {
@@ -232,7 +232,7 @@ export const legalDocs = [
     group: "Privacy & Data",
     summary: "What stays on your computer, what leaves it, and who receives it, including optional Google account connections and file access.",
     status: "drafted",
-    updated: "4 December 2026",
+    updated: "31 December 2026",
     version: "0.1 draft",
   },
   {
@@ -245,7 +245,7 @@ export const legalDocs = [
   },
   {
     slug: "data-deletion",
-    updated: "13 October 2026",
+    updated: "31 December 2026",
     title: "Data Deletion",
     group: "Privacy & Data",
     summary: "Deleting local records and requesting deletion of company-held data.",

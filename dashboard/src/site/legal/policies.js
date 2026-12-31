@@ -219,8 +219,8 @@ export const policies = {
     contact: "privacy",
     sections: [
       { id: "local", title: "Data on your computer", paragraphs: [
-        "XOS1 stores its conversation history, memories and many app records locally. Its factory-reset function clears the app’s user state, including conversation history, memory records and biometric templates, and removes generated files in the app’s Assets workspace. Export or back up anything you want to keep before a reset.",
-        "A reset is not a secure wipe of your disk. It does not erase copies you exported, operating-system backups, files outside its reset scope or information held by third parties. Uninstalling software should not be treated as proof that all associated local data has been removed.",
+        "XOS1 stores its conversation history, memories and many app records locally. In Settings you can delete individual memories, every stored voiceprint and every stored face; these controls are protected by your Memory PIN. To stop new voiceprints from being created, also turn voice recognition off. Other local records, including conversation history, remain on your computer until they are removed. Export or back up anything you want to keep before you delete it.",
+        "Deleting records in the app is not a secure wipe of your disk. It does not erase copies you exported, operating-system backups, other files on your computer or information held by third parties. Uninstalling software should not be treated as proof that all associated local data has been removed.",
       ] },
       { id: "sharing", title: "Stop optional reporting", paragraphs: [
         "XOS1’s Privacy controls separately govern optional profile and usage reporting. Both default to off. Withdrawing profile sharing clears the name and date of birth in the current install record when the next check-in reaches the server.",
@@ -228,16 +228,16 @@ export const policies = {
       ] },
       { id: "request", title: "Request company-held data deletion", paragraphs: [
         "Contact privacy@xiteai.com or choose “Delete my data” in the customer help form. Identify the account, install code or request reference involved and the information you want deleted. We may need to verify that you are entitled to make the request.",
-        "We will assess the request and respond within the period required by applicable law. Local reset and a request to delete company-held information are separate actions. Deletion does not itself cancel a subscription or create a refund entitlement.",
+        "We will assess the request and respond within the period required by applicable law. Deleting local records and requesting deletion of company-held information are separate actions. Deletion does not itself cancel a subscription or create a refund entitlement.",
       ], links: [{ to: "https://xtec.xiteai.com/#help", label: "Customer help form" }, { to: "/legal/refund-policy", label: "Refund Policy" }] },
       { id: "child-records", title: "Children’s records and guardian requests", paragraphs: [
         guardianAccess,
         "Identify the records and request involved without sending unnecessary child information. Where valid consent is withdrawn, affected consent-based processing must stop unless a legal exception applies; deletion and any necessary retention are assessed separately. We will explain records we are required to keep and why.",
-        "Turning parental visibility off, deleting local records and requesting deletion of company-held information are different actions. Any parental-activity or guardian-verification records introduced by a release must have a disclosed deletion scope and retention schedule. A birthday or local reset does not automatically erase copies held elsewhere.",
+        "Turning parental visibility off, deleting local records and requesting deletion of company-held information are different actions. Any parental-activity or guardian-verification records introduced by a release must have a disclosed deletion scope and retention schedule. A birthday or the deletion of local records does not automatically erase copies held elsewhere.",
       ], links: [{ to: "/legal/minors-policy", label: "Minors Policy" }, { to: "/legal/privacy", label: "Privacy Policy" }] },
       { id: "limits", title: "Records and other recipients", paragraphs: [
         "Some records may need to be kept to meet legal obligations, resolve a dispute or protect service security. Where information cannot be deleted, we will explain the applicable reason. This page does not promise an immediate purge of every backup.",
-        "A local reset does not recall information already processed by an AI provider or another external service. Provider retention and your rights depend on the applicable service and agreement. See the Privacy Policy for the distinction between processing, stored records and planned zero-retention requirements.",
+        "Deleting local records does not recall information already processed by an AI provider or another external service. Provider retention and your rights depend on the applicable service and agreement. See the Privacy Policy for the distinction between processing, stored records and planned zero-retention requirements.",
       ], links: [{ to: "/legal/privacy", label: "Privacy Policy" }] },
     ],
   },
